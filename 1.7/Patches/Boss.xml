@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- Raids: wherever the war queen can appear, equally often. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options[Mech_Warqueen]</xpath>
+    <value>
+      <MQ_Mech_MilitorQueen>1</MQ_Mech_MilitorQueen>
+    </value>
+  </Operation>
+
+  <!-- Summoned war queen threat: waves 3 and 6 (counted from 0) bring a militor queen instead of the second war queen. -->
+  <Operation Class="PatchOperationReplace">
+    <xpath>Defs/BossgroupDef[defName="Warqueen"]/waves/li[position()=4 or position()=7]/bossCount</xpath>
+    <value>
+      <bossCount>1</bossCount>
+    </value>
+  </Operation>
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/BossgroupDef[defName="Warqueen"]/waves/li[position()=4 or position()=7]/escorts</xpath>
+    <value>
+      <MQ_Mech_MilitorQueen>1</MQ_Mech_MilitorQueen>
+    </value>
+  </Operation>
+
+</Patch>
