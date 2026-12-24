@@ -32,9 +32,20 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 - [AV] Work Queen (workshop 3344087854) ships edited copies of the vanilla art. Don't copy those files.
 - The release button always shows vanilla's urchin icon: `CompMechCarrier` hardcodes `UI/Gizmos/ReleaseWarUrchins`.
 
+## Decisions (user, 2026-12-24)
+
+- 50 steel per militor (600 stored = 12 militors), 3 per release.
+- Label "swarm militor", to tell them from normal militors.
+- The queen sometimes appears as a boss mech and drops a powerfocus chip.
+
+## Boss
+
+- Raids: same mechanoid raid group and weight as the war queen. `BossDef` `MQ_MilitorQueen` keeps it out until year 4, or
+  until one was defeated.
+- Summoned war queen threat (mechband antenna): waves 3 and 6 (counted from 0) have one war queen and one militor queen
+  instead of two war queens. There is no caller of its own.
+- The chip comes from `killedLeavingsPlayerHostile`, so only enemy queens drop it.
+
 ## Open questions
 
-- Balance: 50 steel per militor (600 stored = 12 militors), 3 per release, 15 seconds cooldown, 6 hours of power.
-- Label "swarm militor", to tell them from normal militors.
-- Enemies: the queen only comes from the gestator. No raids, no boss group.
 - `About/Preview.png` is missing (needed for the workshop).

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Keeps the queen out of raids for 4 years, or until one was defeated, like the war queen. -->
+  <BossDef>
+    <defName>MQ_MilitorQueen</defName>
+    <kindDef>MQ_Mech_MilitorQueen</kindDef>
+    <appearAfterTicks>14400000</appearAfterTicks>
+  </BossDef>
+
+</Defs>

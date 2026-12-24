@@ -8,6 +8,7 @@ using DevTools.Testing;
 using HarmonyLib;
 using RimWorld;
 using Verse;
+using Verse.AI.Group;
 
 namespace MilitorQueen.Tests
 {
@@ -117,6 +118,54 @@ namespace MilitorQueen.Tests
             Expect.ReferencesAreEqual(DefDatabase<RecipeDef>.GetNamed("Warqueen").researchPrerequisite, recipe.researchPrerequisite, "research");
             Expect.IsTrue(DefDatabase<RecipeDef>.GetNamed("ResurrectUltraheavyMech").fixedIngredientFilter.Allows(Queen.race.race.corpseDef),
                 "corpse can be resurrected");
+        }
+
+        [Test]
+        public void EnemyQueenDropsAPowerfocusChip()
+        {
+            IntVec3 cell = OpenCell();
+            Pawn queen = Spawn(Queen, Faction.OfMechanoids, cell);
+            queen.Kill(null);
+            List<Thing> chips = Map.listerThings.ThingsOfDef(ThingDef.Named("PowerfocusChip")).ToList();
+            int count = chips.Sum(chip => chip.stackCount);
+            chips.ForEach(chip => chip.Destroy());
+            Expect.AreEqual(1, count, "dropped powerfocus chips");
+        }
+
+        // The war queen is the control: both must behave the same in a raid.
+        [TestCase("Mech_Warqueen", "Mech_WarUrchin")]
+        [TestCase("MQ_Mech_MilitorQueen", "MQ_Mech_SwarmMilitor")]
+        public IEnumerator RaidingQueenReleasesItsMechs(string queenKind, string releasedKind)
+        {
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
+            PawnKindDef released = PawnKindDef.Named(releasedKind);
+            IntVec3 cell = OpenCell();
+            Pawn queen = Spawn(PawnKindDef.Named(queenKind), Faction.OfMechanoids, cell);
+            Spawn(PawnKindDefOf.Colonist, Faction.OfPlayer, cell + new IntVec3(6, 0, 0));
+            LordMaker.MakeNewLord(Faction.OfMechanoids, new LordJob_AssaultColony(Faction.OfMechanoids), Map, new[] { queen });
+            yield return new WaitUntilTimeout(() => Map.mapPawns.AllPawnsSpawned.Any(p => p.kindDef == released), 1200);
+            pawns.AddRange(Map.mapPawns.AllPawnsSpawned.Where(p => p.kindDef == released));
+        }
+
+        [Test]
+        public void QueenAppearsAsBoss()
+        {
+            PawnKindDef warqueen = PawnKindDef.Named("Mech_Warqueen");
+            List<PawnGroupMaker> groups = FactionDefOf.Mechanoid.pawnGroupMakers;
+            Expect.IsTrue(groups.Any(g => g.options.Any(o => o.kind == Queen)), "can be part of a raid");
+            foreach (PawnGroupMaker group in groups)
+            {
+                Expect.AreEqual(group.options.Where(o => o.kind == warqueen).Sum(o => o.selectionWeight),
+                    group.options.Where(o => o.kind == Queen).Sum(o => o.selectionWeight), "raid weight like the war queen");
+            }
+
+            Find.BossgroupManager.DebugResetDefeatedPawns();
+            Expect.IsTrue(Find.BossgroupManager.ReservedByBossgroup(Queen), "kept out of early raids");
+
+            List<BossGroupWave> waves = DefDatabase<BossgroupDef>.GetNamed("Warqueen").waves;
+            string swapped = string.Join(",", waves.Select((wave, i) => (wave, i))
+                .Where(w => w.wave.escorts.Any(e => e.kindDef == Queen)).Select(w => $"{w.i}:{w.wave.bossCount}"));
+            Expect.AreEqual("3:1,6:1", swapped, "war queen waves with a militor queen (wave:war queens)");
         }
 
         [Test]
