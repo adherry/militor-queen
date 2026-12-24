@@ -1,0 +1,16 @@
+# Militor Queen (RimWorld mod)
+
+Own mod of the user. packageId `adherry.MilitorQueen`, def prefix `MQ_`, RimWorld **1.7 only**, needs Biotech, XML only.
+Repo: `origin` = GitHub `adherry/militor-queen` (private), `gitea` = LAN mirror `sven/militor-queen` (push every branch
+to both). Workspace rules: `~/claude/rimworld/CLAUDE.md`.
+
+- Read `docs/design.md` first and keep it in sync with the defs. Its open questions are the user's to decide.
+- Textures are placeholders: vanilla ones referenced by path. Never ship copied or edited vanilla textures.
+- Every new text needs its German version in `Languages/German (Deutsch)/` (a test checks it).
+
+## Test
+
+RimWorld closed, Steam running, this clone linked into `~/Nextcloud/RimworldMods/militor-queen`. One after the other:
+
+- `dotnet build -c Release Tests/MilitorQueen.Tests.csproj`
+- `~/claude/rimworld/tools/rwtest/rwtest.py adherry.MilitorQueen` (smoke test), then the same with `--devtools`.

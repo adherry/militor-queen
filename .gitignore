@@ -1,0 +1,6 @@
+.env
+Tests/bin/
+Tests/obj/
+.vs/
+.idea/
+*.user
