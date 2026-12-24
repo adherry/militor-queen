@@ -46,6 +46,41 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
   instead of two war queens. There is no caller of its own.
 - The chip comes from `killedLeavingsPlayerHostile`, so only enemy queens drop it.
 
+## Planned: three summon types
+
+Not implemented. Idea (user, 2026-12-24): the queen can release a melee mech, a militor or a long-range mech, and an AI
+queen prefers the type that fits the distance to the enemy: melee when close, militors in between, long range when far.
+
+Findings (1.7 code):
+
+- Needs a C# assembly and Harmony, so the mod is no longer XML only. `CompMechCarrier` has a single `spawnPawnKind`, and
+  the AI only uses the first carrier comp it finds.
+- `JobGiver_AIReleaseMechs` only runs while the queen has an `enemyTarget`, so the distance is known at release.
+
+Proposed approach:
+
+- Subclass of `CompMechCarrier` with a list of summons in XML: pawn kind, cost, count, preferred range. Vanilla's AI finds
+  subclasses, so the think tree stays unchanged.
+- Harmony prefix on `TrySpawnPawns` (not virtual) picks the type. Each queen needs her own copy of the comp properties,
+  because the def's are shared between all queens.
+- Weighted random by distance to the closest threat, not hard cutoffs. Starting values:
+
+| Distance (cells) | Melee | Militor | Long range |
+|---|---|---|---|
+| under 12 | 70% | 25% | 5% |
+| 12 to 30 | 15% | 70% | 15% |
+| over 30 | 5% | 25% | 70% |
+
+Risks:
+
+- Raid queens usually acquire targets up to 65 cells away and release at once, so the first waves would be mostly long
+  range. 600 steel is only 4 waves of 3 x 50: keep a steel reserve for melee, or change cooldown or costs.
+- Long-range mechs with urchin behaviour may not keep their distance; test it.
+
+Tests: AI queen with an enemy in each range band; own selection survives saving and loading.
+
 ## Open questions
 
 - `About/Preview.png` is missing (needed for the workshop).
+- Summon types: which mechs are the melee and long-range ones based on?
+- Summon types: do player queens choose manually (selector next to the release button, saved) or automatically like the AI?
