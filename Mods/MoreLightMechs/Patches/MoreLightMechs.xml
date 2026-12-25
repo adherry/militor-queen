@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/ThingDef[defName="MQ_Mech_MilitorQueen"]/comps/li[@Class="MilitorQueen.CompProperties_DistanceMechCarrier"]/summons</xpath>
+    <value>
+      <li>
+        <pawnKind>MQ_Mech_SwarmSickle</pawnKind>
+        <distanceClass>MQ_Melee</distanceClass>
+      </li>
+      <li>
+        <pawnKind>MQ_Mech_SwarmFootman</pawnKind>
+        <distanceClass>MQ_LongRange</distanceClass>
+      </li>
+    </value>
+  </Operation>
+
+</Patch>

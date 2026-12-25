@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Points are (distance to the enemy in cells, chance relative to the other classes). A class without mechs is skipped.
+       To add a mech, add it with one of these classes to the summons of the queen (see docs/design.md). -->
+
+  <MilitorQueen.DistanceClassDef>
+    <defName>MQ_Melee</defName>
+    <chanceByDistance>
+      <points>
+        <li>(8, 70)</li>
+        <li>(16, 15)</li>
+        <li>(26, 15)</li>
+        <li>(34, 5)</li>
+      </points>
+    </chanceByDistance>
+  </MilitorQueen.DistanceClassDef>
+
+  <MilitorQueen.DistanceClassDef>
+    <defName>MQ_MediumRange</defName>
+    <chanceByDistance>
+      <points>
+        <li>(8, 25)</li>
+        <li>(16, 70)</li>
+        <li>(26, 70)</li>
+        <li>(34, 25)</li>
+      </points>
+    </chanceByDistance>
+    <chanceWithoutEnemy>1</chanceWithoutEnemy>
+  </MilitorQueen.DistanceClassDef>
+
+  <MilitorQueen.DistanceClassDef>
+    <defName>MQ_LongRange</defName>
+    <chanceByDistance>
+      <points>
+        <li>(8, 5)</li>
+        <li>(16, 15)</li>
+        <li>(26, 15)</li>
+        <li>(34, 70)</li>
+      </points>
+    </chanceByDistance>
+  </MilitorQueen.DistanceClassDef>
+
+</Defs>
