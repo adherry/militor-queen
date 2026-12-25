@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Collar stripes, cheek tips and tail plate -->
+  <defs>
+    <clipPath id="collar"><path d="M160 138C190 113 225 106 256 106L256 146C215 146 180 160 158 190L122 195C130 175 142 155 160 138Z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#000"/>
+  <path fill="#fff" d="M174 422C185 437 205 441 218 444C236 450 248 462 256 473C264 462 276 450 294 444C307 441 327 437 338 422L336 402C318 422 300 424 288 428C274 432 264 440 256 447C248 440 238 432 224 428C212 424 194 422 176 402Z"/>
+  <g id="half">
+    <g clip-path="url(#collar)" fill="none" stroke="#fff" stroke-width="18">
+      <path d="M165 90L200 170"/>
+      <path d="M205 80L232 160"/>
+    </g>
+    <path fill="#fff" d="M114 28C108 60 112 90 135 115L160 130C130 105 118 80 122 50Z"/>
+  </g>
+  <use href="#half" transform="translate(512 0) scale(-1 1)"/>
+</svg>

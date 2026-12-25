@@ -420,6 +420,38 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        public void QueenHasHerOwnMask()
+        {
+            PawnKindDef warQueen = PawnKindDef.Named("Mech_Warqueen");
+            for (int stage = 0; stage < Queen.lifeStages.Count; stage++)
+            {
+                Graphic own = Queen.lifeStages[stage].bodyGraphicData.Graphic;
+                Graphic vanilla = warQueen.lifeStages[stage].bodyGraphicData.Graphic;
+                foreach (Rot4 side in new[] { Rot4.North, Rot4.East, Rot4.South })
+                {
+                    string path = Queen.lifeStages[stage].bodyGraphicData.maskPath + "_" + side.ToStringWord().ToLowerInvariant();
+                    var expected = ContentFinder<Texture2D>.Get(path, false);
+                    Expect.IsTrue(expected != null, path + " exists");
+                    Expect.ReferencesAreEqual(expected, own.MatAt(side).GetMaskTexture(), path + " is used");
+                    Expect.ReferencesAreEqual(vanilla.MatAt(side).mainTexture, own.MatAt(side).mainTexture, "same body as the war queen");
+                    Expect.IsFalse(expected == vanilla.MatAt(side).GetMaskTexture(), "mask differs from the war queen's");
+                }
+            }
+        }
+
+        [Test]
+        public void MaskFitsTheActiveWarQueenTexture()
+        {
+            ModContentPack mod = Queen.modContentPack;
+            List<string> masks = ModContentPack.GetAllFilesForMod(mod, "Textures")
+                .Where(file => file.Key.Contains("MQ_MechMilitorQueen_"))
+                .Select(file => file.Value.FullName.Replace('\\', '/')).ToList();
+            Expect.AreEqual(3, masks.Count, "one mask per side");
+            bool retexture = ModsConfig.IsActive("EL.BiotechMechRT");
+            Expect.IsTrue(masks.All(file => file.Contains("/Mods/BiotechMechRetexture/") == retexture), string.Join(", ", masks));
+        }
+
+        [Test]
         public void ButtonsShowTheReleasedMechs()
         {
             Pawn overseer = SpawnMechanitor(OpenCell());

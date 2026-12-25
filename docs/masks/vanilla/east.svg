@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Forehead chevrons, horns and rib tips -->
+  <defs>
+    <clipPath id="plate"><path d="M268 90L292 66L315 72L314 58L343 58C380 85 440 140 464 174L466 200C430 203 385 185 356 170Z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#000"/>
+  <g clip-path="url(#plate)" fill="none" stroke="#fff" stroke-width="17">
+    <path d="M250 97L480 102"/>
+    <path d="M250 132L480 136"/>
+    <path d="M250 167L480 170"/>
+  </g>
+  <path fill="#fff" d="M296 10C288 16 285 25 284 38L300 36L317 38C308 30 300 20 298 10Z"/>
+  <path fill="#fff" d="M180 39C175 50 178 65 187 76L191 53C195 48 202 49 205 56L219 96L226 90L214 78L234 62C215 56 195 50 180 39Z"/>
+  <path fill="#fff" d="M88 275C82 288 79 300 79 314Q90 318 103 314C95 300 92 288 90 275Z"/>
+  <path fill="#fff" d="M140 224C130 242 122 262 120 282Q135 288 151 280C145 262 143 245 142 224Z"/>
+  <path fill="#fff" d="M202 192C190 212 178 238 174 258Q190 266 209 256C205 235 204 215 204 192Z"/>
+  <path fill="#fff" d="M239 213L260 221C262 237 265 252 270 264Q250 274 226 266C227 245 231 228 239 213Z"/>
+</svg>
