@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Cheek stripes, leg guard and tail plate -->
+  <defs>
+    <clipPath id="cheek"><path d="M236 178C255 190 285 196 310 190C335 182 355 180 370 182C372 205 385 217 400 215L418 262L440 285C420 292 395 293 380 280C365 260 360 240 343 236C320 236 300 240 285 235C265 225 250 205 236 178Z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="#000"/>
+  <g clip-path="url(#cheek)" fill="none" stroke="#fff" stroke-width="16">
+    <path d="M250 170L340 300"/>
+    <path d="M297 170L387 300"/>
+    <path d="M346 170L436 300"/>
+  </g>
+  <path fill="#fff" d="M328 355L387 347C390 370 398 390 409 406C385 395 360 385 345 372Z"/>
+  <path fill="#fff" d="M49 229C28 250 21 270 22 290C24 322 45 346 64 358C70 346 76 338 84 330C60 310 48 275 49 229Z"/>
+</svg>

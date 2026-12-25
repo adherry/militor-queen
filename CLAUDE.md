@@ -5,7 +5,8 @@ Repo: `origin` = GitHub `adherry/militor-queen` (private), `gitea` = LAN mirror 
 to both). Workspace rules: `~/claude/rimworld/CLAUDE.md`.
 
 - Read `docs/design.md` first and keep it in sync with the defs. Its open questions are the user's to decide.
-- Textures are placeholders: vanilla ones referenced by path. Never ship copied or edited vanilla textures.
+- Textures are placeholders: vanilla ones referenced by path, except the queen's own masks (edit `docs/masks/*.svg`, then
+  run `scripts/render-masks.sh`). Never ship copied or edited vanilla textures.
 - Every new text needs its German version in `Languages/German (Deutsch)/` (a test checks it).
 
 ## Test
@@ -15,4 +16,4 @@ RimWorld closed, Steam running, this clone linked into `~/Nextcloud/RimworldMods
 - `dotnet build -c Release Source/MilitorQueen.csproj` (commit the DLL)
 - `dotnet build -c Release Tests/MilitorQueen.Tests.csproj`
 - `~/claude/rimworld/tools/rwtest/rwtest.py adherry.MilitorQueen` (smoke test), then the same with `--devtools`.
-- Both again with `--with CupofCoffee.MLM` (swarm sickle and footman).
+- Both again with `--with CupofCoffee.MLM` (swarm sickle and footman) and with `--with EL.BiotechMechRT` (queen mask).

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Horns, crest and rib tips along the spine -->
+  <rect width="512" height="512" fill="#000"/>
+  <path fill="#fff" d="M192 53L239 35L256 47L272 35L319 53Q256 47 192 53Z"/>
+  <g id="half">
+    <path fill="#fff" d="M127 27C133 42 150 50 188 56C200 60 204 70 201 90L172 94C150 82 130 60 127 27Z"/>
+    <path fill="#fff" d="M196 146L178 148Q168 165 180 190C185 172 190 165 198 153Z"/>
+    <path fill="#fff" d="M212 210C196 213 181 220 170 231Q185 240 191 258C197 240 204 225 212 210Z"/>
+    <path fill="#fff" d="M219 281C203 284 188 292 177 304Q191 312 198 328C203 312 210 296 219 281Z"/>
+    <path fill="#fff" d="M236 343C216 344 200 350 187 360Q195 366 199 375C208 360 222 348 236 343Z"/>
+  </g>
+  <use href="#half" transform="translate(512 0) scale(-1 1)"/>
+</svg>

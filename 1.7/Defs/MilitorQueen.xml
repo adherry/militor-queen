@@ -120,11 +120,11 @@
     <allowInMechClusters>false</allowInMechClusters>
     <controlGroupPortraitZoom>0.7</controlGroupPortraitZoom>
     <lifeStages>
-      <!-- Placeholders: the vanilla war queen textures, see docs/design.md. -->
+      <!-- Vanilla war queen textures with an own mask, see docs/design.md. -->
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Mechanoid/Warqueen</texPath>
-          <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/MechWarqueen</maskPath>
+          <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/MQ_MechMilitorQueen</maskPath>
           <shaderType>CutoutWithOverlay</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3</drawSize>
@@ -136,7 +136,7 @@
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Mechanoid/WarqueenAncient</texPath>
-          <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/MechWarqueen</maskPath>
+          <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/MQ_MechMilitorQueen</maskPath>
           <shaderType>CutoutWithOverlay</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
           <drawSize>3</drawSize>

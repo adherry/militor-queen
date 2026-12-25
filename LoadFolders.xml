@@ -5,5 +5,7 @@
     <li>1.7</li>
     <!-- Swarm sickle and swarm footman. Files here need names that no other load folder uses. -->
     <li IfModActive="CupofCoffee.MLM">Mods/MoreLightMechs</li>
+    <!-- Queen mask for that mod's war queen. Same file names on purpose: later folders win. -->
+    <li IfModActive="EL.BiotechMechRT">Mods/BiotechMechRetexture</li>
   </v1.7>
 </loadFolders>
