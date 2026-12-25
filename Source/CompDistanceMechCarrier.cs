@@ -24,6 +24,23 @@ namespace MilitorQueen
             Scribe_Defs.Look(ref chosenKind, "MQ_chosenKind");
         }
 
+        /// <summary>
+        /// Refills arrive in normal stacks, but vanilla fails when a stack runs out before the last mech of a release.
+        /// </summary>
+        public void MergeIngredients()
+        {
+            ThingOwner storage = GetDirectlyHeldThings();
+            for (int i = storage.Count - 1; i > 0; i--)
+            {
+                Thing stack = storage[i];
+                if (storage[0].CanStackWith(stack))
+                {
+                    storage.Remove(stack);
+                    storage[0].TryAbsorbStack(stack, respectStackLimit: false);
+                }
+            }
+        }
+
         /// <summary>Distance in cells to the closest visible threat, null if there is none.</summary>
         public float? EnemyDistance()
         {
@@ -34,7 +51,7 @@ namespace MilitorQueen
             float? closest = null;
             foreach (IAttackTarget target in pawn.Map.attackTargetsCache.GetPotentialTargetsFor(pawn))
             {
-                if (GenHostility.IsActiveThreatTo(target, pawn.Faction))
+                if (GenHostility.IsActiveThreatTo(target, pawn.Faction, ignoreHives: false))
                 {
                     float distance = pawn.Position.DistanceTo(target.Thing.Position);
                     if (closest == null || distance < closest)

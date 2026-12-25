@@ -16,6 +16,7 @@ namespace MilitorQueen
             __state = null;
             if (__instance is CompDistanceMechCarrier carrier)
             {
+                carrier.MergeIngredients();
                 __state = carrier.Props.spawnPawnKind;
                 carrier.Props.spawnPawnKind = carrier.NextSummon();
             }

@@ -63,8 +63,10 @@ sorted into distance classes so more mechs can be added later. A class without m
   its mechs (all equally likely). All 3 mechs of a release are the same kind.
 - Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without More Light
   Mechs that is always the militor.
-- The distance is to the closest active, visible threat. AI queens always use it.
+- The distance is to the closest active, visible threat, including insects that defend their hive. AI queens always use it.
 - `Patch_TrySpawnPawns` sets the chosen kind for the length of the vanilla call, because the method isn't virtual.
+  It also merges the stored steel into one stack first: refills arrive in stacks of 75, and vanilla fails when a stack runs
+  out before the last mech of a release.
 
 - Player queens have a menu next to the release button: automatic (default) or one fixed mech (user, 2026-12-25). The choice
   is saved per queen (`chosenKind`) and set for all selected queens. The menu only shows with more than one summon.
