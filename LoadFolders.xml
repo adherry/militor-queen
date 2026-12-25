@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<loadFolders>
+  <v1.7>
+    <li>/</li>
+    <li>1.7</li>
+    <!-- Swarm sickle and swarm footman. Files here need names that no other load folder uses. -->
+    <li IfModActive="CupofCoffee.MLM">Mods/MoreLightMechs</li>
+  </v1.7>
+</loadFolders>

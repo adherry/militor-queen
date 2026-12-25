@@ -2,8 +2,10 @@
   <!-- DevTools (SmashPhil/DevTools) in-game tests. NOT loaded in normal play and never shipped: output goes to Tests/bin,
        and tools/rwtest loads it through a temporary test-only mod:
          ~/claude/rimworld/tools/devtools/build.sh                     (once, builds DevTools.dll)
+         dotnet build -c Release Source/MilitorQueen.csproj
          dotnet build -c Release Tests/MilitorQueen.Tests.csproj
-         ~/claude/rimworld/tools/rwtest/rwtest.py adherry.MilitorQueen (flag: devtools) -->
+         ~/claude/rimworld/tools/rwtest/rwtest.py adherry.MilitorQueen (flag: devtools)
+       Add "with CupofCoffee.MLM" (flag) to also test the swarm sickle and footman. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
@@ -22,5 +24,6 @@
     <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4998-unstable" ExcludeAssets="runtime" />
     <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.2" ExcludeAssets="runtime" />
     <Reference Include="DevTools" HintPath="$(DevToolsDll)" Private="false" />
+    <Reference Include="MilitorQueen" HintPath="..\1.7\Assemblies\MilitorQueen.dll" Private="false" />
   </ItemGroup>
 </Project>

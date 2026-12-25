@@ -1,6 +1,6 @@
 # Militor Queen (RimWorld mod)
 
-Own mod of the user. packageId `adherry.MilitorQueen`, def prefix `MQ_`, RimWorld **1.7 only**, needs Biotech, XML only.
+Own mod of the user. packageId `adherry.MilitorQueen`, def prefix `MQ_`, RimWorld **1.7 only**, needs Biotech and Harmony.
 Repo: `origin` = GitHub `adherry/militor-queen` (private), `gitea` = LAN mirror `sven/militor-queen` (push every branch
 to both). Workspace rules: `~/claude/rimworld/CLAUDE.md`.
 
@@ -12,5 +12,7 @@ to both). Workspace rules: `~/claude/rimworld/CLAUDE.md`.
 
 RimWorld closed, Steam running, this clone linked into `~/Nextcloud/RimworldMods/militor-queen`. One after the other:
 
+- `dotnet build -c Release Source/MilitorQueen.csproj` (commit the DLL)
 - `dotnet build -c Release Tests/MilitorQueen.Tests.csproj`
 - `~/claude/rimworld/tools/rwtest/rwtest.py adherry.MilitorQueen` (smoke test), then the same with `--devtools`.
+- Both again with `--with CupofCoffee.MLM` (swarm sickle and footman).

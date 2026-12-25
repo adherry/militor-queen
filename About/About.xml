@@ -10,14 +10,23 @@
 
 The released militors behave like war urchins: they need no bandwidth, look for enemies by themselves, and shut down for good when their power cell runs out.
 
+With More Light Mechs by CupofCoffee she also releases sickles and footmen. Which one depends on the distance to the closest enemy: mostly sickles when it is close, militors in between, and footmen when it is far away. For your own queens you can also choose the mech yourself.
+
 Languages: English, German.</description>
   <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+    </li>
     <li>
       <packageId>Ludeon.RimWorld.Biotech</packageId>
       <displayName>Biotech</displayName>
     </li>
   </modDependencies>
   <loadAfter>
+    <li>brrainz.harmony</li>
     <li>Ludeon.RimWorld.Biotech</li>
+    <li>CupofCoffee.MLM</li>
   </loadAfter>
 </ModMetaData>

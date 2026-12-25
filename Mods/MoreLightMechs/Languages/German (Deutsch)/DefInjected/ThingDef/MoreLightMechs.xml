@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MQ_Mech_SwarmSickle.label>Schwarm-Sichel</MQ_Mech_SwarmSickle.label>
+  <MQ_Mech_SwarmSickle.description>Eine Sichel, die in einer Militorkönigin entstanden ist. Sie trägt dieselben Armklingen wie andere Sicheln, hat aber eine nicht aufladbare Energiezelle. Sie braucht keinen Mechanitor und greift Feinde selbstständig an, bis die Zelle leer ist.</MQ_Mech_SwarmSickle.description>
+  <MQ_Mech_SwarmSickle.tools.head.label>Kopf</MQ_Mech_SwarmSickle.tools.head.label>
+  <MQ_Mech_SwarmSickle.tools.left_blade.label>linke Klinge</MQ_Mech_SwarmSickle.tools.left_blade.label>
+  <MQ_Mech_SwarmSickle.tools.left_blade.labelNoLocation>Klinge</MQ_Mech_SwarmSickle.tools.left_blade.labelNoLocation>
+  <MQ_Mech_SwarmSickle.tools.right_blade.label>rechte Klinge</MQ_Mech_SwarmSickle.tools.right_blade.label>
+  <MQ_Mech_SwarmSickle.tools.right_blade.labelNoLocation>Klinge</MQ_Mech_SwarmSickle.tools.right_blade.labelNoLocation>
+  <MQ_Mech_SwarmFootman.label>Schwarm-Fußsoldat</MQ_Mech_SwarmFootman.label>
+  <MQ_Mech_SwarmFootman.description>Ein Fußsoldat, der in einer Militorkönigin entstanden ist. Er trägt denselben Nadelwerfer wie andere Fußsoldaten, hat aber eine nicht aufladbare Energiezelle. Er braucht keinen Mechanitor und greift Feinde selbstständig an, bis die Zelle leer ist.</MQ_Mech_SwarmFootman.description>
+  <MQ_Mech_SwarmFootman.tools.head.label>Kopf</MQ_Mech_SwarmFootman.tools.head.label>
+  <MQ_Mech_SwarmFootman.tools.front_left_leg.label>linkes Vorderbein</MQ_Mech_SwarmFootman.tools.front_left_leg.label>
+  <MQ_Mech_SwarmFootman.tools.front_left_leg.labelNoLocation>Bein</MQ_Mech_SwarmFootman.tools.front_left_leg.labelNoLocation>
+  <MQ_Mech_SwarmFootman.tools.front_right_leg.label>rechtes Vorderbein</MQ_Mech_SwarmFootman.tools.front_right_leg.label>
+  <MQ_Mech_SwarmFootman.tools.front_right_leg.labelNoLocation>Bein</MQ_Mech_SwarmFootman.tools.front_right_leg.labelNoLocation>
+</LanguageData>

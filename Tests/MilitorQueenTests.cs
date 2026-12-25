@@ -7,6 +7,7 @@ using System.Xml.Linq;
 using DevTools.Testing;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 using Verse.AI.Group;
 
@@ -15,15 +16,28 @@ namespace MilitorQueen.Tests
     [TestFixture(TestType.Playing)]
     public class MilitorQueenTests
     {
+        private const string MoreLightMechs = "CupofCoffee.MLM";
+
         private readonly List<Pawn> pawns = new List<Pawn>();
+        private List<Summon> originalSummons;
 
         private static Map Map => Find.CurrentMap;
         private static PawnKindDef Queen => PawnKindDef.Named("MQ_Mech_MilitorQueen");
         private static PawnKindDef Militor => PawnKindDef.Named("MQ_Mech_SwarmMilitor");
 
+        private static CompProperties_DistanceMechCarrier Carrier => Queen.race.GetCompProperties<CompProperties_DistanceMechCarrier>();
+
+        [SetUp]
+        public void SetUp()
+        {
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
+            originalSummons = Carrier.summons;
+        }
+
         [TearDown]
         public void TearDown()
         {
+            Carrier.summons = originalSummons;
             foreach (Pawn pawn in pawns)
             {
                 pawn.Corpse?.Destroy();
@@ -48,11 +62,20 @@ namespace MilitorQueen.Tests
             return pawn;
         }
 
+        private Pawn SpawnMechanitor(IntVec3 cell)
+        {
+            Pawn mechanitor = Spawn(PawnKindDefOf.Colonist, Faction.OfPlayer, cell);
+            mechanitor.health.AddHediff(HediffDefOf.MechlinkImplant, mechanitor.health.hediffSet.GetBrain());
+            return mechanitor;
+        }
+
         /// <summary>Lets a player queen release its militors.</summary>
-        private List<Pawn> Release(IntVec3 cell, out CompMechCarrier carrier)
+        private List<Pawn> Release(IntVec3 cell, out CompMechCarrier carrier, Pawn overseer = null)
         {
             HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();
-            carrier = Spawn(Queen, Faction.OfPlayer, cell).GetComp<CompMechCarrier>();
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, cell);
+            overseer?.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            carrier = queen.GetComp<CompMechCarrier>();
             carrier.TrySpawnPawns();
             List<Pawn> released = Map.mapPawns.AllPawnsSpawned.Where(p => p.kindDef != Queen && !before.Contains(p)).ToList();
             pawns.AddRange(released);
@@ -64,7 +87,7 @@ namespace MilitorQueen.Tests
         {
             List<Pawn> released = Release(OpenCell(), out CompMechCarrier carrier);
             Expect.AreEqual(3, released.Count, "militors per release");
-            Expect.AreEqual(600 - 3 * 50, carrier.IngredientCount, "steel left");
+            Expect.AreEqual(960 - 3 * 40, carrier.IngredientCount, "steel left");
             foreach (Pawn pawn in released)
             {
                 Expect.ReferencesAreEqual(Militor, pawn.kindDef, "released kind");
@@ -74,17 +97,20 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
-        public void MilitorHasTheBehaviourOfAnUrchin()
+        public void SummonsHaveTheBehaviourOfAnUrchin()
         {
             ThingDef urchin = ThingDef.Named("Mech_WarUrchin");
-            Expect.ReferencesAreEqual(urchin.race.thinkTreeMain, Militor.race.race.thinkTreeMain, "main think tree");
-            Expect.ReferencesAreEqual(urchin.race.thinkTreeConstant, Militor.race.race.thinkTreeConstant, "constant think tree");
-            Expect.AreEqual(Comps(urchin), Comps(Militor.race), "comps");
-
-            Pawn militor = Release(OpenCell(), out _).First();
-            Pawn vanilla = Spawn(PawnKindDef.Named("Mech_WarUrchin"), Faction.OfPlayer, militor.Position);
-            Expect.IsNull(militor.OverseerSubject, "needs no overseer");
-            Expect.AreEqual(Needs(vanilla), Needs(militor), "needs");
+            IntVec3 cell = OpenCell();
+            Pawn vanilla = Spawn(PawnKindDef.Named("Mech_WarUrchin"), Faction.OfPlayer, cell);
+            foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))
+            {
+                Expect.ReferencesAreEqual(urchin.race.thinkTreeMain, kind.race.race.thinkTreeMain, kind + " main think tree");
+                Expect.ReferencesAreEqual(urchin.race.thinkTreeConstant, kind.race.race.thinkTreeConstant, kind + " constant think tree");
+                Expect.AreEqual(Comps(urchin), Comps(kind.race), kind + " comps");
+                Pawn summoned = Spawn(kind, Faction.OfPlayer, cell);
+                Expect.IsNull(summoned.OverseerSubject, kind + " needs no overseer");
+                Expect.AreEqual(Needs(vanilla), Needs(summoned), kind + " needs");
+            }
         }
 
         private static string Comps(ThingDef def) => string.Join(",", def.comps.Select(c => c.compClass.Name).OrderBy(n => n));
@@ -111,6 +137,18 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        public void QueenStoresAsManyReleasesAsTheWarQueen()
+        {
+            int Releases(CompProperties_MechCarrier carrier) => carrier.maxIngredientCount / (carrier.costPerPawn * carrier.maxPawnsToSpawn);
+            var warqueen = ThingDef.Named("Mech_Warqueen").GetCompProperties<CompProperties_MechCarrier>();
+            Expect.AreEqual(Releases(warqueen), Releases(Carrier), "releases with full storage");
+            Expect.AreEqual(Carrier.maxIngredientCount, Carrier.startingIngredientCount, "starts full");
+            float steel = DefDatabase<RecipeDef>.GetNamed("MQ_MilitorQueen").ingredients
+                .Single(i => i.filter.Allows(ThingDefOf.Steel)).GetBaseCount();
+            Expect.AreEqual((float)Carrier.startingIngredientCount, steel, "the recipe pays for the starting steel");
+        }
+
+        [Test]
         public void QueenCanBeGestatedAndResurrected()
         {
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_MilitorQueen");
@@ -133,18 +171,21 @@ namespace MilitorQueen.Tests
         }
 
         // The war queen is the control: both must behave the same in a raid.
-        [TestCase("Mech_Warqueen", "Mech_WarUrchin")]
-        [TestCase("MQ_Mech_MilitorQueen", "MQ_Mech_SwarmMilitor")]
-        public IEnumerator RaidingQueenReleasesItsMechs(string queenKind, string releasedKind)
+        [TestCase("Mech_Warqueen")]
+        [TestCase("MQ_Mech_MilitorQueen")]
+        public IEnumerator RaidingQueenReleasesItsMechs(string queenKind)
         {
-            Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
-            PawnKindDef released = PawnKindDef.Named(releasedKind);
+            List<PawnKindDef> released = Carrier.summons.Select(s => s.pawnKind).ToList();
+            if (queenKind == "Mech_Warqueen")
+            {
+                released = new List<PawnKindDef> { PawnKindDef.Named("Mech_WarUrchin") };
+            }
             IntVec3 cell = OpenCell();
             Pawn queen = Spawn(PawnKindDef.Named(queenKind), Faction.OfMechanoids, cell);
             Spawn(PawnKindDefOf.Colonist, Faction.OfPlayer, cell + new IntVec3(6, 0, 0));
             LordMaker.MakeNewLord(Faction.OfMechanoids, new LordJob_AssaultColony(Faction.OfMechanoids), Map, new[] { queen });
-            yield return new WaitUntilTimeout(() => Map.mapPawns.AllPawnsSpawned.Any(p => p.kindDef == released), 1200);
-            pawns.AddRange(Map.mapPawns.AllPawnsSpawned.Where(p => p.kindDef == released));
+            yield return new WaitUntilTimeout(() => Map.mapPawns.AllPawnsSpawned.Any(p => released.Contains(p.kindDef)), 1200);
+            pawns.AddRange(Map.mapPawns.AllPawnsSpawned.Where(p => released.Contains(p.kindDef)));
         }
 
         [Test]
@@ -168,6 +209,259 @@ namespace MilitorQueen.Tests
             Expect.AreEqual("3:1,6:1", swapped, "war queen waves with a militor queen (wave:war queens)");
         }
 
+        private static DistanceClassDef ClassOnlyAt(float from, float to)
+        {
+            return new DistanceClassDef
+            {
+                defName = "Test" + from,
+                chanceByDistance = new SimpleCurve
+                {
+                    new CurvePoint(from - 0.01f, 0f), new CurvePoint(from, 1f), new CurvePoint(to, 1f), new CurvePoint(to + 0.01f, 0f)
+                }
+            };
+        }
+
+        /// <summary>Urchins up to 10 cells, militors from 11: without overlap, so the result isn't random.</summary>
+        private static void UseSeparateRanges()
+        {
+            Carrier.summons = new List<Summon>
+            {
+                new Summon { pawnKind = PawnKindDef.Named("Mech_WarUrchin"), distanceClass = ClassOnlyAt(0f, 10f) },
+                new Summon { pawnKind = Militor, distanceClass = ClassOnlyAt(11f, 100f) }
+            };
+        }
+
+        [TestCase(5, "Mech_WarUrchin")]
+        [TestCase(20, "MQ_Mech_SwarmMilitor")]
+        public IEnumerator RaidingQueenReleasesTheMechForTheDistance(int distance, string expected)
+        {
+            UseSeparateRanges();
+            // A free line between queen and colonist, so she sees them at once.
+            IntVec3 cell = Map.AllCells.First(c => CellRect.CenteredOn(c, 4).InBoundsLocal(Map) && (c + new IntVec3(distance, 0, 0)).InBounds(Map)
+                && Enumerable.Range(0, distance + 1).All(x => (c + new IntVec3(x, 0, 0)).Standable(Map) && !(c + new IntVec3(x, 0, 0)).Fogged(Map)));
+            Pawn queen = Spawn(Queen, Faction.OfMechanoids, cell);
+            Pawn colonist = Spawn(PawnKindDefOf.Colonist, Faction.OfPlayer, cell + new IntVec3(distance, 0, 0));
+            colonist.stances.stunner.StunFor(10000, null, false, false);
+            HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();
+            List<Pawn> Released() => Map.mapPawns.AllPawnsSpawned.Where(p => !before.Contains(p) && p.Faction == Faction.OfMechanoids).ToList();
+            LordMaker.MakeNewLord(Faction.OfMechanoids, new LordJob_AssaultColony(Faction.OfMechanoids), Map, new[] { queen });
+            yield return new WaitUntilTimeout(() => Released().Any(), 1200);
+            List<Pawn> released = Released();
+            pawns.AddRange(released);
+            Expect.IsTrue(released.All(p => p.kindDef.defName == expected), "released " + released[0].kindDef);
+        }
+
+        [TestCase(5, "Mech_WarUrchin")]
+        [TestCase(15, "MQ_Mech_SwarmMilitor")]
+        public IEnumerator QueenReleasesTheMechForTheDistance(int distance, string expected)
+        {
+            UseSeparateRanges();
+            IntVec3 cell = OpenCell();
+            IntVec3 enemyCell = GenRadial.RadialCellsAround(cell, distance + 0.9f, true)
+                .First(c => c.InBounds(Map) && c.Standable(Map) && !c.Fogged(Map) && c.DistanceTo(cell) >= distance);
+            Pawn enemy = Spawn(PawnKindDef.Named("Mech_Militor"), Faction.OfMechanoids, enemyCell);
+            enemy.stances.stunner.StunFor(10000, null, false, false);
+            yield return new WaitUntilTimeout(() => GenHostility.IsActiveThreatTo(enemy, Faction.OfPlayer), 250);
+            // Without an overseer a player mech is hostile to nobody.
+            List<Pawn> released = Release(cell, out CompMechCarrier carrier, SpawnMechanitor(cell));
+            Expect.AreEqual(enemy.Position.DistanceTo(cell), ((CompDistanceMechCarrier)carrier).EnemyDistance() ?? -1f, "distance to the enemy");
+            Expect.AreEqual(3, released.Count, "mechs per release");
+            Expect.IsTrue(released.All(p => p.kindDef.defName == expected), "released " + released[0].kindDef);
+            Expect.ReferencesAreEqual(Militor, Carrier.spawnPawnKind, "shared properties are restored");
+        }
+
+        private static Dictionary<string, float> Shares(float? distance)
+        {
+            const int Rolls = 4000;
+            return Enumerable.Range(0, Rolls).Select(_ => Carrier.RandomSummon(distance).defName)
+                .GroupBy(name => name).ToDictionary(g => g.Key, g => g.Count() / (float)Rolls);
+        }
+
+        [Test]
+        [LoadIfModsInactive(MoreLightMechs)]
+        public void WithoutOtherMechsAllDistancesFallBackToMilitors()
+        {
+            foreach (float? distance in new float?[] { null, 1f, 20f, 60f })
+            {
+                Expect.AreEqual("MQ_Mech_SwarmMilitor", string.Join(",", Shares(distance).Keys), "released at " + distance);
+            }
+        }
+
+        [Test]
+        public void ClassWithoutAChanceIsUsedWhenThereIsNoOther()
+        {
+            Carrier.summons = new List<Summon> { new Summon { pawnKind = Militor, distanceClass = ClassOnlyAt(1f, 5f) } };
+            Expect.ReferencesAreEqual(Militor, Carrier.RandomSummon(50f), "too far for the only class");
+            Expect.ReferencesAreEqual(Militor, Carrier.RandomSummon(null), "no enemy");
+        }
+
+        [TestCase(5, 0.70f, 0.25f, 0.05f)]
+        [TestCase(20, 0.15f, 0.70f, 0.15f)]
+        [TestCase(60, 0.05f, 0.25f, 0.70f)]
+        [TestCase(-1, 0f, 1f, 0f)]
+        [LoadIfModsActive(MoreLightMechs)]
+        public void SharesFollowTheDistance(int distance, float sickle, float militor, float footman)
+        {
+            Dictionary<string, float> shares = Shares(distance < 0 ? (float?)null : distance);
+            void Check(string kind, float expected) => Expect.IsTrue(
+                Mathf.Abs(shares.TryGetValue(kind, 0f) - expected) < 0.04f, $"{kind}: expected {expected}, got {shares.TryGetValue(kind, 0f)}");
+            Check("MQ_Mech_SwarmSickle", sickle);
+            Check("MQ_Mech_SwarmMilitor", militor);
+            Check("MQ_Mech_SwarmFootman", footman);
+        }
+
+        [TestCase("MQ_Mech_SwarmSickle", false)]
+        [TestCase("MQ_Mech_SwarmFootman", true)]
+        [LoadIfModsActive(MoreLightMechs)]
+        public IEnumerator SummonFightsAtItsRange(string kind, bool ranged)
+        {
+            IntVec3 cell = OpenCell();
+            Pawn summoned = Spawn(PawnKindDef.Named(kind), Faction.OfPlayer, cell - new IntVec3(7, 0, 0));
+            Expect.AreEqual(ranged ? "Gun_NeedleLauncher" : null, summoned.equipment.Primary?.def.defName, "weapon");
+            // Unarmed and slow to approach, so the distance is up to the summoned mech.
+            Pawn enemy = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(7, 0, 0));
+            enemy.stances.stunner.StunFor(10000, null, false, false);
+            yield return new WaitUntilTimeout(() => enemy.Dead || enemy.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 5000);
+            float distance = summoned.Position.DistanceTo(enemy.Position);
+            Expect.IsTrue(ranged ? distance > 5f : distance < 2f, "distance at the first hit: " + distance);
+        }
+
+        [Test]
+        public void ReleaseButtonNamesNoSingleKindWhenThereAreSeveral()
+        {
+            Pawn overseer = SpawnMechanitor(OpenCell());
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, overseer.Position);
+            overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            string Label() => queen.GetComp<CompMechCarrier>().CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null).defaultLabel;
+
+            Carrier.summons = originalSummons.Where(s => s.pawnKind == Militor).ToList();
+            Expect.AreEqual("MechCarrierRelease".Translate(Militor.labelPlural).ToString(), Label(), "only militors");
+            UseSeparateRanges();
+            Expect.AreEqual("MQ_ReleaseSwarm".Translate().ToString(), Label(), "several summons");
+            queen.GetComp<CompDistanceMechCarrier>().chosenKind = Militor;
+            Expect.AreEqual("MechCarrierRelease".Translate(Militor.labelPlural).ToString(), Label(), "chosen militors");
+        }
+
+        [Test]
+        public void PlayerCanChooseWhatIsReleased()
+        {
+            UseSeparateRanges();
+            PawnKindDef urchin = PawnKindDef.Named("Mech_WarUrchin");
+            Pawn overseer = SpawnMechanitor(OpenCell());
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, overseer.Position);
+            overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            var carrier = queen.GetComp<CompDistanceMechCarrier>();
+            Expect.IsTrue(carrier.CompGetGizmosExtra().OfType<Command_Action>()
+                .Any(c => c.defaultLabel == "MQ_Automatic".Translate()), "menu button, automatic by default");
+
+            // Options: automatic, urchin, militor.
+            List<FloatMenuOption> options = carrier.ChooseOptions().ToList();
+            Expect.AreEqual(3, options.Count, "menu options");
+            foreach ((int option, PawnKindDef kind) in new[] { (1, urchin), (2, Militor) })
+            {
+                options[option].action();
+                HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();
+                carrier.TrySpawnPawns();
+                List<Pawn> released = Map.mapPawns.AllPawnsSpawned.Where(p => !before.Contains(p)).ToList();
+                pawns.AddRange(released);
+                Expect.AreEqual(3, released.Count, "mechs per release");
+                Expect.IsTrue(released.All(p => p.kindDef == kind), "chose " + kind + ", released " + released[0].kindDef);
+            }
+            options[0].action();
+            Expect.IsNull(carrier.FixedKind, "automatic again");
+        }
+
+        [Test]
+        public void ButtonsShowTheReleasedMechs()
+        {
+            Pawn overseer = SpawnMechanitor(OpenCell());
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, overseer.Position);
+            overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            var carrier = queen.GetComp<CompDistanceMechCarrier>();
+            string Name(PawnKindDef kind) => kind.defName.Replace("MQ_Mech_Swarm", "");
+            Command_Swarm Release() => carrier.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null);
+            Command_Action Menu() => carrier.CompGetGizmosExtra().OfType<Command_Action>()
+                .SingleOrDefault(c => c.defaultDesc == "MQ_ChooseSwarmDesc".Translate());
+            string Mechs(Command_Action button) => string.Join(",", ((Command_Swarm)button).mechs.Select(Name));
+
+            bool moreLightMechs = ModsConfig.IsActive(MoreLightMechs);
+            Expect.IsTrue(Carrier.summons.All(s => s.pawnKind.race.uiIcon != null && s.pawnKind.race.uiIcon != BaseContent.BadTex), "icons exist");
+            string automatic = moreLightMechs ? "Sickle,Footman,Militor" : "Militor,Militor,Militor";
+            Expect.AreEqual(automatic, Mechs(Release()), "release button on automatic (left, right, front)");
+            Expect.AreEqual(moreLightMechs, Menu() != null, "menu button only if there is a choice");
+            if (moreLightMechs)
+            {
+                Expect.AreEqual(automatic, Mechs(Menu()), "menu button on automatic");
+            }
+            foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))
+            {
+                carrier.chosenKind = kind;
+                Expect.AreEqual($"{Name(kind)},{Name(kind)},{Name(kind)}", Mechs(Release()), "release button with a chosen mech");
+                if (moreLightMechs)
+                {
+                    Expect.IsFalse(Menu() is Command_Swarm, "menu button shows the chosen mech once");
+                    Expect.ReferencesAreEqual(kind.race.uiIcon, Menu().icon, "menu button icon");
+                }
+            }
+        }
+
+        [Test]
+        public void ChoiceIsIgnoredForEnemiesAndMissingMechs()
+        {
+            IntVec3 cell = OpenCell();
+            var enemy = Spawn(Queen, Faction.OfMechanoids, cell).GetComp<CompDistanceMechCarrier>();
+            enemy.chosenKind = Militor;
+            Expect.IsNull(enemy.FixedKind, "enemy queen stays automatic");
+            var own = Spawn(Queen, Faction.OfPlayer, cell).GetComp<CompDistanceMechCarrier>();
+            own.chosenKind = PawnKindDef.Named("Mech_Lifter");
+            Expect.IsNull(own.FixedKind, "not one of her summons");
+            Expect.IsTrue(Carrier.summons.Any(s => s.pawnKind == own.NextSummon()), "falls back to her summons");
+        }
+
+        public class SavedComp : IExposable
+        {
+            private readonly ThingComp comp;
+
+            public SavedComp(ThingComp comp) => this.comp = comp;
+
+            public void ExposeData() => comp.PostExposeData();
+        }
+
+        [Test]
+        public void ChoiceSurvivesSavingAndLoading()
+        {
+            IntVec3 cell = OpenCell();
+            var source = Spawn(Queen, Faction.OfPlayer, cell).GetComp<CompDistanceMechCarrier>();
+            var target = Spawn(Queen, Faction.OfPlayer, cell).GetComp<CompDistanceMechCarrier>();
+            source.chosenKind = Militor;
+            string path = Path.GetTempFileName();
+            try
+            {
+                var saved = new SavedComp(source);
+                Scribe.saver.InitSaving(path, "test");
+                Scribe_Deep.Look(ref saved, "comp");
+                Scribe.saver.FinalizeSaving();
+                Scribe.loader.InitLoading(path);
+                Scribe_Deep.Look(ref saved, "comp", target);
+                Scribe.loader.FinalizeLoading();
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+            Expect.ReferencesAreEqual(Militor, target.chosenKind, "loaded choice");
+            Expect.AreEqual(960, target.IngredientCount, "loaded steel");
+        }
+
+        [Test]
+        public void GermanTranslatesEveryKeyedText()
+        {
+            string root = LoadedModManager.RunningModsListForReading.First(m => m.PackageId.StartsWith("adherry.militorqueen")).RootDir;
+            string Keys(string language) => string.Join(",", Directory.GetFiles(Path.Combine(root, "Languages", language, "Keyed"), "*.xml")
+                .SelectMany(file => XDocument.Load(file).Root.Elements()).Select(e => e.Name.LocalName).OrderBy(n => n));
+            Expect.AreEqual(Keys("English"), Keys("German (Deutsch)"), "keyed translations");
+        }
+
         [Test]
         public void GermanTranslatesEveryDefText()
         {
@@ -185,7 +479,9 @@ namespace MilitorQueen.Tests
                     }, content.ModMetaData);
             }
             Expect.IsTrue(texts.Contains("ThingDef/MQ_Mech_MilitorQueen.label"), "the search should find the texts of this mod");
-            HashSet<string> translated = Directory.GetDirectories(Path.Combine(content.RootDir, "Languages", "German (Deutsch)", "DefInjected"))
+            HashSet<string> translated = content.foldersToLoadDescendingOrder
+                .Select(folder => Path.Combine(folder, "Languages", "German (Deutsch)", "DefInjected"))
+                .Where(Directory.Exists).Distinct().SelectMany(Directory.GetDirectories)
                 .SelectMany(folder => Directory.GetFiles(folder, "*.xml")
                     .SelectMany(file => XDocument.Load(file).Root.Elements())
                     .Select(element => Path.GetFileName(folder) + "/" + element.Name.LocalName))

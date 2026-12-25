@@ -1,0 +1,144 @@
+using System.Collections.Generic;
+using System.Linq;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace MilitorQueen
+{
+    public class CompDistanceMechCarrier : CompMechCarrier
+    {
+        public new CompProperties_DistanceMechCarrier Props => (CompProperties_DistanceMechCarrier)props;
+
+        /// <summary>What the player chose to release, null for automatic.</summary>
+        public PawnKindDef chosenKind;
+
+        /// <summary>The player's choice, if it applies and its mech is still available.</summary>
+        public PawnKindDef FixedKind => parent.Faction == Faction.OfPlayer && Props.summons.Any(s => s.pawnKind == chosenKind) ? chosenKind : null;
+
+        public PawnKindDef NextSummon() => FixedKind ?? Props.RandomSummon(EnemyDistance());
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Defs.Look(ref chosenKind, "MQ_chosenKind");
+        }
+
+        /// <summary>Distance in cells to the closest visible threat, null if there is none.</summary>
+        public float? EnemyDistance()
+        {
+            if (!(parent is Pawn { Spawned: true } pawn))
+            {
+                return null;
+            }
+            float? closest = null;
+            foreach (IAttackTarget target in pawn.Map.attackTargetsCache.GetPotentialTargetsFor(pawn))
+            {
+                if (GenHostility.IsActiveThreatTo(target, pawn.Faction))
+                {
+                    float distance = pawn.Position.DistanceTo(target.Thing.Position);
+                    if (closest == null || distance < closest)
+                    {
+                        closest = distance;
+                    }
+                }
+            }
+            // The AI also attacks things that are no threat, such as buildings.
+            if (closest == null && pawn.mindState.enemyTarget is { Spawned: true } enemy && enemy.Map == pawn.Map)
+            {
+                closest = pawn.Position.DistanceTo(enemy.Position);
+            }
+            return closest;
+        }
+
+        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        {
+            foreach (Gizmo gizmo in base.CompGetGizmosExtra())
+            {
+                if (gizmo is Command_ActionWithCooldown release)
+                {
+                    yield return ReleaseCommand(release);
+                    if (Props.summons.Count > 1)
+                    {
+                        yield return ChooseCommand();
+                    }
+                }
+                else
+                {
+                    yield return gizmo;
+                }
+            }
+        }
+
+        /// <summary>The mechs on the buttons: the chosen one, or one of each distance class, closest first.</summary>
+        private List<PawnKindDef> ShownKinds()
+        {
+            if (FixedKind != null || Props.summons.Count == 0)
+            {
+                return new List<PawnKindDef> { FixedKind ?? Props.spawnPawnKind };
+            }
+            return Props.summons.GroupBy(s => s.distanceClass).OrderBy(g => g.Key.index).Select(g => g.First().pawnKind).ToList();
+        }
+
+        /// <summary>The vanilla button with our mechs instead of urchins. Its text always names spawnPawnKind.</summary>
+        private Command_Swarm ReleaseCommand(Command_ActionWithCooldown vanilla)
+        {
+            var command = new Command_Swarm(ShownKinds())
+            {
+                defaultLabel = vanilla.defaultLabel,
+                defaultDesc = vanilla.defaultDesc,
+                action = vanilla.action,
+                cooldownPercentGetter = vanilla.cooldownPercentGetter,
+                hotKey = vanilla.hotKey,
+                Disabled = vanilla.Disabled,
+                disabledReason = vanilla.disabledReason
+            };
+            PawnKindDef kind = FixedKind;
+            if (kind != null)
+            {
+                command.defaultLabel = "MechCarrierRelease".Translate(kind.labelPlural);
+                command.defaultDesc = "MechCarrierDesc".Translate(Props.maxPawnsToSpawn, kind.labelPlural, kind.label, Props.costPerPawn, Props.fixedIngredient.label);
+            }
+            else if (Props.summons.Count > 1)
+            {
+                command.defaultLabel = "MQ_ReleaseSwarm".Translate();
+                command.defaultDesc = "MQ_ReleaseSwarmDesc".Translate(Props.maxPawnsToSpawn, Props.costPerPawn, Props.fixedIngredient.label);
+            }
+            return command;
+        }
+
+        /// <summary>Shows the chosen mech once, or one of each distance class on automatic.</summary>
+        private Command_Action ChooseCommand()
+        {
+            PawnKindDef kind = FixedKind;
+            Command_Action command = kind != null ? new Command_Action { icon = kind.race.uiIcon } : new Command_Swarm(ShownKinds());
+            command.defaultLabel = kind?.labelPlural ?? "MQ_Automatic".Translate();
+            command.defaultDesc = "MQ_ChooseSwarmDesc".Translate();
+            // With several queens selected, one menu sets all of them.
+            command.alsoClickIfOtherInGroupClicked = false;
+            command.action = () => Find.WindowStack.Add(new FloatMenu(ChooseOptions().ToList()));
+            return command;
+        }
+
+        public IEnumerable<FloatMenuOption> ChooseOptions()
+        {
+            yield return new FloatMenuOption("MQ_Automatic".Translate().CapitalizeFirst(), () => ChooseForSelected(null));
+            foreach (PawnKindDef kind in Props.summons.Select(s => s.pawnKind).Distinct())
+            {
+                yield return new FloatMenuOption(kind.labelPlural.CapitalizeFirst(), () => ChooseForSelected(kind));
+            }
+        }
+
+        private void ChooseForSelected(PawnKindDef kind)
+        {
+            chosenKind = kind;
+            foreach (Pawn pawn in Find.Selector.SelectedPawns)
+            {
+                if (pawn.Faction == Faction.OfPlayer && pawn.TryGetComp<CompDistanceMechCarrier>() is { } carrier)
+                {
+                    carrier.chosenKind = kind;
+                }
+            }
+        }
+    }
+}

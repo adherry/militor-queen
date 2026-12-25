@@ -65,12 +65,19 @@
       </li>
     </tools>
     <comps>
-      <li Class="CompProperties_MechCarrier">
+      <li Class="MilitorQueen.CompProperties_DistanceMechCarrier">
         <spawnPawnKind>MQ_Mech_SwarmMilitor</spawnPawnKind>
+        <!-- What she releases, by distance to the enemy. Mods/ adds more when other mods are active. -->
+        <summons>
+          <li>
+            <pawnKind>MQ_Mech_SwarmMilitor</pawnKind>
+            <distanceClass>MQ_MediumRange</distanceClass>
+          </li>
+        </summons>
         <fixedIngredient>Steel</fixedIngredient>
-        <costPerPawn>50</costPerPawn>
-        <startingIngredientCount>600</startingIngredientCount>
-        <maxIngredientCount>600</maxIngredientCount>
+        <costPerPawn>40</costPerPawn>
+        <startingIngredientCount>960</startingIngredientCount>
+        <maxIngredientCount>960</maxIngredientCount>
         <spawnEffecter>WarqueenWarUrchinsSpawned</spawnEffecter>
         <spawnedMechEffecter>WarUrchinSpawned</spawnedMechEffecter>
         <attachSpawnedEffecter>true</attachSpawnedEffecter>
@@ -107,7 +114,7 @@
     <label>militor queen</label>
     <labelPlural>militor queens</labelPlural>
     <race>MQ_Mech_MilitorQueen</race>
-    <combatPower>600</combatPower>
+    <combatPower>750</combatPower>
     <maxPerGroup>3</maxPerGroup>
     <isBoss>true</isBoss>
     <allowInMechClusters>false</allowInMechClusters>
@@ -161,7 +168,7 @@
             <li>Steel</li>
           </thingDefs>
         </filter>
-        <count>600</count>
+        <count>960</count>
       </li>
       <li>
         <filter>

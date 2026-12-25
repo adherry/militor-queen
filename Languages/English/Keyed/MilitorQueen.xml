@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <MQ_ReleaseSwarm>Release swarm mechs</MQ_ReleaseSwarm>
+  <MQ_ReleaseSwarmDesc>Release a swarm of up to {0} mechs. Each costs {1} {2} to build. The closest enemy decides which kind is likely: melee mechs when it is close, long-range mechs when it is far away.\n\nThe mechs cannot be recharged and die once their power source runs out, or when the queen is destroyed.</MQ_ReleaseSwarmDesc>
+  <MQ_ChooseSwarmDesc>Choose which mechs the queen releases. With automatic, the distance to the closest enemy decides.</MQ_ChooseSwarmDesc>
+  <MQ_Automatic>automatic</MQ_Automatic>
+</LanguageData>
