@@ -9,6 +9,7 @@ using HarmonyLib;
 using RimWorld;
 using UnityEngine;
 using Verse;
+using Verse.AI;
 using Verse.AI.Group;
 
 namespace MilitorQueen.Tests
@@ -93,6 +94,38 @@ namespace MilitorQueen.Tests
                 Expect.ReferencesAreEqual(Militor, pawn.kindDef, "released kind");
                 Expect.ReferencesAreEqual(Faction.OfPlayer, pawn.Faction, "faction of the queen");
                 Expect.IsTrue(pawn.equipment.Primary?.def.weaponTags.Contains("MechanoidGunShortRange") == true, "has a militor gun");
+            }
+        }
+
+        [Test]
+        public void RefilledQueenReleasesUntilHerSteelIsUsedUp()
+        {
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, OpenCell());
+            var carrier = queen.GetComp<CompMechCarrier>();
+            ThingOwner storage = carrier.GetDirectlyHeldThings();
+            storage.ClearAndDestroyContents();
+            // Colonists bring steel in normal stacks, unlike the single big one she starts with.
+            int steel = 12 * ThingDefOf.Steel.stackLimit;
+            while (carrier.IngredientCount < steel)
+            {
+                Thing stack = ThingMaker.MakeThing(ThingDefOf.Steel);
+                stack.stackCount = ThingDefOf.Steel.stackLimit;
+                Expect.IsTrue(storage.TryAdd(stack), "steel is stored");
+            }
+            Expect.AreEqual(12, storage.Count, "stacks before the first release");
+
+            int perRelease = Carrier.costPerPawn * Carrier.maxPawnsToSpawn;
+            while (steel >= perRelease)
+            {
+                HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();
+                AccessTools.Field(typeof(CompMechCarrier), "cooldownTicksRemaining").SetValue(carrier, 0);
+                carrier.TrySpawnPawns();
+                List<Pawn> released = Map.mapPawns.AllPawnsSpawned.Where(p => !before.Contains(p)).ToList();
+                pawns.AddRange(released);
+                steel -= perRelease;
+                Expect.AreEqual(3, released.Count, "mechs per release");
+                Expect.AreEqual(steel, carrier.IngredientCount, "steel left");
+                Expect.AreEqual(Carrier.cooldownTicks, (int)AccessTools.Field(typeof(CompMechCarrier), "cooldownTicksRemaining").GetValue(carrier), "cooldown");
             }
         }
 
@@ -268,6 +301,21 @@ namespace MilitorQueen.Tests
             Expect.AreEqual(3, released.Count, "mechs per release");
             Expect.IsTrue(released.All(p => p.kindDef.defName == expected), "released " + released[0].kindDef);
             Expect.ReferencesAreEqual(Militor, Carrier.spawnPawnKind, "shared properties are restored");
+        }
+
+        [Test]
+        public void InsectsDefendingTheirHiveCountAsEnemies()
+        {
+            IntVec3 cell = OpenCell();
+            Pawn overseer = SpawnMechanitor(cell);
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, cell);
+            overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            Pawn insect = Spawn(PawnKindDefOf.Megascarab, Faction.OfInsects, cell + new IntVec3(5, 0, 0));
+            LordMaker.MakeNewLord(Faction.OfInsects, new LordJob_DefendAndExpandHive(new SpawnedPawnParams()), Map, new[] { insect });
+            // Without a real hive the lord orders an attack.
+            insect.mindState.duty = new PawnDuty(DutyDefOf.DefendAndExpandHive, insect.Position, 10f);
+            Expect.IsFalse(GenHostility.IsActiveThreatTo(insect, Faction.OfPlayer), "vanilla ignores insects at their hive by default");
+            Expect.AreEqual(5f, queen.GetComp<CompDistanceMechCarrier>().EnemyDistance() ?? -1f, "distance to the insect");
         }
 
         private static Dictionary<string, float> Shares(float? distance)
