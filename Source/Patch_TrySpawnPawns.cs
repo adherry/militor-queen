@@ -17,7 +17,7 @@ namespace MilitorQueen
             if (__instance is CompDistanceMechCarrier carrier)
             {
                 __state = carrier.Props.spawnPawnKind;
-                carrier.Props.spawnPawnKind = carrier.Props.RandomSummon(carrier.EnemyDistance());
+                carrier.Props.spawnPawnKind = carrier.NextSummon();
             }
         }
 

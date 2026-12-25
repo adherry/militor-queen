@@ -87,7 +87,7 @@ namespace MilitorQueen.Tests
         {
             List<Pawn> released = Release(OpenCell(), out CompMechCarrier carrier);
             Expect.AreEqual(3, released.Count, "militors per release");
-            Expect.AreEqual(600 - 3 * 50, carrier.IngredientCount, "steel left");
+            Expect.AreEqual(960 - 3 * 40, carrier.IngredientCount, "steel left");
             foreach (Pawn pawn in released)
             {
                 Expect.ReferencesAreEqual(Militor, pawn.kindDef, "released kind");
@@ -134,6 +134,18 @@ namespace MilitorQueen.Tests
             Pawn militor = Release(OpenCell(), out _).First();
             AccessTools.Field(typeof(CompMechPowerCell), "powerTicksLeft").SetValue(militor.GetComp<CompMechPowerCell>(), 5);
             yield return new WaitUntilTimeout(() => militor.Dead, 250);
+        }
+
+        [Test]
+        public void QueenStoresAsManyReleasesAsTheWarQueen()
+        {
+            int Releases(CompProperties_MechCarrier carrier) => carrier.maxIngredientCount / (carrier.costPerPawn * carrier.maxPawnsToSpawn);
+            var warqueen = ThingDef.Named("Mech_Warqueen").GetCompProperties<CompProperties_MechCarrier>();
+            Expect.AreEqual(Releases(warqueen), Releases(Carrier), "releases with full storage");
+            Expect.AreEqual(Carrier.maxIngredientCount, Carrier.startingIngredientCount, "starts full");
+            float steel = DefDatabase<RecipeDef>.GetNamed("MQ_MilitorQueen").ingredients
+                .Single(i => i.filter.Allows(ThingDefOf.Steel)).GetBaseCount();
+            Expect.AreEqual((float)Carrier.startingIngredientCount, steel, "the recipe pays for the starting steel");
         }
 
         [Test]
@@ -324,8 +336,87 @@ namespace MilitorQueen.Tests
 
             Carrier.summons = originalSummons.Where(s => s.pawnKind == Militor).ToList();
             Expect.AreEqual("MechCarrierRelease".Translate(Militor.labelPlural).ToString(), Label(), "only militors");
-            Carrier.summons = Carrier.summons.Concat(Carrier.summons).ToList();
+            UseSeparateRanges();
             Expect.AreEqual("MQ_ReleaseSwarm".Translate().ToString(), Label(), "several summons");
+            queen.GetComp<CompDistanceMechCarrier>().chosenKind = Militor;
+            Expect.AreEqual("MechCarrierRelease".Translate(Militor.labelPlural).ToString(), Label(), "chosen militors");
+        }
+
+        [Test]
+        public void PlayerCanChooseWhatIsReleased()
+        {
+            UseSeparateRanges();
+            PawnKindDef urchin = PawnKindDef.Named("Mech_WarUrchin");
+            Pawn overseer = SpawnMechanitor(OpenCell());
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, overseer.Position);
+            overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            var carrier = queen.GetComp<CompDistanceMechCarrier>();
+            Expect.IsTrue(carrier.CompGetGizmosExtra().OfType<Command_Action>()
+                .Any(c => c.defaultLabel == "MQ_ChooseSwarm".Translate("MQ_Automatic".Translate())), "menu button, automatic by default");
+
+            // Options: automatic, urchin, militor.
+            List<FloatMenuOption> options = carrier.ChooseOptions().ToList();
+            Expect.AreEqual(3, options.Count, "menu options");
+            foreach ((int option, PawnKindDef kind) in new[] { (1, urchin), (2, Militor) })
+            {
+                options[option].action();
+                HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();
+                carrier.TrySpawnPawns();
+                List<Pawn> released = Map.mapPawns.AllPawnsSpawned.Where(p => !before.Contains(p)).ToList();
+                pawns.AddRange(released);
+                Expect.AreEqual(3, released.Count, "mechs per release");
+                Expect.IsTrue(released.All(p => p.kindDef == kind), "chose " + kind + ", released " + released[0].kindDef);
+            }
+            options[0].action();
+            Expect.IsNull(carrier.FixedKind, "automatic again");
+        }
+
+        [Test]
+        public void ChoiceIsIgnoredForEnemiesAndMissingMechs()
+        {
+            IntVec3 cell = OpenCell();
+            var enemy = Spawn(Queen, Faction.OfMechanoids, cell).GetComp<CompDistanceMechCarrier>();
+            enemy.chosenKind = Militor;
+            Expect.IsNull(enemy.FixedKind, "enemy queen stays automatic");
+            var own = Spawn(Queen, Faction.OfPlayer, cell).GetComp<CompDistanceMechCarrier>();
+            own.chosenKind = PawnKindDef.Named("Mech_Lifter");
+            Expect.IsNull(own.FixedKind, "not one of her summons");
+            Expect.IsTrue(Carrier.summons.Any(s => s.pawnKind == own.NextSummon()), "falls back to her summons");
+        }
+
+        public class SavedComp : IExposable
+        {
+            private readonly ThingComp comp;
+
+            public SavedComp(ThingComp comp) => this.comp = comp;
+
+            public void ExposeData() => comp.PostExposeData();
+        }
+
+        [Test]
+        public void ChoiceSurvivesSavingAndLoading()
+        {
+            IntVec3 cell = OpenCell();
+            var source = Spawn(Queen, Faction.OfPlayer, cell).GetComp<CompDistanceMechCarrier>();
+            var target = Spawn(Queen, Faction.OfPlayer, cell).GetComp<CompDistanceMechCarrier>();
+            source.chosenKind = Militor;
+            string path = Path.GetTempFileName();
+            try
+            {
+                var saved = new SavedComp(source);
+                Scribe.saver.InitSaving(path, "test");
+                Scribe_Deep.Look(ref saved, "comp");
+                Scribe.saver.FinalizeSaving();
+                Scribe.loader.InitLoading(path);
+                Scribe_Deep.Look(ref saved, "comp", target);
+                Scribe.loader.FinalizeLoading();
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+            Expect.ReferencesAreEqual(Militor, target.chosenKind, "loaded choice");
+            Expect.AreEqual(960, target.IngredientCount, "loaded steel");
         }
 
         [Test]

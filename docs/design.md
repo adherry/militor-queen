@@ -10,10 +10,10 @@
 
 | Def | Based on | Difference |
 |---|---|---|
-| `MQ_Mech_MilitorQueen` | `Mech_Warqueen` | `CompProperties_DistanceMechCarrier` releases the summons below, 50 steel each instead of 25 |
+| `MQ_Mech_MilitorQueen` | `Mech_Warqueen` | `CompProperties_DistanceMechCarrier` releases the summons below, 40 steel each instead of 25, 960 stored instead of 600 |
 | `MQ_Mech_SwarmMilitor` | `Mech_Militor` (look, sounds, speed, health, mini-shotgun) | urchin behaviour, see below |
 | `MQ_Mech_SwarmSickle`, `MQ_Mech_SwarmFootman` | `Mech_Sickle`, `Mech_Footman` (More Light Mechs) | same urchin behaviour, only with that mod |
-| `MQ_MilitorQueen` (recipe) | `Warqueen` | same cost and research, large mech gestator |
+| `MQ_MilitorQueen` (recipe) | `Warqueen` | 960 steel instead of 600, otherwise same cost and research, large mech gestator |
 
 Spawning the vanilla `Mech_Militor` would give mechs that need an overseer, bandwidth and recharging. What makes an urchin
 an urchin is all in its def, so the swarm militor takes over exactly that:
@@ -35,7 +35,8 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 
 ## Decisions (user, 2026-12-24)
 
-- 50 steel per militor (600 stored = 12 militors), 3 per release.
+- 40 steel per mech, 3 per release. 960 stored = 8 releases, like the war queen (25 each, 600 stored). She starts full, so
+  the recipe costs the same 960 steel (user, 2026-12-25; before: 50 each, 600 stored).
 - Label "swarm militor", to tell them from normal militors.
 - The queen sometimes appears as a boss mech and drops a powerfocus chip.
 
@@ -58,8 +59,11 @@ sorted into distance classes so more mechs can be added later. A class without m
   its mechs (all equally likely). All 3 mechs of a release are the same kind.
 - Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without More Light
   Mechs that is always the militor.
-- The distance is to the closest active, visible threat. The same rule applies to player and AI queens.
+- The distance is to the closest active, visible threat. AI queens always use it.
 - `Patch_TrySpawnPawns` sets the chosen kind for the length of the vanilla call, because the method isn't virtual.
+
+- Player queens have a menu next to the release button: automatic (default) or one fixed mech (user, 2026-12-25). The choice
+  is saved per queen (`chosenKind`) and set for all selected queens. The menu only shows with more than one summon.
 
 | Distance (cells) | Melee | Medium range (militor) | Long range |
 |---|---|---|---|
@@ -82,11 +86,10 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 ### Known limits
 
 - Raid queens can acquire targets up to 65 cells away and release at once, so their first waves are mostly long range.
-  600 steel is only 4 waves. If too few sickles show up, keep a steel reserve or change cooldown or costs.
+  If too few sickles show up, keep a steel reserve or change the cooldown.
 - All summons cost the same (`costPerPawn`), although a footman has more combat power (75) than a militor (45).
 - The tooltip of the steel bar still names only militors (vanilla uses `spawnPawnKind`).
 
 ## Open questions
 
 - `About/Preview.png` is missing (needed for the workshop).
-- Should player queens also get a manual selector next to the release button? For now they choose automatically like the AI.
