@@ -114,7 +114,7 @@
     <label>militor queen</label>
     <labelPlural>militor queens</labelPlural>
     <race>MQ_Mech_MilitorQueen</race>
-    <combatPower>600</combatPower>
+    <combatPower>750</combatPower>
     <maxPerGroup>3</maxPerGroup>
     <isBoss>true</isBoss>
     <allowInMechClusters>false</allowInMechClusters>
