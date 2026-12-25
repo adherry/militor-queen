@@ -107,16 +107,17 @@ namespace MilitorQueen
             return command;
         }
 
-        private Command_Swarm ChooseCommand()
+        /// <summary>Shows the chosen mech once, or one of each distance class on automatic.</summary>
+        private Command_Action ChooseCommand()
         {
-            return new Command_Swarm(ShownKinds())
-            {
-                defaultLabel = "MQ_ChooseSwarm".Translate(FixedKind?.labelPlural ?? "MQ_Automatic".Translate().ToString()),
-                defaultDesc = "MQ_ChooseSwarmDesc".Translate(),
-                // With several queens selected, one menu sets all of them.
-                alsoClickIfOtherInGroupClicked = false,
-                action = () => Find.WindowStack.Add(new FloatMenu(ChooseOptions().ToList()))
-            };
+            PawnKindDef kind = FixedKind;
+            Command_Action command = kind != null ? new Command_Action { icon = kind.race.uiIcon } : new Command_Swarm(ShownKinds());
+            command.defaultLabel = kind?.labelPlural ?? "MQ_Automatic".Translate();
+            command.defaultDesc = "MQ_ChooseSwarmDesc".Translate();
+            // With several queens selected, one menu sets all of them.
+            command.alsoClickIfOtherInGroupClicked = false;
+            command.action = () => Find.WindowStack.Add(new FloatMenu(ChooseOptions().ToList()));
+            return command;
         }
 
         public IEnumerable<FloatMenuOption> ChooseOptions()

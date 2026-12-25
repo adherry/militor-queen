@@ -352,7 +352,7 @@ namespace MilitorQueen.Tests
             overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
             var carrier = queen.GetComp<CompDistanceMechCarrier>();
             Expect.IsTrue(carrier.CompGetGizmosExtra().OfType<Command_Action>()
-                .Any(c => c.defaultLabel == "MQ_ChooseSwarm".Translate("MQ_Automatic".Translate())), "menu button, automatic by default");
+                .Any(c => c.defaultLabel == "MQ_Automatic".Translate()), "menu button, automatic by default");
 
             // Options: automatic, urchin, militor.
             List<FloatMenuOption> options = carrier.ChooseOptions().ToList();
@@ -378,21 +378,30 @@ namespace MilitorQueen.Tests
             Pawn queen = Spawn(Queen, Faction.OfPlayer, overseer.Position);
             overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
             var carrier = queen.GetComp<CompDistanceMechCarrier>();
-            string Shown()
-            {
-                List<Command_Swarm> buttons = carrier.CompGetGizmosExtra().OfType<Command_Swarm>().ToList();
-                Expect.AreEqual(Carrier.summons.Count > 1 ? 2 : 1, buttons.Count, "release button, and a menu if there is a choice");
-                Expect.IsTrue(buttons.All(b => b.mechs.All(m => m.race.uiIcon != null && m.race.uiIcon != BaseContent.BadTex)), "icons exist");
-                return string.Join(" ", buttons.Select(b => string.Join(",", b.mechs.Select(m => m.defName.Replace("MQ_Mech_Swarm", "")))).Distinct());
-            }
+            string Name(PawnKindDef kind) => kind.defName.Replace("MQ_Mech_Swarm", "");
+            Command_Swarm Release() => carrier.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null);
+            Command_Action Menu() => carrier.CompGetGizmosExtra().OfType<Command_Action>()
+                .SingleOrDefault(c => c.defaultDesc == "MQ_ChooseSwarmDesc".Translate());
+            string Mechs(Command_Action button) => string.Join(",", ((Command_Swarm)button).mechs.Select(Name));
 
             bool moreLightMechs = ModsConfig.IsActive(MoreLightMechs);
-            Expect.AreEqual(moreLightMechs ? "Sickle,Footman,Militor" : "Militor,Militor,Militor", Shown(), "automatic (left, right, front)");
+            Expect.IsTrue(Carrier.summons.All(s => s.pawnKind.race.uiIcon != null && s.pawnKind.race.uiIcon != BaseContent.BadTex), "icons exist");
+            string automatic = moreLightMechs ? "Sickle,Footman,Militor" : "Militor,Militor,Militor";
+            Expect.AreEqual(automatic, Mechs(Release()), "release button on automatic (left, right, front)");
+            Expect.AreEqual(moreLightMechs, Menu() != null, "menu button only if there is a choice");
+            if (moreLightMechs)
+            {
+                Expect.AreEqual(automatic, Mechs(Menu()), "menu button on automatic");
+            }
             foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))
             {
-                string name = kind.defName.Replace("MQ_Mech_Swarm", "");
                 carrier.chosenKind = kind;
-                Expect.AreEqual($"{name},{name},{name}", Shown(), "chosen");
+                Expect.AreEqual($"{Name(kind)},{Name(kind)},{Name(kind)}", Mechs(Release()), "release button with a chosen mech");
+                if (moreLightMechs)
+                {
+                    Expect.IsFalse(Menu() is Command_Swarm, "menu button shows the chosen mech once");
+                    Expect.ReferencesAreEqual(kind.race.uiIcon, Menu().icon, "menu button icon");
+                }
             }
         }
 
