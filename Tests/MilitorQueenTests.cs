@@ -332,7 +332,7 @@ namespace MilitorQueen.Tests
             Pawn overseer = SpawnMechanitor(OpenCell());
             Pawn queen = Spawn(Queen, Faction.OfPlayer, overseer.Position);
             overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
-            string Label() => queen.GetComp<CompMechCarrier>().CompGetGizmosExtra().OfType<Command_ActionWithCooldown>().Single().defaultLabel;
+            string Label() => queen.GetComp<CompMechCarrier>().CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null).defaultLabel;
 
             Carrier.summons = originalSummons.Where(s => s.pawnKind == Militor).ToList();
             Expect.AreEqual("MechCarrierRelease".Translate(Militor.labelPlural).ToString(), Label(), "only militors");
@@ -369,6 +369,31 @@ namespace MilitorQueen.Tests
             }
             options[0].action();
             Expect.IsNull(carrier.FixedKind, "automatic again");
+        }
+
+        [Test]
+        public void ButtonsShowTheReleasedMechs()
+        {
+            Pawn overseer = SpawnMechanitor(OpenCell());
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, overseer.Position);
+            overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            var carrier = queen.GetComp<CompDistanceMechCarrier>();
+            string Shown()
+            {
+                List<Command_Swarm> buttons = carrier.CompGetGizmosExtra().OfType<Command_Swarm>().ToList();
+                Expect.AreEqual(Carrier.summons.Count > 1 ? 2 : 1, buttons.Count, "release button, and a menu if there is a choice");
+                Expect.IsTrue(buttons.All(b => b.mechs.All(m => m.race.uiIcon != null && m.race.uiIcon != BaseContent.BadTex)), "icons exist");
+                return string.Join(" ", buttons.Select(b => string.Join(",", b.mechs.Select(m => m.defName.Replace("MQ_Mech_Swarm", "")))).Distinct());
+            }
+
+            bool moreLightMechs = ModsConfig.IsActive(MoreLightMechs);
+            Expect.AreEqual(moreLightMechs ? "Sickle,Footman,Militor" : "Militor,Militor,Militor", Shown(), "automatic (left, right, front)");
+            foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))
+            {
+                string name = kind.defName.Replace("MQ_Mech_Swarm", "");
+                carrier.chosenKind = kind;
+                Expect.AreEqual($"{name},{name},{name}", Shown(), "chosen");
+            }
         }
 
         [Test]

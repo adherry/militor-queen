@@ -31,7 +31,8 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 - Swarm militor: the vanilla militor textures. Swarm sickle and footman: those of More Light Mechs, referenced by path.
 - To replace them: own 192x192 PNGs (`_south`, `_east`, `_north`) under an `MQ_` path, then change `texPath`/`maskPath`.
 - [AV] Work Queen (workshop 3344087854) ships edited copies of the vanilla art. Don't copy those files.
-- The release button always shows vanilla's urchin icon: `CompMechCarrier` hardcodes `UI/Gizmos/ReleaseWarUrchins`.
+- The release and menu buttons need no textures: `Command_Swarm` draws three mechs from their own textures. A chosen mech
+  shows three times, automatic shows one mech of each distance class.
 
 ## Decisions (user, 2026-12-24)
 

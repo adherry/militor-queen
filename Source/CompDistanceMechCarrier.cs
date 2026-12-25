@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using RimWorld;
-using UnityEngine;
 using Verse;
 using Verse.AI;
 
@@ -56,35 +55,64 @@ namespace MilitorQueen
         {
             foreach (Gizmo gizmo in base.CompGetGizmosExtra())
             {
-                if (Props.summons.Count > 1 && gizmo is Command_ActionWithCooldown release)
+                if (gizmo is Command_ActionWithCooldown release)
                 {
-                    // The vanilla text always names spawnPawnKind.
-                    PawnKindDef kind = FixedKind;
-                    if (kind == null)
+                    yield return ReleaseCommand(release);
+                    if (Props.summons.Count > 1)
                     {
-                        release.defaultLabel = "MQ_ReleaseSwarm".Translate();
-                        release.defaultDesc = "MQ_ReleaseSwarmDesc".Translate(Props.maxPawnsToSpawn, Props.costPerPawn, Props.fixedIngredient.label);
+                        yield return ChooseCommand();
                     }
-                    else
-                    {
-                        release.defaultLabel = "MechCarrierRelease".Translate(kind.labelPlural);
-                        release.defaultDesc = "MechCarrierDesc".Translate(Props.maxPawnsToSpawn, kind.labelPlural, kind.label, Props.costPerPawn, Props.fixedIngredient.label);
-                    }
-                    yield return gizmo;
-                    yield return ChooseCommand(kind);
-                    continue;
                 }
-                yield return gizmo;
+                else
+                {
+                    yield return gizmo;
+                }
             }
         }
 
-        private Command_Action ChooseCommand(PawnKindDef current)
+        /// <summary>The mechs on the buttons: the chosen one, or one of each distance class, closest first.</summary>
+        private List<PawnKindDef> ShownKinds()
         {
-            return new Command_Action
+            if (FixedKind != null || Props.summons.Count == 0)
             {
-                defaultLabel = "MQ_ChooseSwarm".Translate(current?.labelPlural ?? "MQ_Automatic".Translate().ToString()),
+                return new List<PawnKindDef> { FixedKind ?? Props.spawnPawnKind };
+            }
+            return Props.summons.GroupBy(s => s.distanceClass).OrderBy(g => g.Key.index).Select(g => g.First().pawnKind).ToList();
+        }
+
+        /// <summary>The vanilla button with our mechs instead of urchins. Its text always names spawnPawnKind.</summary>
+        private Command_Swarm ReleaseCommand(Command_ActionWithCooldown vanilla)
+        {
+            var command = new Command_Swarm(ShownKinds())
+            {
+                defaultLabel = vanilla.defaultLabel,
+                defaultDesc = vanilla.defaultDesc,
+                action = vanilla.action,
+                cooldownPercentGetter = vanilla.cooldownPercentGetter,
+                hotKey = vanilla.hotKey,
+                Disabled = vanilla.Disabled,
+                disabledReason = vanilla.disabledReason
+            };
+            PawnKindDef kind = FixedKind;
+            if (kind != null)
+            {
+                command.defaultLabel = "MechCarrierRelease".Translate(kind.labelPlural);
+                command.defaultDesc = "MechCarrierDesc".Translate(Props.maxPawnsToSpawn, kind.labelPlural, kind.label, Props.costPerPawn, Props.fixedIngredient.label);
+            }
+            else if (Props.summons.Count > 1)
+            {
+                command.defaultLabel = "MQ_ReleaseSwarm".Translate();
+                command.defaultDesc = "MQ_ReleaseSwarmDesc".Translate(Props.maxPawnsToSpawn, Props.costPerPawn, Props.fixedIngredient.label);
+            }
+            return command;
+        }
+
+        private Command_Swarm ChooseCommand()
+        {
+            return new Command_Swarm(ShownKinds())
+            {
+                defaultLabel = "MQ_ChooseSwarm".Translate(FixedKind?.labelPlural ?? "MQ_Automatic".Translate().ToString()),
                 defaultDesc = "MQ_ChooseSwarmDesc".Translate(),
-                icon = current?.race.uiIcon ?? ContentFinder<Texture2D>.Get("UI/Gizmos/ReleaseWarUrchins"),
                 // With several queens selected, one menu sets all of them.
                 alsoClickIfOtherInGroupClicked = false,
                 action = () => Find.WindowStack.Add(new FloatMenu(ChooseOptions().ToList()))
