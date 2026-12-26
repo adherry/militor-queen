@@ -5,7 +5,7 @@
   <ThingDef ParentName="LightMechanoid">
     <defName>MQ_Mech_SwarmFootman</defName>
     <label>swarm footman</label>
-    <description>A footman formed inside a militor queen. It carries the same needle launcher as other footmen, but runs on a power cell that can't be recharged. It needs no mechanitor and attacks enemies on its own until the cell is empty.</description>
+    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy militor queen mech. Swarm footmen are expendable fighters designed to swarm-attack enemies. They are armed with a needle launcher and have a non-rechargeable power source.</description>
     <tools>
       <li>
         <label>front left leg</label>

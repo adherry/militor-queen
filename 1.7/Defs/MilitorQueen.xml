@@ -4,7 +4,7 @@
   <ThingDef ParentName="SuperHeavyMechanoid">
     <defName>MQ_Mech_MilitorQueen</defName>
     <label>militor queen</label>
-    <description>An ultra-heavy mech related to the war queen. Its built-in gestator is set up for a bigger pattern: fed with steel, it forms militors within its carapace and releases them into combat.\n\nThese swarm militors run on a power cell that can't be recharged. They fight on their own until it is empty.</description>
+    <description>An ultra-heavy mech related to the war queen. Its built-in gestator is set up for bigger patterns: fed with steel, it forms militors within its carapace and releases them into combat.</description>
     <statBases>
       <MoveSpeed>1.6</MoveSpeed>
       <EnergyShieldRechargeRate>0.5</EnergyShieldRechargeRate>
