@@ -6,11 +6,9 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Adds the militor queen, an ultra-heavy mechanoid like the war queen that builds and releases militors instead of war urchins.
+  <description>Adds the militor queen, an ultra-heavy mechanoid like the war queen that releases militors instead of war urchins. Like urchins, they need no bandwidth, fight on their own and die when their power cell runs out.
 
-The released militors behave like war urchins: they need no bandwidth, look for enemies by themselves, and shut down for good when their power cell runs out.
-
-With More Light Mechs by CupofCoffee she also releases sickles and footmen. Which one depends on the distance to the closest enemy: mostly sickles when it is close, militors in between, and footmen when it is far away. For your own queens you can also choose the mech yourself.
+With More Light Mechs by CupofCoffee she also releases sickles and footmen, depending on the distance to the enemy. For your own queens you can also choose the mech yourself.
 
 Languages: English, German.</description>
   <modDependencies>
