@@ -267,6 +267,101 @@ namespace MilitorQueen.Tests
             Expect.AreEqual("3:1,6:1", swapped, "war queen waves with a militor queen (wave:war queens)");
         }
 
+        private static void SetSteel(CompMechCarrier carrier, int count)
+        {
+            carrier.GetDirectlyHeldThings().ClearAndDestroyContents();
+            Thing steel = ThingMaker.MakeThing(ThingDefOf.Steel);
+            steel.stackCount = count;
+            carrier.GetDirectlyHeldThings().TryAdd(steel, count);
+        }
+
+        /// <summary>An urchin for 150 steel, a lifter for 20 and a militor for the default.</summary>
+        private static void UseDifferentCosts()
+        {
+            DistanceClassDef always = ClassOnlyAt(0f, 100f);
+            always.chanceWithoutEnemy = 1f;
+            Carrier.summons = new List<Summon>
+            {
+                new Summon { pawnKind = PawnKindDef.Named("Mech_WarUrchin"), distanceClass = always, cost = 150 },
+                new Summon { pawnKind = PawnKindDef.Named("Mech_Lifter"), distanceClass = always, cost = 20 },
+                new Summon { pawnKind = Militor, distanceClass = always }
+            };
+        }
+
+        [TestCase("Mech_WarUrchin", 960, 3, 510)]
+        [TestCase("Mech_WarUrchin", 320, 2, 20)]
+        [TestCase("Mech_WarUrchin", 149, 0, 149)]
+        [TestCase("Mech_Lifter", 30, 1, 10)]
+        [TestCase("MQ_Mech_SwarmMilitor", 960, 3, 840)]
+        public void EachMechHasItsOwnCost(string kind, int steel, int count, int left)
+        {
+            UseDifferentCosts();
+            IntVec3 cell = OpenCell();
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, cell);
+            SpawnMechanitor(cell).relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            var carrier = queen.GetComp<CompDistanceMechCarrier>();
+            carrier.chosenKind = PawnKindDef.Named(kind);
+            SetSteel(carrier, steel);
+            AcceptanceReport canSpawn = carrier.CanSpawn;
+            Expect.AreEqual(count > 0, canSpawn.Accepted, "can release");
+            if (count == 0)
+            {
+                Expect.AreEqual("MechCarrierNotEnoughResources".Translate().ToString(), canSpawn.Reason, "reason");
+            }
+            HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();
+            carrier.TrySpawnPawns();
+            List<Pawn> released = Map.mapPawns.AllPawnsSpawned.Where(p => !before.Contains(p)).ToList();
+            pawns.AddRange(released);
+            Expect.AreEqual(count, released.Count, "released mechs");
+            Expect.IsTrue(released.All(p => p.kindDef.defName == kind), "released kind");
+            Expect.AreEqual(left, carrier.IngredientCount, "steel left");
+            Expect.AreEqual(40, Carrier.costPerPawn, "shared default cost is restored");
+        }
+
+        [TestCase("<li><cost>150</cost></li>", 150)]
+        [TestCase("<li></li>", 40)]
+        public void CostIsReadFromXml(string xml, int expected)
+        {
+            var document = new System.Xml.XmlDocument();
+            document.LoadXml(xml);
+            Expect.AreEqual(expected, Carrier.CostOf(DirectXmlToObject.ObjectFromXml<Summon>(document.DocumentElement, false)), "cost");
+        }
+
+        [Test]
+        public void AutomaticOnlyPicksMechsItCanPayFor()
+        {
+            UseDifferentCosts();
+            string Kinds(int steel) => string.Join(",", Enumerable.Range(0, 300)
+                .Select(_ => Carrier.RandomSummon(5f, steel).defName).Distinct().OrderBy(n => n));
+            Expect.AreEqual("Mech_Lifter,Mech_WarUrchin,MQ_Mech_SwarmMilitor", Kinds(150), "enough for all");
+            Expect.AreEqual("Mech_Lifter,MQ_Mech_SwarmMilitor", Kinds(149), "too little for the urchin");
+            Expect.AreEqual("Mech_Lifter", Kinds(39), "enough for the lifter only");
+            Carrier.summons.RemoveAll(s => s.pawnKind == Militor);
+            Expect.IsFalse(Kinds(10).Contains("Militor"), "never a mech outside her list");
+
+            var enemy = Spawn(Queen, Faction.OfMechanoids, OpenCell()).GetComp<CompDistanceMechCarrier>();
+            SetSteel(enemy, 20);
+            Expect.IsTrue(enemy.CanSpawn.Accepted, "the cheapest mech is enough to release");
+            SetSteel(enemy, 19);
+            Expect.IsFalse(enemy.CanSpawn.Accepted, "too little for any mech");
+        }
+
+        [Test]
+        public void TextsShowTheCost()
+        {
+            UseDifferentCosts();
+            IntVec3 cell = OpenCell();
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, cell);
+            SpawnMechanitor(cell).relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            var carrier = queen.GetComp<CompDistanceMechCarrier>();
+            string Desc() => carrier.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null).defaultDesc;
+            Expect.IsTrue(Desc().Contains("20-150"), "range on automatic: " + Desc());
+            carrier.chosenKind = PawnKindDef.Named("Mech_WarUrchin");
+            Expect.IsTrue(Desc().Contains("150") && !Desc().Contains("20-150"), "cost of the chosen mech: " + Desc());
+            List<string> options = carrier.ChooseOptions().Select(o => o.Label).ToList();
+            Expect.IsTrue(options[1].Contains("150") && options[3].Contains("40"), string.Join(", ", options));
+        }
+
         private static DistanceClassDef ClassOnlyAt(float from, float to)
         {
             return new DistanceClassDef

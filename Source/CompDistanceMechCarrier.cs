@@ -16,7 +16,10 @@ namespace MilitorQueen
         /// <summary>The player's choice, if it applies and its mech is still available.</summary>
         public PawnKindDef FixedKind => parent.Faction == Faction.OfPlayer && Props.summons.Any(s => s.pawnKind == chosenKind) ? chosenKind : null;
 
-        public PawnKindDef NextSummon() => FixedKind ?? Props.RandomSummon(EnemyDistance());
+        public PawnKindDef NextSummon() => FixedKind ?? Props.RandomSummon(EnemyDistance(), IngredientCount);
+
+        /// <summary>What the next release needs at least per mech.</summary>
+        public int NextCost => FixedKind != null ? Props.CostOf(FixedKind) : Props.LowestCost;
 
         public override void PostExposeData()
         {
@@ -110,16 +113,17 @@ namespace MilitorQueen
                 Disabled = vanilla.Disabled,
                 disabledReason = vanilla.disabledReason
             };
-            PawnKindDef kind = FixedKind;
+            PawnKindDef kind = FixedKind ?? (Props.summons.Count == 1 ? Props.summons[0].pawnKind : null);
             if (kind != null)
             {
                 command.defaultLabel = "MechCarrierRelease".Translate(kind.labelPlural);
-                command.defaultDesc = "MechCarrierDesc".Translate(Props.maxPawnsToSpawn, kind.labelPlural, kind.label, Props.costPerPawn, Props.fixedIngredient.label);
+                command.defaultDesc = "MechCarrierDesc".Translate(Props.maxPawnsToSpawn, kind.labelPlural, kind.label, Props.CostOf(kind), Props.fixedIngredient.label);
             }
             else if (Props.summons.Count > 1)
             {
+                string cost = Props.LowestCost == Props.HighestCost ? Props.LowestCost.ToString() : Props.LowestCost + "-" + Props.HighestCost;
                 command.defaultLabel = "MQ_ReleaseSwarm".Translate();
-                command.defaultDesc = "MQ_ReleaseSwarmDesc".Translate(Props.maxPawnsToSpawn, Props.costPerPawn, Props.fixedIngredient.label);
+                command.defaultDesc = "MQ_ReleaseSwarmDesc".Translate(Props.maxPawnsToSpawn, cost, Props.fixedIngredient.label);
             }
             return command;
         }
@@ -142,7 +146,7 @@ namespace MilitorQueen
             yield return new FloatMenuOption("MQ_Automatic".Translate().CapitalizeFirst(), () => ChooseForSelected(null));
             foreach (PawnKindDef kind in Props.summons.Select(s => s.pawnKind).Distinct())
             {
-                yield return new FloatMenuOption(kind.labelPlural.CapitalizeFirst(), () => ChooseForSelected(kind));
+                yield return new FloatMenuOption($"{kind.labelPlural.CapitalizeFirst()} ({Props.CostOf(kind)} {Props.fixedIngredient.label})", () => ChooseForSelected(kind));
             }
         }
 
