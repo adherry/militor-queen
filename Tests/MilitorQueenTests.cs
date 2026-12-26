@@ -146,6 +146,31 @@ namespace MilitorQueen.Tests
             }
         }
 
+        [Test]
+        public void SummonsTakeEverythingElseFromTheOriginal()
+        {
+            foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))
+            {
+                PawnKindDef original = PawnKindDef.Named(kind.defName.Replace("MQ_Mech_Swarm", "Mech_"));
+                Expect.AreEqual(Inherited(original), Inherited(kind), kind + " like " + original);
+                Expect.IsTrue(kind.race.modExtensions.NullOrEmpty(), kind + " has no mod extensions");
+            }
+        }
+
+        private static string Inherited(PawnKindDef kind)
+        {
+            ThingDef race = kind.race;
+            return string.Join("\n", new[]
+            {
+                string.Join(",", race.statBases.Select(s => s.stat.defName + "=" + s.value).OrderBy(s => s)),
+                string.Join(",", race.tools.Select(t => t.label + "=" + t.power + "/" + t.cooldownTime)),
+                race.race.body.defName + " " + race.race.baseHealthScale + " " + race.race.baseBodySize,
+                string.Join(",", race.race.lifeStageAges.Select(a => a.minAge + a.soundCall.defName + a.soundWounded.defName + a.soundDeath.defName)),
+                string.Join(",", kind.lifeStages.Select(s => s.bodyGraphicData.texPath + s.bodyGraphicData.maskPath + s.bodyGraphicData.drawSize)),
+                string.Join(",", kind.weaponTags ?? new List<string>()) + " " + kind.combatPower
+            });
+        }
+
         private static string Comps(ThingDef def) => string.Join(",", def.comps.Select(c => c.compClass.Name).OrderBy(n => n));
 
         private static string Needs(Pawn pawn) => string.Join(",", pawn.needs.AllNeeds.Select(n => n.def.defName).OrderBy(n => n));
