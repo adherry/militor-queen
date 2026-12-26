@@ -1,60 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- Stats and textures: More Light Mechs by CupofCoffee (CC BY 4.0). Behaviour: war urchin, see 1.7/Defs/SwarmMilitor.xml. -->
-  <ThingDef ParentName="LightMechanoid">
+  <!-- Everything not listed here comes from the sickle of More Light Mechs by CupofCoffee (named in Patches/SwarmBases.xml).
+       Behaviour: war urchin, see 1.7/Defs/SwarmMilitor.xml. -->
+  <ThingDef ParentName="MQ_SickleBase">
     <defName>MQ_Mech_SwarmSickle</defName>
     <label>swarm sickle</label>
     <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy militor queen mech. Swarm sickles are expendable fighters designed to swarm-attack enemies. They are armed with two armblades and have a non-rechargeable power source.</description>
-    <tools>
-      <li>
-        <label>left blade</label>
-        <labelNoLocation>blade</labelNoLocation>
-        <capacities>
-          <li>Cut</li>
-          <li>Stab</li>
-        </capacities>
-        <power>15</power>
-        <cooldownTime>4</cooldownTime>
-        <linkedBodyPartsGroup>LeftBlade</linkedBodyPartsGroup>
-        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
-      </li>
-      <li>
-        <label>right blade</label>
-        <labelNoLocation>blade</labelNoLocation>
-        <capacities>
-          <li>Cut</li>
-          <li>Stab</li>
-        </capacities>
-        <power>15</power>
-        <cooldownTime>4</cooldownTime>
-        <linkedBodyPartsGroup>RightBlade</linkedBodyPartsGroup>
-        <alwaysTreatAsWeapon>true</alwaysTreatAsWeapon>
-      </li>
-    </tools>
-    <statBases>
-      <MoveSpeed>4.5</MoveSpeed>
-    </statBases>
     <race>
-      <body>Scyther</body>
       <thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
-      <lifeStageAges>
-        <li>
-          <def>MechanoidFullyFormed</def>
-          <minAge>0</minAge>
-          <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
-          <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
-          <soundCall>Pawn_Mech_Militor_Call</soundCall>
-        </li>
-        <li>
-          <def>MechanoidFullyFormed</def>
-          <minAge>100</minAge>
-          <soundWounded>Pawn_Mech_Militor_Wounded</soundWounded>
-          <soundDeath>Pawn_Mech_Militor_Death</soundDeath>
-          <soundCall>Pawn_Mech_Militor_Call</soundCall>
-        </li>
-      </lifeStageAges>
     </race>
+    <!-- Drops what other mods add for player mechs, e.g. manning mortars. -->
+    <modExtensions Inherit="False" />
     <!-- Without the inherited comps it needs no overseer, bandwidth or recharging. -->
     <comps Inherit="False">
       <li Class="CompProperties_CanBeDormant" />
@@ -69,34 +26,13 @@
     </comps>
   </ThingDef>
 
-  <PawnKindDef ParentName="LightMechanoidKind">
+  <PawnKindDef ParentName="MQ_SickleKindBase">
     <defName>MQ_Mech_SwarmSickle</defName>
     <label>swarm sickle</label>
     <labelPlural>swarm sickles</labelPlural>
     <race>MQ_Mech_SwarmSickle</race>
-    <combatPower>45</combatPower>
     <allowInMechClusters>false</allowInMechClusters>
     <forceNoDeathNotification>true</forceNoDeathNotification>
-    <lifeStages>
-      <li>
-        <bodyGraphicData>
-          <texPath>Things/Pawn/Mechanoid/Sickle</texPath>
-          <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/Sickle</maskPath>
-          <shaderType>CutoutWithOverlay</shaderType>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.25</drawSize>
-        </bodyGraphicData>
-      </li>
-      <li>
-        <bodyGraphicData>
-          <texPath>Things/Pawn/Mechanoid/SickleAncient</texPath>
-          <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/Sickle</maskPath>
-          <shaderType>CutoutWithOverlay</shaderType>
-          <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>1.25</drawSize>
-        </bodyGraphicData>
-      </li>
-    </lifeStages>
   </PawnKindDef>
 
 </Defs>

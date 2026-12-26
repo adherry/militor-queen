@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+  <!-- ParentName needs a Name attribute, which the original defs don't have. Patches run before inheritance. -->
+  <Operation Class="PatchOperationAttributeAdd">
+    <xpath>Defs/ThingDef[defName="Mech_Militor"]</xpath>
+    <attribute>Name</attribute>
+    <value>MQ_MilitorBase</value>
+  </Operation>
+
+  <Operation Class="PatchOperationAttributeAdd">
+    <xpath>Defs/PawnKindDef[defName="Mech_Militor"]</xpath>
+    <attribute>Name</attribute>
+    <value>MQ_MilitorKindBase</value>
+  </Operation>
+
+</Patch>

@@ -16,12 +16,18 @@
 | `MQ_MilitorQueen` (recipe) | `Warqueen` | 960 steel instead of 600, otherwise same cost and research, large mech gestator |
 
 Spawning the vanilla `Mech_Militor` would give mechs that need an overseer, bandwidth and recharging. What makes an urchin
-an urchin is all in its def, so the swarm militor takes over exactly that:
+an urchin is all in its def. So each swarm mech inherits from its original and takes over exactly that:
 
 - `thinkTreeConstant` = `WarUrchinConstant`: fights, trashes and wanders by itself.
 - `comps Inherit="False"`: no `CompOverseerSubject` (bandwidth, control, going feral) and no `CompMechRepairable`.
 - `CompProperties_MechPowerCell`, 15000 ticks (6 hours): dies when it is empty, never recharges.
 - `forceNoDeathNotification`, and not allowed in mech clusters.
+- `modExtensions Inherit="False"`: other mods use them for player features, e.g. letting militors man mortars.
+
+Everything else (stats, body, tools, sounds, textures, weapon, combat power) comes from the original, including XML
+patches by other mods. `ParentName` needs a `Name` attribute, which the originals don't have, so
+`1.7/Patches/SwarmMilitorBase.xml` and `Mods/MoreLightMechs/Patches/SwarmBases.xml` add `MQ_<Mech>Base` and
+`MQ_<Mech>KindBase`. Names must be unique across def types. The original's mod has to load first (`loadAfter`).
 
 The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can't be resurrected in the gestator, like urchins.
 
@@ -29,7 +35,8 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 
 - Queen: `Things/Pawn/Mechanoid/Warqueen` and `WarqueenAncient`, with our own mask (below).
 - Swarm militor: the vanilla militor textures. Swarm sickle and footman: those of More Light Mechs, referenced by path.
-- To replace them: own 192x192 PNGs (`_south`, `_east`, `_north`) under an `MQ_` path, then change `texPath`/`maskPath`.
+- To replace them: own 192x192 PNGs (`_south`, `_east`, `_north`) under an `MQ_` path, then change `texPath`/`maskPath`
+  (swarm mechs inherit theirs: give them their own `<lifeStages Inherit="False">`).
 - [AV] Work Queen (workshop 3344087854) ships edited copies of the vanilla art. Don't copy those files.
 - The release and menu buttons need no textures: `Command_Swarm` draws three mechs from their own textures. On automatic
   both show one mech of each distance class. With a chosen mech, the release button shows it three times, the menu once.
@@ -98,7 +105,8 @@ The curves are linear in between.
 
 ### Adding a mech
 
-1. Def of the swarm version with urchin behaviour (copy `Mods/MoreLightMechs/Defs/SwarmSickle.xml`), plus German texts.
+1. Name the original by patch (like `Mods/MoreLightMechs/Patches/SwarmBases.xml`) and inherit the swarm version from it
+   (copy `Mods/MoreLightMechs/Defs/SwarmSickle.xml`), plus German texts. Its mod goes into `loadAfter`.
 2. Add it to the `summons` with a class (`Mods/MoreLightMechs/Patches/MoreLightMechs.xml` shows how).
 3. For a mech from another mod, put both into `Mods/<Mod>/` with an `IfModActive` line in `LoadFolders.xml`. File names must
    differ from those in other load folders: the game skips files with the same relative path. Same for language files.
