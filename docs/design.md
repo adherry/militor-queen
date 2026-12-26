@@ -59,8 +59,9 @@ queens apart. The masks are drawn by us: sources in `docs/masks/`, `scripts/rend
 
 ## Decisions (user, 2026-12-24)
 
-- 40 steel per mech, 3 per release. 960 stored = 8 releases, like the war queen (25 each, 600 stored). She starts full, so
-  the recipe costs the same 960 steel (user, 2026-12-25; before: 50 each, 600 stored).
+- 40 steel per mech by default (a summon can set its own `cost`, user, 2026-12-26), 3 per release. 960 stored = 8 releases,
+  like the war queen (25 each, 600 stored). She starts full, so the recipe costs the same 960 steel (user, 2026-12-25;
+  before: 50 each, 600 stored).
 - Label "swarm militor", to tell them from normal militors.
 - The queen sometimes appears as a boss mech and drops a powerfocus chip.
 
@@ -87,7 +88,11 @@ sorted into distance classes so more mechs can be added later. A class without m
 - Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without More Light
   Mechs that is always the militor.
 - The distance is to the closest active, visible threat, including insects that defend their hive. AI queens always use it.
-- `Patch_TrySpawnPawns` sets the chosen kind for the length of the vanilla call, because the method isn't virtual.
+- `cost` of a summon is optional, the default is the queen's `costPerPawn` (40). Automatic only picks mechs she has enough
+  steel for, at least for one of them. With less than 3 times the cost she releases fewer, as in vanilla. The release
+  button shows the range on automatic, the menu the cost of each mech.
+- `Patch_CanSpawn` makes the vanilla steel check use the cost of the chosen mech, or the cheapest one on automatic.
+- `Patch_TrySpawnPawns` sets the chosen kind and its cost for the length of the vanilla call, because the method isn't virtual.
   It also merges the stored steel into one stack first: refills arrive in stacks of 75, and vanilla fails when a stack runs
   out before the last mech of a release.
 
@@ -107,7 +112,8 @@ The curves are linear in between.
 
 1. Name the original by patch (like `Mods/MoreLightMechs/Patches/SwarmBases.xml`) and inherit the swarm version from it
    (copy `Mods/MoreLightMechs/Defs/SwarmSickle.xml`), plus German texts. Its mod goes into `loadAfter`.
-2. Add it to the `summons` with a class (`Mods/MoreLightMechs/Patches/MoreLightMechs.xml` shows how).
+2. Add it to the `summons` with a class (`Mods/MoreLightMechs/Patches/MoreLightMechs.xml` shows how). If it should cost
+   more or less than 40 steel, add e.g. `<cost>150</cost>`.
 3. For a mech from another mod, put both into `Mods/<Mod>/` with an `IfModActive` line in `LoadFolders.xml`. File names must
    differ from those in other load folders: the game skips files with the same relative path. Same for language files.
 
@@ -117,7 +123,7 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 
 - Raid queens can acquire targets up to 65 cells away and release at once, so their first waves are mostly long range.
   If too few sickles show up, keep a steel reserve or change the cooldown.
-- All summons cost the same (`costPerPawn`), although a footman has more combat power (75) than a militor (45).
+- Swarm sickle and footman cost the default 40 steel, although a footman has more combat power (75) than a militor (45).
 - The tooltip of the steel bar still names only militors (vanilla uses `spawnPawnKind`).
 
 ## Open questions
