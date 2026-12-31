@@ -67,10 +67,14 @@ A small diabolus (user, 2026-12-31): once as a mech to gestate, once as a swarm 
 - The queen releases one at a time (`maxCount`) for 120 steel. It is the only mech in the class `MQ_Special`.
 - Not in raids or mech clusters by itself, only released by queens.
 - The shot is a `Projectile_Explosive`, because `Projectile_HellsphereCannon` always explodes with a radius of 4.9. The damage
-  type is the vanilla `Vaporize`: it ignores heat armour up to 100% and does 4 times the damage to walls (200).
+  type `MQ_SmallVaporize` works like the vanilla `Vaporize`, whose worker always plays the effects of the big blast: it ignores heat armour up to 100% and does 4 times the damage to walls (200).
 - 50 damage (user, 2026-12-31; first 60). Measured with 200 adults each on the test difficulty, direct hit: 50 kills 14% of
   player colonists and downs 74%, 60 kills 31% and downs 60%. Of non-player humans 50 kills 64%, 60 kills 72%: they have no
   protection against instant kills.
+- Looks scaled down like the mech (user, 2026-12-31): weapon 0.42 cells, charging glow 0.5, target marker 4. The blast effects
+  are at 60%, so the ring of sparks has a radius of about 2.5 cells instead of 4.2 (measured in a render).
+- The beam animation has 10 frames and must narrow to a line when the cannon fires. If `warmupTime` changes, change
+  `_FramesPerSec` of `MQ_Mote_DiabolitoCannon_Aim` too (a test checks it).
 - The body is the vanilla `Mech_Diabolus`, so its health tab can still list a bulb turret. It has no effect.
 
 ## Queen mask

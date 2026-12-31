@@ -11,7 +11,10 @@
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/HellsphereCannon</texPath>
       <graphicClass>Graphic_Single</graphicClass>
+      <!-- As small compared to the diabolito (1.25) as the original (1) to the diabolus (3). -->
+      <drawSize>0.42</drawSize>
     </graphicData>
+    <equippedDistanceOffset>-0.23</equippedDistanceOffset>
     <tradeability>None</tradeability>
     <destroyOnDrop>true</destroyOnDrop>
     <relicChance>0</relicChance>
@@ -49,9 +52,9 @@
           <canTargetLocations>true</canTargetLocations>
           <canTargetPawns>false</canTargetPawns>
         </targetParams>
-        <aimingLineMote>Mote_HellsphereCannon_Aim</aimingLineMote>
-        <aimingChargeMote>Mote_HellsphereCannon_Charge</aimingChargeMote>
-        <aimingChargeMoteOffset>0.45</aimingChargeMoteOffset>
+        <aimingLineMote>MQ_Mote_DiabolitoCannon_Aim</aimingLineMote>
+        <aimingChargeMote>MQ_Mote_DiabolitoCannon_Charge</aimingChargeMote>
+        <aimingChargeMoteOffset>0.4</aimingChargeMoteOffset>
         <aimingLineMoteFixedLength>15.9</aimingLineMoteFixedLength>
         <aimingTargetMote>MQ_Mote_DiabolitoCannon_Target</aimingTargetMote>
         <burstShotCount>1</burstShotCount>
@@ -85,7 +88,7 @@
       <drawSize>(0.75, 1.5)</drawSize>
     </graphicData>
     <projectile>
-      <damageDef>Vaporize</damageDef>
+      <damageDef>MQ_SmallVaporize</damageDef>
       <damageAmountBase>50</damageAmountBase>
       <speed>75</speed>
       <explosionRadius>1.9</explosionRadius>
@@ -93,6 +96,64 @@
       <filthCount>1</filthCount>
       <explosionSpawnsSingleFilth>true</explosionSpawnsSingleFilth>
     </projectile>
+  </ThingDef>
+
+  <!-- Vanilla Mote_HellsphereCannon_Aim, sped up: its 10 frames narrow to a line in 7.4 seconds (1.35 per second), for the 7.5
+       seconds of the big cannon. If warmupTime changes, set _FramesPerSec to about 10.1 / warmupTime. -->
+  <ThingDef ParentName="MoteBase">
+    <defName>MQ_Mote_DiabolitoCannon_Aim</defName>
+    <thingClass>MoteDualAttached</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <mote>
+      <fadeInTime>0.15</fadeInTime>
+      <fadeOutTime>0.3</fadeOutTime>
+      <solidTime>999999</solidTime>
+      <needsMaintenance>True</needsMaintenance>
+      <rotateTowardsTarget>True</rotateTowardsTarget>
+      <scaleToConnectTargets>True</scaleToConnectTargets>
+      <fadeOutUnmaintained>True</fadeOutUnmaintained>
+    </mote>
+    <graphicData>
+      <texPath>Things/Mote/HellsphereCannon_Aim</texPath>
+      <graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+      <shaderType>MoteHellfireCannon_Aim</shaderType>
+      <shaderParameters>
+        <_DistortionTex>/Things/Mote/Cloudy_C</_DistortionTex>
+        <_NumFrames>10</_NumFrames>
+        <_FramesPerSec>2.53</_FramesPerSec>
+        <_DistortionScrollSpeed>(1.35, 1.35)</_DistortionScrollSpeed>
+        <_Intensity>3</_Intensity>
+        <_DistortionScale>0.082</_DistortionScale>
+      </shaderParameters>
+      <drawSize>(3, 0.9)</drawSize>
+    </graphicData>
+  </ThingDef>
+
+  <!-- Vanilla Mote_HellsphereCannon_Charge at half the size. -->
+  <ThingDef ParentName="MoteBase">
+    <defName>MQ_Mote_DiabolitoCannon_Charge</defName>
+    <thingClass>MoteAttached</thingClass>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <mote>
+      <fadeInTime>0.15</fadeInTime>
+      <fadeOutTime>0.3</fadeOutTime>
+      <solidTime>999999</solidTime>
+      <needsMaintenance>True</needsMaintenance>
+    </mote>
+    <graphicData>
+      <texPath>Things/Mote/HellsphereCannon_ChargeGlow</texPath>
+      <graphicClass>Graphic_MoteWithAgeSecs</graphicClass>
+      <shaderType>MoteHellfireCannon_Charge</shaderType>
+      <shaderParameters>
+        <_RandomTex>/Things/Mote/RandomFlicker</_RandomTex>
+        <_FlickerFrequency>0.25</_FlickerFrequency>
+        <_FlickerAmount>0.6</_FlickerAmount>
+        <_InnerCircleIntensity>0.1</_InnerCircleIntensity>
+        <_InnerCircleSize>0.4</_InnerCircleSize>
+        <_InnerCircleShimmerAmount>0.14</_InnerCircleShimmerAmount>
+      </shaderParameters>
+      <drawSize>0.5</drawSize>
+    </graphicData>
   </ThingDef>
 
   <!-- Vanilla Mote_HellsphereCannon_Target (8 cells wide), scaled down to the smaller blast. -->

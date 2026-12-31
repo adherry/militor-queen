@@ -17,5 +17,7 @@
   <MQ_Gun_DiabolitoCannon.tools.barrel.label>Lauf</MQ_Gun_DiabolitoCannon.tools.barrel.label>
   <MQ_Gun_DiabolitoCannon.verbs.Verb_Shoot.label>kleine Höllensphärenkanone</MQ_Gun_DiabolitoCannon.verbs.Verb_Shoot.label>
   <MQ_Bullet_DiabolitoCannon.label>Schuss der kleinen Höllensphärenkanone</MQ_Bullet_DiabolitoCannon.label>
+  <MQ_Mote_DiabolitoCannon_Aim.label>Mote</MQ_Mote_DiabolitoCannon_Aim.label>
+  <MQ_Mote_DiabolitoCannon_Charge.label>Mote</MQ_Mote_DiabolitoCannon_Charge.label>
   <MQ_Mote_DiabolitoCannon_Target.label>Mote</MQ_Mote_DiabolitoCannon_Target.label>
 </LanguageData>

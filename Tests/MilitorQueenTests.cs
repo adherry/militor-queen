@@ -462,11 +462,39 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        public void CannonLooksScaledDown()
+        {
+            ThingDef own = ThingDef.Named("MQ_Gun_DiabolitoCannon");
+            ThingDef original = ThingDef.Named("Gun_HellsphereCannon");
+            float scale = Diabolito.lifeStages[0].bodyGraphicData.drawSize.x / PawnKindDef.Named("Mech_Diabolus").lifeStages[0].bodyGraphicData.drawSize.x;
+            Expect.IsTrue(Mathf.Abs(own.graphicData.drawSize.x / original.graphicData.drawSize.x - scale) < 0.01f, "weapon size " + own.graphicData.drawSize.x);
+            // The beam narrows to a line when the cannon fires, so both show the same number of frames.
+            float frames = BeamFrames(own), originalFrames = BeamFrames(original);
+            Expect.IsTrue(originalFrames > 0f && Mathf.Abs(frames - originalFrames) < 0.1f, "beam frames " + frames + " instead of " + originalFrames);
+
+            DamageDef damage = ThingDef.Named("MQ_Bullet_DiabolitoCannon").projectile.damageDef;
+            Expect.AreEqual("MQ_SmallVaporize_Heatwave", damage.explosionCenterEffecter.defName, "blast effect");
+            DamageDef vaporize = DefDatabase<DamageDef>.GetNamed("Vaporize");
+            Expect.ReferencesAreEqual(vaporize.armorCategory, damage.armorCategory, "same armour type");
+            Expect.AreEqual(vaporize.defaultArmorPenetration, damage.defaultArmorPenetration, "same armour penetration");
+            Expect.AreEqual(vaporize.buildingDamageFactorImpassable, damage.buildingDamageFactorImpassable, "same damage to walls");
+        }
+
+        private static float BeamFrames(ThingDef gun)
+        {
+            VerbProperties verb = gun.Verbs.Single();
+            ShaderParameter speed = verb.aimingLineMote.graphicData.shaderParameters
+                .Single(p => (string)AccessTools.Field(typeof(ShaderParameter), "name").GetValue(p) == "_FramesPerSec");
+            return ((Vector4)AccessTools.Field(typeof(ShaderParameter), "value").GetValue(speed)).x * verb.warmupTime;
+        }
+
+        [Test]
         public void DefsHaveNoConfigErrors()
         {
             // The game only reports them in dev mode.
             const string Prefix = "MQ_";
-            IEnumerable<Def> defs = DefDatabase<ThingDef>.AllDefs.Cast<Def>().Concat(DefDatabase<PawnKindDef>.AllDefs).Concat(DefDatabase<RecipeDef>.AllDefs);
+            IEnumerable<Def> defs = DefDatabase<ThingDef>.AllDefs.Cast<Def>().Concat(DefDatabase<PawnKindDef>.AllDefs).Concat(DefDatabase<RecipeDef>.AllDefs)
+                .Concat(DefDatabase<DamageDef>.AllDefs).Concat(DefDatabase<EffecterDef>.AllDefs).Concat(DefDatabase<FleckDef>.AllDefs);
             Expect.AreEqual("", string.Join("\n", defs.Where(d => d.defName.StartsWith(Prefix)).SelectMany(d => d.ConfigErrors().Select(e => d + ": " + e))), "config errors");
         }
 
