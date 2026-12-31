@@ -77,7 +77,8 @@ A small diabolus (user, 2026-12-31): once as a mech to gestate, once as a swarm 
   was replaced. Not in mech clusters. The swarm version only comes from queens.
 - Raid points (`combatPower`): 180, just below a lancer (190). See Raid points below.
 - The shot is a `Projectile_Explosive`, because `Projectile_HellsphereCannon` always explodes with a radius of 4.9. The damage
-  type `MQ_SmallVaporize` works like the vanilla `Vaporize`, whose worker always plays the effects of the big blast: it ignores heat armour up to 100% and does 4 times the damage to walls (200).
+  type `MQ_SmallVaporize` works like the vanilla `Vaporize`, whose worker always plays the effects of the big blast: it ignores heat armour up to 100% (`armorPenetrationBase` on the
+  shot, because `damageAmountBase` switches off the value of the damage type) and does 4 times the damage to walls (200).
 - 50 damage (user, 2026-12-31; first 60). Measured with 200 adults each on the test difficulty, direct hit: 50 kills 14% of
   player colonists and downs 74%, 60 kills 31% and downs 60%. Of non-player humans 50 kills 64%, 60 kills 72%: they have no
   protection against instant kills.
@@ -212,6 +213,9 @@ For players: `AddingMechs.md` in the mod root, uploaded with the mod. Keep its t
    more or less than 40 steel, add e.g. `<cost>150</cost>`. `<maxCount>` limits how many come at once.
 3. For a mech from another mod, put both into `Mods/<Mod>/` with an `IfModActive` line in `LoadFolders.xml`. File names must
    differ from those in other load folders: the game skips files with the same relative path. Same for language files.
+
+Summons with a missing `pawnKind` or `distanceClass` are dropped at load with an error, so a typo in an add-on doesn't break
+the queen.
 
 A new class only needs a `DistanceClassDef` and a mech that uses it.
 

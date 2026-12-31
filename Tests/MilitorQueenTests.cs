@@ -404,6 +404,22 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [ErrorsAllowed("Skipped 2 summon")]
+        [TestCategory("Release")]
+        public void SummonsWithMissingDefsAreSkipped()
+        {
+            Summon militor = Carrier.summons.First(s => s.pawnKind == Militor);
+            // What a misspelled name in an add-on leaves behind.
+            Carrier.summons = new List<Summon> { new Summon { distanceClass = militor.distanceClass }, militor, new Summon { pawnKind = Militor } };
+            Carrier.ResolveReferences(Queen.race);
+            Expect.AreEqual(1, Carrier.summons.Count, "summons left");
+            Expect.ReferencesAreEqual(militor, Carrier.summons[0], "the valid summon stays");
+            var enemy = Spawn(Queen, Faction.OfMechanoids, OpenCell()).GetComp<CompDistanceMechCarrier>();
+            Expect.IsTrue(enemy.CanSpawn.Accepted, "an enemy queen can still release");
+            Expect.ReferencesAreEqual(Militor, enemy.NextSummon(), "next mech");
+        }
+
+        [Test]
         [TestCategory("Release")]
         public void AutomaticOnlyPicksMechsItCanPayFor()
         {
@@ -551,7 +567,8 @@ namespace MilitorQueen.Tests
             Expect.AreEqual("MQ_SmallVaporize_Heatwave", damage.explosionCenterEffecter.defName, "blast effect");
             DamageDef vaporize = DefDatabase<DamageDef>.GetNamed("Vaporize");
             Expect.ReferencesAreEqual(vaporize.armorCategory, damage.armorCategory, "same armour type");
-            Expect.AreEqual(vaporize.defaultArmorPenetration, damage.defaultArmorPenetration, "same armour penetration");
+            // Of the shot, because it can differ from the one of the damage type.
+            Expect.AreEqual(vaporize.defaultArmorPenetration, ThingDef.Named("MQ_Bullet_DiabolitoCannon").projectile.GetArmorPenetration(), "same armour penetration");
             Expect.AreEqual(vaporize.buildingDamageFactorImpassable, damage.buildingDamageFactorImpassable, "same damage to walls");
         }
 

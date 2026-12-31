@@ -90,6 +90,8 @@
     <projectile>
       <damageDef>MQ_SmallVaporize</damageDef>
       <damageAmountBase>50</damageAmountBase>
+      <!-- With a damageAmountBase the game ignores the damage type's penetration and would use 50 * 0.015. -->
+      <armorPenetrationBase>1</armorPenetrationBase>
       <speed>75</speed>
       <explosionRadius>1.9</explosionRadius>
       <filth>Filth_BlastMark</filth>
