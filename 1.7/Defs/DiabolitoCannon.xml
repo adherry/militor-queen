@@ -6,7 +6,7 @@
   <ThingDef ParentName="BaseGun">
     <defName>MQ_Gun_DiabolitoCannon</defName>
     <label>small hellsphere cannon</label>
-    <description>A scaled-down hellsphere cannon. It must hold a bead on its target for a few seconds while charging. The heat of the explosion will ignite anything nearby. It cannot fire at close-up targets.</description>
+    <description>A scaled-down hellsphere cannon. It must hold a bead on its target for several seconds while charging. The heat of the explosion will ignite anything nearby. It cannot fire at close-up targets.</description>
     <techLevel>Spacer</techLevel>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponRanged/HellsphereCannon</texPath>

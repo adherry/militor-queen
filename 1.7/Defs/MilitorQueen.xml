@@ -4,7 +4,7 @@
   <ThingDef ParentName="SuperHeavyMechanoid">
     <defName>MQ_Mech_MilitorQueen</defName>
     <label>swarm queen</label>
-    <description>An ultra-heavy mech related to the war queen. Its built-in gestator is set up for bigger patterns: fed with steel, it forms a swarm of mechs within its carapace and releases them into combat.</description>
+    <description>An ultra-heavy mech with a built-in mech gestator. Even larger than the war queen, the swarm queen can form militors and other small combat mechs within its massive carapace when fed with steel, and deploy them into combat.</description>
     <statBases>
       <MoveSpeed>1.6</MoveSpeed>
       <EnergyShieldRechargeRate>0.5</EnergyShieldRechargeRate>
@@ -126,18 +126,18 @@
     <maxPerGroup>3</maxPerGroup>
     <isBoss>true</isBoss>
     <allowInMechClusters>false</allowInMechClusters>
-    <controlGroupPortraitZoom>0.7</controlGroupPortraitZoom>
+    <controlGroupPortraitZoom>0.62</controlGroupPortraitZoom>
     <lifeStages>
-      <!-- Vanilla war queen textures with an own mask, see docs/design.md. -->
+      <!-- Vanilla war queen textures with an own mask, slightly bigger (war queen: 3), see docs/design.md. -->
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Mechanoid/Warqueen</texPath>
           <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/MQ_MechMilitorQueen</maskPath>
           <shaderType>CutoutWithOverlay</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3</drawSize>
+          <drawSize>3.4</drawSize>
           <shadowData>
-            <volume>(0.7, 0.8, 0.7)</volume>
+            <volume>(0.8, 0.9, 0.8)</volume>
           </shadowData>
         </bodyGraphicData>
       </li>
@@ -147,9 +147,9 @@
           <maskPath>Things/Pawn/Mechanoid/AllegianceOverlays/MQ_MechMilitorQueen</maskPath>
           <shaderType>CutoutWithOverlay</shaderType>
           <graphicClass>Graphic_Multi</graphicClass>
-          <drawSize>3</drawSize>
+          <drawSize>3.4</drawSize>
           <shadowData>
-            <volume>(0.7, 0.8, 0.7)</volume>
+            <volume>(0.8, 0.9, 0.8)</volume>
           </shadowData>
         </bodyGraphicData>
       </li>
@@ -159,7 +159,7 @@
   <RecipeDef ParentName="SuperHeavyMechanoidRecipe">
     <defName>MQ_MilitorQueen</defName>
     <label>gestate swarm queen</label>
-    <description>Gestate a swarm queen mechanoid. She starts without steel and cannot release mechs until she is filled.</description>
+    <description>Gestate a swarm queen mechanoid. It starts without steel and must be filled before it can release mechs.</description>
     <recipeUsers>
       <li>LargeMechGestator</li>
     </recipeUsers>

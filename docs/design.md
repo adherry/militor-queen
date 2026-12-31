@@ -17,7 +17,7 @@ existing queens from saves.
 
 | Def | Based on | Difference |
 |---|---|---|
-| `MQ_Mech_MilitorQueen` | `Mech_Warqueen` | `CompProperties_DistanceMechCarrier` releases the summons below, 40 steel each by default instead of 25, 1200 stored instead of 600 |
+| `MQ_Mech_MilitorQueen` | `Mech_Warqueen` | `CompProperties_DistanceMechCarrier` releases the summons below, 40 steel each by default instead of 25, 1200 stored instead of 600, drawn slightly bigger (3.4 instead of 3) |
 | `MQ_Mech_SwarmMilitor` | `Mech_Militor` (look, sounds, speed, health, mini-shotgun) | urchin behaviour, see below |
 | `MQ_Mech_SwarmSickle`, `MQ_Mech_SwarmFootman` | `Mech_Sickle`, `Mech_Footman` (More Light Mechs) | same urchin behaviour, only with that mod |
 | `MQ_Mech_SwarmPsiloid` | `Mech_Psiloid` (Rimsenal Faction Pack - Spacer) | same urchin behaviour, keeps its shield, only with that mod |

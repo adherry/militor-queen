@@ -276,6 +276,19 @@ namespace MilitorQueen.Tests
 
         [Test]
         [TestCategory("Queen")]
+        public void QueenIsDrawnBiggerThanAWarQueen()
+        {
+            PawnKindDef warqueen = PawnKindDef.Named("Mech_Warqueen");
+            Expect.AreEqual(warqueen.lifeStages.Count, Queen.lifeStages.Count, "life stages");
+            for (int stage = 0; stage < Queen.lifeStages.Count; stage++)
+            {
+                Expect.IsTrue(Queen.lifeStages[stage].bodyGraphicData.drawSize.x > warqueen.lifeStages[stage].bodyGraphicData.drawSize.x,
+                    "bigger in life stage " + stage);
+            }
+        }
+
+        [Test]
+        [TestCategory("Queen")]
         public void EnemyQueenDropsAPowerfocusChip()
         {
             IntVec3 cell = OpenCell();

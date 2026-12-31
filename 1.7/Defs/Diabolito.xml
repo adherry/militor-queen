@@ -5,7 +5,7 @@
   <ThingDef Name="MQ_DiabolitoBase" ParentName="BaseMechanoidWalker">
     <defName>MQ_Mech_Diabolito</defName>
     <label>diabolito</label>
-    <description>A small mechanoid built after the diabolus. Its scaled-down hellsphere cannon charges faster than the original, but has far less power and a smaller blast. The cannon cannot fire at close-up targets, so the diabolito is vulnerable to anyone who gets close.</description>
+    <description>A small combat mechanoid patterned after the diabolus. Its scaled-down hellsphere cannon charges faster than the original, but has far less power and a smaller blast radius. It cannot fire at close-up targets, so the diabolito is vulnerable to anyone who can get close.</description>
     <statBases>
       <MoveSpeed>2.8</MoveSpeed>
       <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
@@ -162,7 +162,7 @@
   <ThingDef ParentName="MQ_DiabolitoBase">
     <defName>MQ_Mech_SwarmDiabolito</defName>
     <label>swarm diabolito</label>
-    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy swarm queen mech. Swarm diabolitos are expendable fighters designed to break up defensive positions. They are armed with a scaled-down hellsphere cannon and have a non-rechargeable power source.</description>
+    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy swarm queen mech. Swarm diabolitos are expendable fighters designed for siegebreaking. They are armed with a scaled-down hellsphere cannon and have a non-rechargeable power source.</description>
     <race>
       <thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
     </race>
