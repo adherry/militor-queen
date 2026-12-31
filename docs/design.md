@@ -85,6 +85,8 @@ A small diabolus (user, 2026-12-31): once as a mech to gestate, once as a swarm 
   are at 60%, so the ring of sparks has a radius of about 2.5 cells instead of 4.2 (measured in a render).
 - The beam animation has 10 frames and must narrow to a line when the cannon fires. If `warmupTime` changes, change
   `_FramesPerSec` of `MQ_Mote_DiabolitoCannon_Aim` too (a test checks it).
+- The beam starts at the small cannon (user, 2026-12-31). Its texture is empty at the start, so the vanilla beam only shows
+  1.5 to 1.8 cells from the mech. `Mote_DiabolitoAim` begins it 1.3 cells further back; the far end doesn't move.
 - The body is the vanilla `Mech_Diabolus`, so its health tab can still list a bulb turret. It has no effect.
 
 ### Raid points

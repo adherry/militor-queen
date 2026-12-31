@@ -542,6 +542,31 @@ namespace MilitorQueen.Tests
             Expect.AreEqual(vaporize.buildingDamageFactorImpassable, damage.buildingDamageFactorImpassable, "same damage to walls");
         }
 
+        [Test]
+        [TestCategory("Diabolito")]
+        public void BeamStartsAtTheSmallCannon()
+        {
+            Pawn mech = Spawn(Diabolito, Faction.OfPlayer, OpenCell());
+            VerbProperties verb = ThingDef.Named("MQ_Gun_DiabolitoCannon").Verbs.Single();
+            float length = verb.aimingLineMoteFixedLength.Value;
+            foreach (Vector3 direction in new[] { Vector3.right, Vector3.left, new Vector3(0.6f, 0f, 0.8f) })
+            {
+                // Attached like in Stance_Warmup.
+                Vector3 end = mech.DrawPos + direction * length;
+                IntVec3 cell = end.ToIntVec3();
+                Mote beam = MoteMaker.MakeInteractionOverlay(verb.aimingLineMote, mech, new TargetInfo(cell, Map), Vector3.zero, end - cell.ToVector3Shifted());
+                AccessTools.Method(beam.GetType(), "DrawAt").Invoke(beam, new object[] { beam.DrawPos, false });
+                Vector3 half = direction * beam.linearScale.z / 2f;
+                float start = Vector3.Dot(beam.exactPosition - half - mech.DrawPos, direction);
+                float endError = (beam.exactPosition + half - end).MagnitudeHorizontal();
+                beam.Destroy();
+                // The texture shows nothing in about the first tenth.
+                float visible = start + beam.linearScale.z * 0.1f;
+                Expect.IsTrue(Mathf.Abs(visible - verb.aimingChargeMoteOffset) < 0.2f, direction + ": beam visible from " + visible);
+                Expect.IsTrue(endError < 0.05f, direction + ": far end moved by " + endError);
+            }
+        }
+
         private static float BeamFrames(ThingDef gun)
         {
             VerbProperties verb = gun.Verbs.Single();
