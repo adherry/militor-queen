@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MQ_MilitorQueen.label>Schwarmkönigin entwickeln</MQ_MilitorQueen.label>
-  <MQ_MilitorQueen.description>Entwickle einen Schwarmkönigin-Mechanoiden. Sie startet ohne Stahl und kann erst Mechs freigeben, wenn sie befüllt wurde.</MQ_MilitorQueen.description>
+  <MQ_MilitorQueen.description>Entwickle einen Schwarmkönigin-Mechanoiden. Er startet ohne Stahl und muss befüllt werden, bevor er Mechs freigeben kann.</MQ_MilitorQueen.description>
   <MQ_MilitorQueen.jobString>Entwickelt Mechanoiden.</MQ_MilitorQueen.jobString>
   <MQ_Diabolito.label>Diabolito entwickeln</MQ_Diabolito.label>
   <MQ_Diabolito.description>Entwickle einen Diabolito-Mechanoiden.</MQ_Diabolito.description>

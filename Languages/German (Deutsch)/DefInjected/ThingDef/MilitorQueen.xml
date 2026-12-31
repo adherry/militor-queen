@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MQ_Mech_MilitorQueen.label>Schwarmkönigin</MQ_Mech_MilitorQueen.label>
-  <MQ_Mech_MilitorQueen.description>Ein ultraschwerer Mech, der mit der Kriegskönigin verwandt ist. Sein integrierter Gestator ist auf größere Typen ausgelegt: Mit Stahl versorgt, produziert er in seinem Panzer einen Schwarm von Mechs und schickt sie in den Kampf.</MQ_Mech_MilitorQueen.description>
+  <MQ_Mech_MilitorQueen.description>Ein ultraschwerer Mech mit integriertem Mech-Gestator. Die Schwarmkönigin ist noch größer als die Kriegskönigin und kann, sofern sie mit Stahl versorgt wird, in ihrem massiven Panzer Militoren und andere kleine Kampfmechs produzieren und sie in den Kampf schicken.</MQ_Mech_MilitorQueen.description>
   <MQ_Mech_MilitorQueen.tools.head.label>Kopf</MQ_Mech_MilitorQueen.tools.head.label>
   <MQ_Mech_SwarmMilitor.label>Schwarm-Militor</MQ_Mech_SwarmMilitor.label>
   <MQ_Mech_SwarmMilitor.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Schwarmkönigin produziert wird. Schwarm-Militoren sind entbehrliche Kampfeinheiten, die für den Schwarmangriff auf Feinde entwickelt wurden. Sie verfügen über eine Mini-Schrotflinte und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmMilitor.description>
   <MQ_Mech_SwarmMilitor.tools.head.label>Kopf</MQ_Mech_SwarmMilitor.tools.head.label>
   <MQ_Mech_Diabolito.label>Diabolito</MQ_Mech_Diabolito.label>
-  <MQ_Mech_Diabolito.description>Ein kleiner Mechanoid nach dem Vorbild des Diabolus. Seine verkleinerte Höllensphärenkanone lädt schneller als das Original, hat aber weitaus weniger Schusskraft und einen kleineren Explosionsradius. Die Kanone kann nicht auf nahe Ziele schießen, weshalb der Diabolito im Nahkampf verwundbar ist.</MQ_Mech_Diabolito.description>
+  <MQ_Mech_Diabolito.description>Ein kleiner, offensiver Mechanoid nach dem Vorbild des Diabolus. Seine verkleinerte Höllensphärenkanone lädt schneller als das Original, hat aber weitaus weniger Schusskraft und einen kleineren Explosionsradius. Die Kanone kann nicht auf nahe Ziele schießen, weshalb der Diabolito im Nahkampf verwundbar ist.</MQ_Mech_Diabolito.description>
   <MQ_Mech_Diabolito.tools.head.label>Kopf</MQ_Mech_Diabolito.tools.head.label>
   <MQ_Mech_SwarmDiabolito.label>Schwarm-Diabolito</MQ_Mech_SwarmDiabolito.label>
   <MQ_Mech_SwarmDiabolito.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Schwarmkönigin produziert wird. Schwarm-Diabolitos sind entbehrliche Kampfeinheiten, die für das Aufbrechen von Verteidigungsstellungen entwickelt wurden. Sie verfügen über eine verkleinerte Höllensphärenkanone und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmDiabolito.description>
   <MQ_Mech_SwarmDiabolito.tools.head.label>Kopf</MQ_Mech_SwarmDiabolito.tools.head.label>
   <MQ_Gun_DiabolitoCannon.label>kleine Höllensphärenkanone</MQ_Gun_DiabolitoCannon.label>
-  <MQ_Gun_DiabolitoCannon.description>Eine verkleinerte Höllensphärenkanone. Sie muss ihr Ziel während des Ladevorgangs einige Sekunden lang anvisieren. Die Hitze der Explosion entzündet alles in der Nähe. Kann nicht auf nahe Ziele schießen.</MQ_Gun_DiabolitoCannon.description>
+  <MQ_Gun_DiabolitoCannon.description>Eine verkleinerte Höllensphärenkanone. Sie muss ihr Ziel während des Ladevorgangs mehrere Sekunden lang anvisieren. Die Hitze der Explosion entzündet alles in der Nähe. Kann nicht auf nahe Ziele schießen.</MQ_Gun_DiabolitoCannon.description>
   <MQ_Gun_DiabolitoCannon.tools.barrel.label>Lauf</MQ_Gun_DiabolitoCannon.tools.barrel.label>
   <MQ_Gun_DiabolitoCannon.verbs.Verb_Shoot.label>kleine Höllensphärenkanone</MQ_Gun_DiabolitoCannon.verbs.Verb_Shoot.label>
   <MQ_Bullet_DiabolitoCannon.label>Schuss der kleinen Höllensphärenkanone</MQ_Bullet_DiabolitoCannon.label>
