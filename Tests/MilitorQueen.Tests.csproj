@@ -16,6 +16,9 @@
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- No git metadata: Claude's sandbox makes .gitmodules unreadable, which would fail the build. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <EnableSourceLink>false</EnableSourceLink>
     <OutputPath>bin\</OutputPath>
     <DebugType>embedded</DebugType>
     <DevToolsDll Condition="'$(DevToolsDll)' == ''">$(HOME)/claude/rimworld/tools/devtools/1.7/Assemblies/DevTools.dll</DevToolsDll>
