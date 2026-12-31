@@ -99,10 +99,11 @@
   </ThingDef>
 
   <!-- Vanilla Mote_HellsphereCannon_Aim, sped up: its 10 frames narrow to a line in 7.4 seconds (1.35 per second), for the 7.5
-       seconds of the big cannon. If warmupTime changes, set _FramesPerSec to about 10.1 / warmupTime. -->
+       seconds of the big cannon. If warmupTime changes, set _FramesPerSec to about 10.1 / warmupTime.
+       Its class starts the beam at the small cannon. -->
   <ThingDef ParentName="MoteBase">
     <defName>MQ_Mote_DiabolitoCannon_Aim</defName>
-    <thingClass>MoteDualAttached</thingClass>
+    <thingClass>MilitorQueen.Mote_DiabolitoAim</thingClass>
     <altitudeLayer>MoteOverhead</altitudeLayer>
     <mote>
       <fadeInTime>0.15</fadeInTime>
