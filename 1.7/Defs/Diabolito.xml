@@ -74,7 +74,8 @@
     <label>diabolito</label>
     <labelPlural>diabolitos</labelPlural>
     <race>MQ_Mech_Diabolito</race>
-    <combatPower>100</combatPower>
+    <!-- Raid points, measured in test fights: see docs/design.md. -->
+    <combatPower>180</combatPower>
     <allowInMechClusters>false</allowInMechClusters>
     <lifeStages>
       <li>
