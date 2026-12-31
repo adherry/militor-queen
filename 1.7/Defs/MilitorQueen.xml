@@ -3,8 +3,8 @@
 
   <ThingDef ParentName="SuperHeavyMechanoid">
     <defName>MQ_Mech_MilitorQueen</defName>
-    <label>militor queen</label>
-    <description>An ultra-heavy mech related to the war queen. Its built-in gestator is set up for bigger patterns: fed with steel, it forms militors within its carapace and releases them into combat.</description>
+    <label>swarm queen</label>
+    <description>An ultra-heavy mech related to the war queen. Its built-in gestator is set up for bigger patterns: fed with steel, it forms a swarm of mechs within its carapace and releases them into combat.</description>
     <statBases>
       <MoveSpeed>1.6</MoveSpeed>
       <EnergyShieldRechargeRate>0.5</EnergyShieldRechargeRate>
@@ -119,8 +119,8 @@
 
   <PawnKindDef ParentName="HeavyMechanoidKind">
     <defName>MQ_Mech_MilitorQueen</defName>
-    <label>militor queen</label>
-    <labelPlural>militor queens</labelPlural>
+    <label>swarm queen</label>
+    <labelPlural>swarm queens</labelPlural>
     <race>MQ_Mech_MilitorQueen</race>
     <combatPower>750</combatPower>
     <maxPerGroup>3</maxPerGroup>
@@ -158,8 +158,8 @@
 
   <RecipeDef ParentName="SuperHeavyMechanoidRecipe">
     <defName>MQ_MilitorQueen</defName>
-    <label>gestate militor queen</label>
-    <description>Gestate a militor queen mechanoid. She starts without steel and cannot release mechs until she is filled.</description>
+    <label>gestate swarm queen</label>
+    <description>Gestate a swarm queen mechanoid. She starts without steel and cannot release mechs until she is filled.</description>
     <recipeUsers>
       <li>LargeMechGestator</li>
     </recipeUsers>

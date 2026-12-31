@@ -312,7 +312,7 @@ namespace MilitorQueen.Tests
             List<BossGroupWave> waves = DefDatabase<BossgroupDef>.GetNamed("Warqueen").waves;
             string swapped = string.Join(",", waves.Select((wave, i) => (wave, i))
                 .Where(w => w.wave.escorts.Any(e => e.kindDef == Queen)).Select(w => $"{w.i}:{w.wave.bossCount}"));
-            Expect.AreEqual("3:1,6:1", swapped, "war queen waves with a militor queen (wave:war queens)");
+            Expect.AreEqual("3:1,6:1", swapped, "war queen waves with a swarm queen (wave:war queens)");
         }
 
         private static void SetSteel(CompMechCarrier carrier, int count)
@@ -968,7 +968,7 @@ namespace MilitorQueen.Tests
         [Test]
         public void GermanTranslatesEveryKeyedText()
         {
-            string root = LoadedModManager.RunningModsListForReading.First(m => m.PackageId.StartsWith("adherry.militorqueen")).RootDir;
+            string root = LoadedModManager.RunningModsListForReading.First(m => m.PackageId.StartsWith("adherry.swarmqueen")).RootDir;
             string Keys(string language) => string.Join(",", Directory.GetFiles(Path.Combine(root, "Languages", language, "Keyed"), "*.xml")
                 .SelectMany(file => XDocument.Load(file).Root.Elements()).Select(e => e.Name.LocalName).OrderBy(n => n));
             Expect.AreEqual(Keys("English"), Keys("German (Deutsch)"), "keyed translations");
@@ -977,7 +977,7 @@ namespace MilitorQueen.Tests
         [Test]
         public void GermanTranslatesEveryDefText()
         {
-            ModContentPack content = LoadedModManager.RunningModsListForReading.First(m => m.PackageId.StartsWith("adherry.militorqueen"));
+            ModContentPack content = LoadedModManager.RunningModsListForReading.First(m => m.PackageId.StartsWith("adherry.swarmqueen"));
             var texts = new HashSet<string>();
             foreach (Type defType in GenDefDatabase.AllDefTypesWithDatabases())
             {

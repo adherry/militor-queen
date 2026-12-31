@@ -4,7 +4,7 @@
          ~/claude/rimworld/tools/devtools/build.sh                     (once, builds DevTools.dll)
          dotnet build -c Release Source/MilitorQueen.csproj
          dotnet build -c Release Tests/MilitorQueen.Tests.csproj
-         ~/claude/rimworld/tools/rwtest/rwtest.py adherry.MilitorQueen (flag: devtools)
+         ~/claude/rimworld/tools/rwtest/rwtest.py adherry.SwarmQueen (flag: devtools)
        Add "with CupofCoffee.MLM" (flag) to also test the swarm sickle and footman. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>

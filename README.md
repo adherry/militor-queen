@@ -1,4 +1,4 @@
-# Militor Queen
+# Swarm Queen
 
 RimWorld 1.7 mod (Biotech and Harmony required): an ultra-heavy mechanoid like the war queen that releases militors instead
 of war urchins. The released militors behave like war urchins. With More Light Mechs (workshop 3853282068) she also releases
