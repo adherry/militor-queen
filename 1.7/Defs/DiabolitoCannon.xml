@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- The vanilla hellsphere cannon with less power: 60 instead of 800 damage, radius 1.9 instead of 2.9 (fires 4.9),
+  <!-- The vanilla hellsphere cannon with less power: 50 instead of 800 damage, radius 1.9 instead of 2.9 (fires 4.9),
        4 instead of 7.5 seconds to charge. -->
   <ThingDef ParentName="BaseGun">
     <defName>MQ_Gun_DiabolitoCannon</defName>
@@ -86,7 +86,7 @@
     </graphicData>
     <projectile>
       <damageDef>Vaporize</damageDef>
-      <damageAmountBase>60</damageAmountBase>
+      <damageAmountBase>50</damageAmountBase>
       <speed>75</speed>
       <explosionRadius>1.9</explosionRadius>
       <filth>Filth_BlastMark</filth>

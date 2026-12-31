@@ -526,7 +526,7 @@ namespace MilitorQueen.Tests
             Pawn shooter = Spawn(Diabolito, Faction.OfPlayer, cell - new IntVec3(7, 0, 0));
             shooter.stances.stunner.StunFor(10000, null, false, false);
             var shot = (Projectile)GenSpawn.Spawn(ThingDef.Named("MQ_Bullet_DiabolitoCannon"), cell, Map);
-            Expect.AreEqual(60, shot.DamageAmount, "damage");
+            Expect.AreEqual(50, shot.DamageAmount, "damage");
             shot.Launch(shooter, (cell - new IntVec3(7, 0, 0)).ToVector3Shifted(), cell, cell, ProjectileHitFlags.IntendedTarget);
             AccessTools.Method(typeof(Projectile_Explosive), "Impact").Invoke(shot, new object[] { null, false });
             yield return NoExplosionLeft();

@@ -57,7 +57,7 @@ A small diabolus (user, 2026-12-31): once as a mech to gestate, once as a swarm 
 | Armour sharp / blunt | 75% / 25% | 40% / 15% | 20% / 10% |
 | Speed | 2.4 | 2.8 | 3.8 |
 | Bandwidth | 5 | 2 | 1 |
-| Cannon damage, radius | 800, 2.9 (fires 4.9) | 60, 1.9 (fires too) | - |
+| Cannon damage, radius | 800, 2.9 (fires 4.9) | 50, 1.9 (fires too) | - |
 | Cannon charge time | 7.5 s | 4 s | - |
 
 - No turret and no fire burst. The cannon can't fire closer than 5.9 cells, so melee is its weakness (head: 10 damage).
@@ -66,9 +66,10 @@ A small diabolus (user, 2026-12-31): once as a mech to gestate, once as a swarm 
 - The queen releases one at a time (`maxCount`) for 120 steel. It is the only mech in the class `MQ_Special`.
 - Not in raids or mech clusters by itself, only released by queens.
 - The shot is a `Projectile_Explosive`, because `Projectile_HellsphereCannon` always explodes with a radius of 4.9. The damage
-  type is the vanilla `Vaporize`: it ignores heat armour up to 100% and does 4 times the damage to walls (240).
-- Measured with 200 adults each (2026-12-31, default test difficulty): a direct hit kills 31% of player colonists and downs
-  60%. Of non-player humans it kills 72%, they have no protection against instant kills.
+  type is the vanilla `Vaporize`: it ignores heat armour up to 100% and does 4 times the damage to walls (200).
+- 50 damage (user, 2026-12-31; first 60). Measured with 200 adults each on the test difficulty, direct hit: 50 kills 14% of
+  player colonists and downs 74%, 60 kills 31% and downs 60%. Of non-player humans 50 kills 64%, 60 kills 72%: they have no
+  protection against instant kills.
 - The body is the vanilla `Mech_Diabolus`, so its health tab can still list a bulb turret. It has no effect.
 
 ## Queen mask
@@ -171,3 +172,7 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 ## Open questions
 
 - `About/Preview.png` is missing (needed for the workshop).
+- Diabolito health scale (user, 2026-12-31): revisit once it is clear in play how tanky it really is. 2 is more than any vanilla
+  medium mech has: scyther 1.32, cyclops 0.9, pikeman 0.85, lancer, legionary and tesseron 0.72, scorcher 0.7. Even the
+  heavy tunneler has only 1.5. Its armour (40% / 15%) is about the medium standard (40% / 20%). It needs enough to survive the 4
+  seconds of charging. Applies to both versions, the swarm one inherits it.
