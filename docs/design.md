@@ -232,3 +232,14 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
   light (militor 1) or medium mech has: scyther 1.32, cyclops 0.9, pikeman 0.85, lancer, legionary and tesseron 0.72,
   scorcher 0.7. Even the heavy tunneler has only 1.5. Its armour (40% / 15%) is about the medium standard (40% / 20%). It needs enough to survive the 4
   seconds of charging. Applies to both versions, the swarm one inherits it.
+
+## Future ideas
+
+From the user (2026-12-31), nothing decided or built yet. Both would work like the diabolito: a small mech plus a swarm version.
+
+- **Minipede:** a small centipede. The vanilla one has a draw size of 3 and three versions: blaster and gunner (long range) and
+  burner (inferno cannon). To decide: which of them, with scaled-down weapons. Would give the queen a long-range mech of her own,
+  without More Light Mechs.
+- **Small scorcher:** the vanilla one is a medium mech (draw size 1.8, health scale 0.7, 75 raid points) with a flame weapon of
+  4.9 cells range, so the small one fits `MQ_Melee`. Would give the queen a close-range mech of her own. To decide: how to keep a
+  swarm of them from setting everything on fire, e.g. with a `maxCount`.
