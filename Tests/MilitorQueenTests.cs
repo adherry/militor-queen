@@ -56,6 +56,13 @@ namespace MilitorQueen.Tests
             pawns.Clear();
         }
 
+        /// <summary>The mech a summon was made from.</summary>
+        private static string OriginalName(PawnKindDef kind) =>
+            kind.defName == "MQ_Mech_SwarmDiabolito" ? "MQ_Mech_Diabolito" : kind.defName.Replace("MQ_Mech_Swarm", "Mech_");
+
+        /// <summary>Leaves out the special mechs, so the result of a release isn't random.</summary>
+        private static void OnlyMilitors() => Carrier.summons = Carrier.summons.Where(s => s.pawnKind == Militor).ToList();
+
         private static IntVec3 OpenCell()
         {
             return Map.AllCells.First(cell => CellRect.CenteredOn(cell, 8).InBoundsLocal(Map)
@@ -92,6 +99,7 @@ namespace MilitorQueen.Tests
         [Test]
         public void QueenReleasesArmedMilitorsForSteel()
         {
+            OnlyMilitors();
             List<Pawn> released = Release(OpenCell(), out CompMechCarrier carrier);
             Expect.AreEqual(3, released.Count, "militors per release");
             Expect.AreEqual(1200 - 3 * 40, carrier.IngredientCount, "steel left");
@@ -106,6 +114,7 @@ namespace MilitorQueen.Tests
         [Test]
         public void RefilledQueenReleasesUntilHerSteelIsUsedUp()
         {
+            OnlyMilitors();
             Pawn queen = Spawn(Queen, Faction.OfPlayer, OpenCell());
             var carrier = queen.GetComp<CompMechCarrier>();
             ThingOwner storage = carrier.GetDirectlyHeldThings();
@@ -145,9 +154,12 @@ namespace MilitorQueen.Tests
             {
                 Expect.ReferencesAreEqual(urchin.race.thinkTreeMain, kind.race.race.thinkTreeMain, kind + " main think tree");
                 Expect.ReferencesAreEqual(urchin.race.thinkTreeConstant, kind.race.race.thinkTreeConstant, kind + " constant think tree");
-                Expect.AreEqual(Comps(urchin), Comps(kind.race, exceptShield: true), kind + " comps");
-                ThingDef original = ThingDef.Named(kind.defName.Replace("MQ_Mech_Swarm", "Mech_"));
-                Expect.AreEqual(original.HasComp(typeof(CompShield)), kind.race.HasComp(typeof(CompShield)), kind + " has a shield like " + original);
+                Expect.AreEqual(Comps(urchin), Comps(kind.race, exceptOwn: true), kind + " comps");
+                ThingDef original = ThingDef.Named(OriginalName(kind));
+                foreach (Type comp in KeptComps)
+                {
+                    Expect.AreEqual(original.HasComp(comp), kind.race.HasComp(comp), $"{kind} has a {comp.Name} like {original}");
+                }
                 Pawn summoned = Spawn(kind, Faction.OfPlayer, cell);
                 Expect.IsNull(summoned.OverseerSubject, kind + " needs no overseer");
                 Expect.AreEqual(Needs(vanilla), Needs(summoned), kind + " needs");
@@ -159,7 +171,7 @@ namespace MilitorQueen.Tests
         {
             foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))
             {
-                PawnKindDef original = PawnKindDef.Named(kind.defName.Replace("MQ_Mech_Swarm", "Mech_"));
+                PawnKindDef original = PawnKindDef.Named(OriginalName(kind));
                 Expect.AreEqual(Inherited(original), Inherited(kind), kind + " like " + original);
                 Expect.IsTrue(kind.race.modExtensions.NullOrEmpty(), kind + " has no mod extensions");
             }
@@ -179,14 +191,18 @@ namespace MilitorQueen.Tests
             });
         }
 
-        private static string Comps(ThingDef def, bool exceptShield = false) => string.Join(",", def.comps
-            .Where(c => !exceptShield || c.compClass != typeof(CompShield)).Select(c => c.compClass.Name).OrderBy(n => n));
+        /// <summary>What summons keep from the original although urchins don't have it.</summary>
+        private static readonly Type[] KeptComps = { typeof(CompShield), typeof(CompTargetingBeam) };
+
+        private static string Comps(ThingDef def, bool exceptOwn = false) => string.Join(",", def.comps
+            .Where(c => !exceptOwn || !KeptComps.Contains(c.compClass)).Select(c => c.compClass.Name).OrderBy(n => n));
 
         private static string Needs(Pawn pawn) => string.Join(",", pawn.needs.AllNeeds.Select(n => n.def.defName).OrderBy(n => n));
 
         [Test]
         public IEnumerator MilitorsAttackAnEnemyByThemselves()
         {
+            OnlyMilitors();
             IntVec3 cell = OpenCell();
             List<Pawn> released = Release(cell, out _);
             Pawn enemy = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(6, 0, 0));
@@ -198,6 +214,7 @@ namespace MilitorQueen.Tests
         [Test]
         public IEnumerator MilitorDiesWithItsPowerCell()
         {
+            OnlyMilitors();
             Pawn militor = Release(OpenCell(), out _).First();
             AccessTools.Field(typeof(CompMechPowerCell), "powerTicksLeft").SetValue(militor.GetComp<CompMechPowerCell>(), 5);
             yield return new WaitUntilTimeout(() => militor.Dead, 250);
@@ -393,6 +410,168 @@ namespace MilitorQueen.Tests
             Expect.IsTrue(options[1].Contains("150") && options[3].Contains("40"), string.Join(", ", options));
         }
 
+        private static PawnKindDef Diabolito => PawnKindDef.Named("MQ_Mech_Diabolito");
+        private static PawnKindDef SwarmDiabolito => PawnKindDef.Named("MQ_Mech_SwarmDiabolito");
+
+        [TestCase(1200, 1, 1080)]
+        [TestCase(120, 1, 0)]
+        [TestCase(119, 0, 119)]
+        public void DiabolitosAreReleasedOneAtATime(int steel, int count, int left)
+        {
+            IntVec3 cell = OpenCell();
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, cell);
+            SpawnMechanitor(cell).relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            var carrier = queen.GetComp<CompDistanceMechCarrier>();
+            carrier.chosenKind = SwarmDiabolito;
+            SetSteel(carrier, steel);
+            string desc = carrier.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null).defaultDesc;
+            Expect.AreEqual("MechCarrierDesc".Translate(1, SwarmDiabolito.labelPlural, SwarmDiabolito.label, 120, ThingDefOf.Steel.label).ToString(), desc, "button text");
+            HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();
+            carrier.TrySpawnPawns();
+            List<Pawn> released = Map.mapPawns.AllPawnsSpawned.Where(p => !before.Contains(p)).ToList();
+            pawns.AddRange(released);
+            Expect.AreEqual(count, released.Count, "released mechs");
+            Expect.IsTrue(released.All(p => p.kindDef == SwarmDiabolito), "released kind");
+            Expect.AreEqual(left, carrier.IngredientCount, "steel left");
+            Expect.AreEqual(3, Carrier.maxPawnsToSpawn, "shared limit is restored");
+        }
+
+        [Test]
+        public void DiabolitoIsASmallDiabolus()
+        {
+            PawnKindDef diabolus = PawnKindDef.Named("Mech_Diabolus");
+            PawnKindDef militor = PawnKindDef.Named("Mech_Militor");
+            foreach (PawnKindDef kind in new[] { Diabolito, SwarmDiabolito })
+            {
+                for (int stage = 0; stage < diabolus.lifeStages.Count; stage++)
+                {
+                    GraphicData own = kind.lifeStages[stage].bodyGraphicData;
+                    Expect.AreEqual(militor.lifeStages[stage].bodyGraphicData.drawSize, own.drawSize, kind + " is as big as a militor");
+                    Expect.ReferencesAreEqual(diabolus.lifeStages[stage].bodyGraphicData.Graphic.MatSouth.mainTexture,
+                        own.Graphic.MatSouth.mainTexture, kind + " looks like a diabolus");
+                }
+                Pawn pawn = Spawn(kind, Faction.OfPlayer, OpenCell());
+                Expect.AreEqual("MQ_Gun_DiabolitoCannon", pawn.equipment.Primary?.def.defName, kind + " weapon");
+                Expect.IsNull(pawn.GetComp<CompTurretGun>(), kind + " has no turret");
+                Expect.IsTrue(kind.abilities.NullOrEmpty(), kind + " has no fire burst");
+                Expect.AreEqual(2f, pawn.HealthScale, kind + " health scale");
+                Expect.AreEqual(0.4f, pawn.GetStatValue(StatDefOf.ArmorRating_Sharp), kind + " sharp armour");
+            }
+            Expect.AreEqual(2f, Diabolito.race.GetStatValueAbstract(StatDefOf.BandwidthCost), "bandwidth");
+            Expect.IsFalse(FactionDefOf.Mechanoid.pawnGroupMakers.Any(g => g.options.Any(o => o.kind == Diabolito || o.kind == SwarmDiabolito)), "not in raids");
+        }
+
+        [Test]
+        public void CannonLooksScaledDown()
+        {
+            ThingDef own = ThingDef.Named("MQ_Gun_DiabolitoCannon");
+            ThingDef original = ThingDef.Named("Gun_HellsphereCannon");
+            float scale = Diabolito.lifeStages[0].bodyGraphicData.drawSize.x / PawnKindDef.Named("Mech_Diabolus").lifeStages[0].bodyGraphicData.drawSize.x;
+            Expect.IsTrue(Mathf.Abs(own.graphicData.drawSize.x / original.graphicData.drawSize.x - scale) < 0.01f, "weapon size " + own.graphicData.drawSize.x);
+            // The beam narrows to a line when the cannon fires, so both show the same number of frames.
+            float frames = BeamFrames(own), originalFrames = BeamFrames(original);
+            Expect.IsTrue(originalFrames > 0f && Mathf.Abs(frames - originalFrames) < 0.1f, "beam frames " + frames + " instead of " + originalFrames);
+
+            DamageDef damage = ThingDef.Named("MQ_Bullet_DiabolitoCannon").projectile.damageDef;
+            Expect.AreEqual("MQ_SmallVaporize_Heatwave", damage.explosionCenterEffecter.defName, "blast effect");
+            DamageDef vaporize = DefDatabase<DamageDef>.GetNamed("Vaporize");
+            Expect.ReferencesAreEqual(vaporize.armorCategory, damage.armorCategory, "same armour type");
+            Expect.AreEqual(vaporize.defaultArmorPenetration, damage.defaultArmorPenetration, "same armour penetration");
+            Expect.AreEqual(vaporize.buildingDamageFactorImpassable, damage.buildingDamageFactorImpassable, "same damage to walls");
+        }
+
+        private static float BeamFrames(ThingDef gun)
+        {
+            VerbProperties verb = gun.Verbs.Single();
+            ShaderParameter speed = verb.aimingLineMote.graphicData.shaderParameters
+                .Single(p => (string)AccessTools.Field(typeof(ShaderParameter), "name").GetValue(p) == "_FramesPerSec");
+            return ((Vector4)AccessTools.Field(typeof(ShaderParameter), "value").GetValue(speed)).x * verb.warmupTime;
+        }
+
+        [Test]
+        public void DefsHaveNoConfigErrors()
+        {
+            // The game only reports them in dev mode.
+            const string Prefix = "MQ_";
+            IEnumerable<Def> defs = DefDatabase<ThingDef>.AllDefs.Cast<Def>().Concat(DefDatabase<PawnKindDef>.AllDefs).Concat(DefDatabase<RecipeDef>.AllDefs)
+                .Concat(DefDatabase<DamageDef>.AllDefs).Concat(DefDatabase<EffecterDef>.AllDefs).Concat(DefDatabase<FleckDef>.AllDefs);
+            Expect.AreEqual("", string.Join("\n", defs.Where(d => d.defName.StartsWith(Prefix)).SelectMany(d => d.ConfigErrors().Select(e => d + ": " + e))), "config errors");
+        }
+
+        [Test]
+        public void DiabolitoCanBeGestatedAndResurrected()
+        {
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_Diabolito");
+            RecipeDef resurrect = DefDatabase<RecipeDef>.GetNamed("ResurrectLightMech");
+            foreach (RecipeDef r in new[] { recipe, resurrect })
+            {
+                Expect.IsTrue(ThingDef.Named("MechGestator").AllRecipes.Contains(r), r + " in the small gestator");
+                Expect.IsFalse(ThingDef.Named("LargeMechGestator").AllRecipes.Contains(r), r + " not in the large gestator");
+            }
+            Expect.ReferencesAreEqual(MechWeightClassDefOf.Light, Diabolito.race.race.mechWeightClass, "weight class, decides the recharger");
+            Expect.AreEqual("StandardMechtech", recipe.researchPrerequisite.defName, "research");
+            Expect.AreEqual(3, recipe.gestationCycles, "cycles");
+            string cost = string.Join(",", recipe.ingredients.Select(i => i.filter.AllowedThingDefs.Single().defName + "=" + i.GetBaseCount()));
+            Expect.AreEqual("Steel=100,Plasteel=75,ComponentIndustrial=4,SubcoreRegular=1", cost, "cost");
+            Expect.IsTrue(resurrect.fixedIngredientFilter.Allows(Diabolito.race.race.corpseDef), "corpse can be resurrected");
+            Expect.IsFalse(resurrect.fixedIngredientFilter.Allows(SwarmDiabolito.race.race.corpseDef), "not the swarm version");
+            Expect.IsFalse(DefDatabase<RecipeDef>.GetNamed("ResurrectMediumMech").fixedIngredientFilter.Allows(Diabolito.race.race.corpseDef), "not as a medium mech");
+
+            Pawn mechanitor = SpawnMechanitor(OpenCell());
+            var bill = new Bill_ProductionMech(recipe);
+            AccessTools.Field(typeof(Bill_Mech), "boundPawn").SetValue(bill, mechanitor);
+            var mech = (Pawn)bill.CreateProducts();
+            GenSpawn.Spawn(mech, mechanitor.Position, Map);
+            pawns.Add(mech);
+            Expect.ReferencesAreEqual(Diabolito, mech.kindDef, "gestated kind");
+            Expect.ReferencesAreEqual(mechanitor, mech.GetOverseer(), "overseer");
+        }
+
+        [Test]
+        public IEnumerator SwarmDiabolitoShootsByItself()
+        {
+            IntVec3 cell = OpenCell();
+            Pawn mech = Spawn(SwarmDiabolito, Faction.OfPlayer, cell - new IntVec3(6, 0, 0));
+            Pawn enemy = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(6, 0, 0));
+            enemy.stances.stunner.StunFor(10000, null, false, false);
+            yield return new WaitUntilTimeout(() => enemy.Dead || enemy.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 5000);
+            float distance = mech.Position.DistanceTo(enemy.Position);
+            yield return NoExplosionLeft();
+            ClearFires();
+            Expect.IsTrue(distance > 5.9f, "distance at the first hit: " + distance);
+            Expect.IsFalse(mech.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), "didn't hurt itself");
+        }
+
+        /// <summary>Explosions spread over several ticks and would hit the pawns of the next test.</summary>
+        private static WaitUntilTimeout NoExplosionLeft() =>
+            new WaitUntilTimeout(() => !Map.listerThings.ThingsOfDef(ThingDefOf.Explosion).Any(), 250);
+
+        private static void ClearFires() => Map.listerThings.ThingsOfDef(ThingDefOf.Fire).ToList().ForEach(fire => fire.Destroy());
+
+        [TestCase(0, true)]
+        [TestCase(1, true)]
+        [TestCase(2, false)]
+        [TestCase(4, false)]
+        public IEnumerator CannonOnlyHitsCloseToTheImpact(int distance, bool hit)
+        {
+            IntVec3 cell = OpenCell();
+            Pawn target = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(distance, 0, 0));
+            target.stances.stunner.StunFor(10000, null, false, false);
+            Pawn shooter = Spawn(Diabolito, Faction.OfPlayer, cell - new IntVec3(7, 0, 0));
+            shooter.stances.stunner.StunFor(10000, null, false, false);
+            var shot = (Projectile)GenSpawn.Spawn(ThingDef.Named("MQ_Bullet_DiabolitoCannon"), cell, Map);
+            Expect.AreEqual(50, shot.DamageAmount, "damage");
+            shot.Launch(shooter, (cell - new IntVec3(7, 0, 0)).ToVector3Shifted(), cell, cell, ProjectileHitFlags.IntendedTarget);
+            AccessTools.Method(typeof(Projectile_Explosive), "Impact").Invoke(shot, new object[] { null, false });
+            yield return NoExplosionLeft();
+            List<IntVec3> fires = Map.listerThings.ThingsOfDef(ThingDefOf.Fire).Select(f => f.Position).ToList();
+            ClearFires();
+            // The heat armour of mechs can deflect it, so a hit may leave no injury.
+            bool damaged = target.Dead || target.mindState.lastHarmTick > 0;
+            Expect.AreEqual(hit, damaged, "damaged at distance " + distance);
+            Expect.IsTrue(fires.All(f => f.DistanceTo(cell) <= 1.9f), "fires stay in the blast");
+        }
+
         private static DistanceClassDef ClassOnlyAt(float from, float to)
         {
             return new DistanceClassDef
@@ -481,15 +660,15 @@ namespace MilitorQueen.Tests
         [Test]
         public void SpecialMechsHaveTheSameShareAtEveryDistance()
         {
-            Expect.IsFalse(originalSummons.Any(s => s.distanceClass == Special), "no mech uses it yet");
-            Carrier.summons = originalSummons.Append(new Summon { pawnKind = PawnKindDef.Named("Mech_Lifter"), distanceClass = Special }).ToList();
+            Expect.AreEqual("MQ_Mech_SwarmDiabolito", string.Join(",", originalSummons.Where(s => s.distanceClass == Special).Select(s => s.pawnKind.defName)), "special mechs");
+            Carrier.summons = originalSummons.ToList();
             foreach (float? distance in new float?[] { null, 1f, 12f, 20f, 30f, 60f })
             {
-                float share = Shares(distance).TryGetValue("Mech_Lifter", 0f);
+                float share = Shares(distance).TryGetValue("MQ_Mech_SwarmDiabolito", 0f);
                 Expect.IsTrue(Mathf.Abs(share - 0.05f) < 0.02f, $"share at {distance}: {share}");
             }
             Carrier.summons.RemoveAll(s => s.distanceClass != Special);
-            Expect.AreEqual("Mech_Lifter", string.Join(",", Shares(20f).Keys), "the only class gets everything");
+            Expect.AreEqual("MQ_Mech_SwarmDiabolito", string.Join(",", Shares(20f).Keys), "the only class gets everything");
         }
 
         [Test]
@@ -564,6 +743,7 @@ namespace MilitorQueen.Tests
         [LoadIfModsInactive(MoreLightMechs, RimsenalSpacer)]
         public void WithoutOtherMechsAllDistancesFallBackToMilitors()
         {
+            Carrier.summons = Carrier.summons.Where(s => s.distanceClass != Special).ToList();
             foreach (float? distance in new float?[] { null, 1f, 20f, 60f })
             {
                 Expect.AreEqual("MQ_Mech_SwarmMilitor", string.Join(",", Shares(distance).Keys), "released at " + distance);
@@ -588,6 +768,8 @@ namespace MilitorQueen.Tests
             Dictionary<string, float> shares = Shares(distance < 0 ? (float?)null : distance);
             void Check(string distanceClass, float expected)
             {
+                // The special class takes its share first.
+                expected *= 1f - Special.fixedShare;
                 List<Summon> mechs = Carrier.summons.Where(s => s.distanceClass.defName == distanceClass).ToList();
                 foreach (Summon mech in mechs)
                 {
@@ -707,6 +889,7 @@ namespace MilitorQueen.Tests
             overseer.relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
             var carrier = queen.GetComp<CompDistanceMechCarrier>();
             string Name(PawnKindDef kind) => kind.defName.Replace("MQ_Mech_Swarm", "");
+            PawnKindDef diabolito = PawnKindDef.Named("MQ_Mech_SwarmDiabolito");
             Command_Swarm Release() => carrier.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null);
             Command_Action Menu() => carrier.CompGetGizmosExtra().OfType<Command_Action>()
                 .SingleOrDefault(c => c.defaultDesc == "MQ_ChooseSwarmDesc".Translate());
@@ -714,26 +897,22 @@ namespace MilitorQueen.Tests
 
             bool moreLightMechs = ModsConfig.IsActive(MoreLightMechs);
             bool spacer = ModsConfig.IsActive(RimsenalSpacer);
-            bool choice = moreLightMechs || spacer;
             Expect.IsTrue(Carrier.summons.All(s => s.pawnKind.race.uiIcon != null && s.pawnKind.race.uiIcon != BaseContent.BadTex), "icons exist");
             string melee = Name(Carrier.summons.FirstOrDefault(s => s.distanceClass.defName == "MQ_Melee")?.pawnKind ?? Militor);
             string automatic = moreLightMechs ? melee + ",Footman,Militor" : spacer ? "Psiloid,Psiloid,Militor" : "Militor,Militor,Militor";
             Expect.AreEqual(automatic, Mechs(Release()), "release button on automatic (left, right, front)");
-            Expect.AreEqual(choice, Menu() != null, "menu button only if there is a choice");
-            if (choice)
-            {
-                Expect.AreEqual(automatic, Mechs(Menu()), "menu button on automatic");
-            }
+            Expect.AreEqual(automatic, Mechs(Menu()), "menu button on automatic");
             foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))
             {
                 carrier.chosenKind = kind;
-                Expect.AreEqual($"{Name(kind)},{Name(kind)},{Name(kind)}", Mechs(Release()), "release button with a chosen mech");
-                if (choice)
-                {
-                    Expect.IsFalse(Menu() is Command_Swarm, "menu button shows the chosen mech once");
-                    Expect.ReferencesAreEqual(kind.race.uiIcon, Menu().icon, "menu button icon");
-                }
+                string shown = kind == diabolito ? Name(kind) : $"{Name(kind)},{Name(kind)},{Name(kind)}";
+                Expect.AreEqual(shown, Mechs(Release()), "release button with a chosen mech");
+                Expect.IsFalse(Menu() is Command_Swarm, "menu button shows the chosen mech once");
+                Expect.ReferencesAreEqual(kind.race.uiIcon, Menu().icon, "menu button icon");
             }
+            carrier.chosenKind = null;
+            Carrier.summons = Carrier.summons.Where(s => s.pawnKind == Militor).ToList();
+            Expect.IsTrue(Menu() == null, "no menu button without a choice");
         }
 
         [Test]
@@ -746,7 +925,9 @@ namespace MilitorQueen.Tests
             var own = Spawn(Queen, Faction.OfPlayer, cell).GetComp<CompDistanceMechCarrier>();
             own.chosenKind = PawnKindDef.Named("Mech_Lifter");
             Expect.IsNull(own.FixedKind, "not one of her summons");
-            Expect.IsTrue(Carrier.summons.Any(s => s.pawnKind == own.NextSummon()), "falls back to her summons");
+            // Random, so only ask once.
+            PawnKindDef next = own.NextSummon();
+            Expect.IsTrue(Carrier.summons.Any(s => s.pawnKind == next), "falls back to her summons");
         }
 
         public class SavedComp : IExposable

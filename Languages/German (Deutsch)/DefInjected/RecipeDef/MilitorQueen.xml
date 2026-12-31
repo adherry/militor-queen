@@ -3,4 +3,7 @@
   <MQ_MilitorQueen.label>Militorkönigin entwickeln</MQ_MilitorQueen.label>
   <MQ_MilitorQueen.description>Entwickle einen Militorkönigin-Mechanoiden. Sie startet ohne Stahl und kann erst Mechs freigeben, wenn sie befüllt wurde.</MQ_MilitorQueen.description>
   <MQ_MilitorQueen.jobString>Entwickelt Mechanoiden.</MQ_MilitorQueen.jobString>
+  <MQ_Diabolito.label>Diabolito entwickeln</MQ_Diabolito.label>
+  <MQ_Diabolito.description>Entwickle einen Diabolito-Mechanoiden.</MQ_Diabolito.description>
+  <MQ_Diabolito.jobString>Entwickelt Mechanoiden.</MQ_Diabolito.jobString>
 </LanguageData>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Vanilla Vaporize with smaller effects. -->
+  <DamageDef ParentName="Vaporize">
+    <defName>MQ_SmallVaporize</defName>
+    <label>vaporize</label>
+    <workerClass>MilitorQueen.DamageWorker_SmallVaporize</workerClass>
+    <defaultDamage>50</defaultDamage>
+    <explosionCenterEffecter>MQ_SmallVaporize_Heatwave</explosionCenterEffecter>
+  </DamageDef>
+
+  <!-- Vanilla Vaporize_Heatwave at 60%. Flecks that grow need their own def, because the growth ignores the scale here. -->
+  <EffecterDef>
+    <defName>MQ_SmallVaporize_Heatwave</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>MQ_Fleck_SmallHeatWaveDistortion</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>MQ_Fleck_SmallHeatDiffusion</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>MQ_Fleck_SmallRadialSparks</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>MQ_Fleck_SmallVaporizeGlow</fleckDef>
+        <burstCount>1</burstCount>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Fleck_VaporizeRays_A</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>0.6</scale>
+        <rotationRate>30</rotationRate>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Fleck_VaporizeRays_B</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>0.6</scale>
+        <rotationRate>-20</rotationRate>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Fleck_VaporizeCenterFlash</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>0.6</scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <!-- The ring of sparks. Vanilla: 8 cells. -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>MQ_Fleck_SmallRadialSparks</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.1</fadeOutTime>
+    <solidTime>0.6</solidTime>
+    <growthRate>0.33</growthRate>
+    <graphicData>
+      <texPath>Things/Mote/Sparks_Radial_A</texPath>
+      <borderMipMaps>true</borderMipMaps>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <shaderType>MoteCircularSparks</shaderType>
+      <shaderParameters>
+        <_ExtraTex>/Things/Mote/Sparks_Radial_B</_ExtraTex>
+        <_texScale>0.2</_texScale>
+        <_texAScrollSpeed>-0.75</_texAScrollSpeed>
+        <_texBScrollSpeed>1.25</_texBScrollSpeed>
+        <_Intensity>1</_Intensity>
+      </shaderParameters>
+      <drawSize>(4.8, 4.8)</drawSize>
+    </graphicData>
+  </FleckDef>
+
+  <!-- Vanilla: 3 cells. -->
+  <FleckDef ParentName="FleckGlowDistortBackground">
+    <defName>MQ_Fleck_SmallHeatWaveDistortion</defName>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <altitudeLayer>MoteOverheadLow</altitudeLayer>
+    <graphicData>
+      <texPath>Things/Mote/Black</texPath>
+      <shaderParameters>
+        <_distortionIntensity>0.03</_distortionIntensity>
+        <_brightnessMultiplier>1.0</_brightnessMultiplier>
+        <_DistortionTex>/Things/Mote/MoteHellfireCannon_HeatWaveDistortion</_DistortionTex>
+      </shaderParameters>
+      <drawSize>(1.8, 1.8)</drawSize>
+    </graphicData>
+    <fadeInTime>0.075</fadeInTime>
+    <solidTime>0.3</solidTime>
+    <fadeOutTime>0.35</fadeOutTime>
+    <growthRate>11</growthRate>
+  </FleckDef>
+
+  <!-- Vanilla: 9 cells. -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>MQ_Fleck_SmallHeatDiffusion</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fadeInTime>0.2</fadeInTime>
+    <fadeOutTime>0.3</fadeOutTime>
+    <solidTime>0.25</solidTime>
+    <growthRate>1.25</growthRate>
+    <graphicData>
+      <texPath>Things/Mote/HeatDiffusion</texPath>
+      <graphicClass>Graphic_FleckPulse</graphicClass>
+      <color>(0.85, 0.3, 0.14, 1.0)</color>
+      <shaderType>MoteHeatDiffusion</shaderType>
+      <shaderParameters>
+        <_MultiplyTex>/Things/Mote/RadiationDistortion_A</_MultiplyTex>
+        <_texBScale>0.2</_texBScale>
+        <_texBScrollSpeed>-0.5</_texBScrollSpeed>
+        <_Intensity>13</_Intensity>
+        <_Clip>0</_Clip>
+      </shaderParameters>
+      <drawSize>(5.4, 5.4)</drawSize>
+    </graphicData>
+  </FleckDef>
+
+  <!-- Vanilla: 4.5 cells. -->
+  <FleckDef ParentName="FleckBase_Thrown">
+    <defName>MQ_Fleck_SmallVaporizeGlow</defName>
+    <altitudeLayer>MoteOverhead</altitudeLayer>
+    <fleckSystemClass>FleckSystemThrown</fleckSystemClass>
+    <fadeInTime>0.1</fadeInTime>
+    <fadeOutTime>0.55</fadeOutTime>
+    <solidTime>0.4</solidTime>
+    <growthRate>2</growthRate>
+    <graphicData>
+      <texPath>Things/Mote/VaporizeExplosionGlow</texPath>
+      <shaderType>MoteGlow</shaderType>
+      <drawSize>(2.7, 2.7)</drawSize>
+    </graphicData>
+  </FleckDef>
+
+</Defs>

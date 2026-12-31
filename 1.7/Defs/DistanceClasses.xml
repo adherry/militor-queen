@@ -44,7 +44,7 @@
     </chanceByDistance>
   </MilitorQueen.DistanceClassDef>
 
-  <!-- For unusual mechs. Its share is the same at every distance, the classes above split the rest. No mech uses it yet. -->
+  <!-- For unusual mechs. Its share is the same at every distance, the classes above split the rest. -->
   <MilitorQueen.DistanceClassDef>
     <defName>MQ_Special</defName>
     <label>special</label>

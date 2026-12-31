@@ -14,6 +14,8 @@
 | `MQ_Mech_SwarmMilitor` | `Mech_Militor` (look, sounds, speed, health, mini-shotgun) | urchin behaviour, see below |
 | `MQ_Mech_SwarmSickle`, `MQ_Mech_SwarmFootman` | `Mech_Sickle`, `Mech_Footman` (More Light Mechs) | same urchin behaviour, only with that mod |
 | `MQ_Mech_SwarmPsiloid` | `Mech_Psiloid` (Rimsenal Faction Pack - Spacer) | same urchin behaviour, keeps its shield, only with that mod |
+| `MQ_Mech_Diabolito` | own mech, vanilla diabolus textures at militor size | small hellsphere cannon, gestated and controlled like any mech, see Diabolito |
+| `MQ_Mech_SwarmDiabolito` | `MQ_Mech_Diabolito` | same urchin behaviour, keeps its targeting beam |
 | `MQ_MilitorQueen` (recipe) | `Warqueen` | 200 steel instead of 600 and the queen comes out empty, otherwise same cost and research, large mech gestator |
 
 Spawning the vanilla `Mech_Militor` would give mechs that need an overseer, bandwidth and recharging. What makes an urchin
@@ -21,7 +23,7 @@ an urchin is all in its def. So each swarm mech inherits from its original and t
 
 - `thinkTreeConstant` = `WarUrchinConstant`: fights, trashes and wanders by itself.
 - `comps Inherit="False"`: no `CompOverseerSubject` (bandwidth, control, going feral) and no `CompMechRepairable`.
-- A shield (`CompProperties_Shield`) is added back if the original has one (psiloid).
+- A shield (`CompProperties_Shield`) is added back if the original has one (psiloid), the same for the targeting beam (diabolito).
 - `CompProperties_MechPowerCell`, 15000 ticks (6 hours): dies when it is empty, never recharges.
 - `forceNoDeathNotification`, and not allowed in mech clusters.
 - `modExtensions Inherit="False"`: other mods use them for player features, e.g. letting militors man mortars.
@@ -43,6 +45,37 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 - [AV] Work Queen (workshop 3344087854) ships edited copies of the vanilla art. Don't copy those files.
 - The release and menu buttons need no textures: `Command_Swarm` draws three mechs from their own textures. On automatic
   both show one mech of each distance class. With a chosen mech, the release button shows it three times, the menu once.
+
+## Diabolito
+
+A small diabolus (user, 2026-12-31): once as a mech to gestate, once as a swarm mech of the queen. Same stats and cannon.
+
+| | Diabolus | Diabolito | Militor |
+|---|---|---|---|
+| `drawSize` | 3 | 1.25 | 1.25 |
+| Health scale | 4.5 | 2 | 1 |
+| Armour sharp / blunt | 75% / 25% | 40% / 15% | 20% / 10% |
+| Speed | 2.4 | 2.8 | 3.8 |
+| Bandwidth | 5 | 2 | 1 |
+| Cannon damage, radius | 800, 2.9 (fires 4.9) | 50, 1.9 (fires too) | - |
+| Cannon charge time | 7.5 s | 4 s | - |
+
+- No turret and no fire burst. The cannon can't fire closer than 5.9 cells, so melee is its weakness (head: 10 damage).
+- Light mech (user, 2026-12-31): small mech gestator and small recharger, resurrected there with `ResurrectLightMech` (patched).
+- Gestating: standard mechtech (one tier below the diabolus), 3 cycles, 100 steel, 75 plasteel,
+  4 components, standard subcore, no mech chip.
+- The queen releases one at a time (`maxCount`) for 120 steel. It is the only mech in the class `MQ_Special`.
+- Not in raids or mech clusters by itself, only released by queens.
+- The shot is a `Projectile_Explosive`, because `Projectile_HellsphereCannon` always explodes with a radius of 4.9. The damage
+  type `MQ_SmallVaporize` works like the vanilla `Vaporize`, whose worker always plays the effects of the big blast: it ignores heat armour up to 100% and does 4 times the damage to walls (200).
+- 50 damage (user, 2026-12-31; first 60). Measured with 200 adults each on the test difficulty, direct hit: 50 kills 14% of
+  player colonists and downs 74%, 60 kills 31% and downs 60%. Of non-player humans 50 kills 64%, 60 kills 72%: they have no
+  protection against instant kills.
+- Looks scaled down like the mech (user, 2026-12-31): weapon 0.42 cells, charging glow 0.5, target marker 4. The blast effects
+  are at 60%, so the ring of sparks has a radius of about 2.5 cells instead of 4.2 (measured in a render).
+- The beam animation has 10 frames and must narrow to a line when the cannon fires. If `warmupTime` changes, change
+  `_FramesPerSec` of `MQ_Mote_DiabolitoCannon_Aim` too (a test checks it).
+- The body is the vanilla `Mech_Diabolus`, so its health tab can still list a bulb turret. It has no effect.
 
 ## Queen mask
 
@@ -89,22 +122,22 @@ sorted into distance classes so more mechs can be added later. A class without m
 - `MilitorQueen.DistanceClassDef` (`1.7/Defs/DistanceClasses.xml`): `chanceByDistance` is a curve over the distance to the
   enemy, relative to the other classes. `chanceWithoutEnemy` counts when there is no enemy.
 - A class with a `fixedShare` gets that share of all releases instead, the same at every distance and without an enemy. The
-  other classes split the rest. `MQ_Special` (5%, user, 2026-12-31) is reserved for unusual mechs, such as a mini diabolus if
-  More Light Mechs ever adds one. No mech uses it yet, so it changes nothing for now.
+  other classes split the rest. `MQ_Special` (5%, user, 2026-12-31) is for unusual mechs, currently only the swarm diabolito.
+  The buttons don't show it on automatic.
 - Mod settings (user, 2026-12-31): a checkbox per mech, whether automatic may pick it. Counts for all queens, also enemy ones,
   because they are always on automatic. The menu of a player queen still offers every mech. Stored as the defNames that are
   off (`notAutomatic`), so new mechs are on and mechs of inactive mods keep their setting. The last one can't be turned off;
   if none is left because a mod is missing, all count as on. A class whose mechs are all off works like an empty one.
 - The queen's comp lists `summons`, each a `pawnKind` with a `distanceClass`. A release first picks a class, then one of
-  its mechs (all equally likely). All 3 mechs of a release are the same kind.
+  its mechs (all equally likely). All mechs of a release are the same kind: 3, or fewer with a `maxCount`.
 - Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without the
-  other mods that is always the militor.
+  other mods that is always the militor, apart from the 5% for the diabolito.
 - The distance is to the closest active, visible threat, including insects that defend their hive. AI queens always use it.
 - `cost` of a summon is optional, the default is the queen's `costPerPawn` (40). Automatic only picks mechs she has enough
   steel for, at least for one of them. With less than 3 times the cost she releases fewer, as in vanilla. The release
   button shows the range on automatic, the menu the cost of each mech.
 - `Patch_CanSpawn` makes the vanilla steel check use the cost of the chosen mech, or the cheapest one on automatic.
-- `Patch_TrySpawnPawns` sets the chosen kind and its cost for the length of the vanilla call, because the method isn't virtual.
+- `Patch_TrySpawnPawns` sets the chosen kind, its cost and its `maxCount` for the length of the vanilla call, because the method isn't virtual.
   It also merges the stored steel into one stack first: refills arrive in stacks of 75, and vanilla fails when a stack runs
   out before the last mech of a release.
 
@@ -118,8 +151,8 @@ sorted into distance classes so more mechs can be added later. A class without m
 | 34 and more | 5% | 25% | 70% |
 | no enemy | 0% | 100% | 0% |
 
-Melee: sickle and psiloid (50 steel, user, 2026-12-31), equally likely if both mods are active. Once a special mech exists,
-it takes 5% off the top of every row.
+Melee: sickle and psiloid (50 steel, user, 2026-12-31), equally likely if both mods are active. The special class takes 5%
+off the top of every row.
 
 The curves are linear in between.
 
@@ -128,7 +161,7 @@ The curves are linear in between.
 1. Name the original by patch (like `Mods/MoreLightMechs/Patches/SwarmBases.xml`) and inherit the swarm version from it
    (copy `Mods/MoreLightMechs/Defs/SwarmSickle.xml`), plus German texts. Its mod goes into `loadAfter`.
 2. Add it to the `summons` with a class (`Mods/MoreLightMechs/Patches/MoreLightMechs.xml` shows how). If it should cost
-   more or less than 40 steel, add e.g. `<cost>150</cost>`.
+   more or less than 40 steel, add e.g. `<cost>150</cost>`. `<maxCount>` limits how many come at once.
 3. For a mech from another mod, put both into `Mods/<Mod>/` with an `IfModActive` line in `LoadFolders.xml`. File names must
    differ from those in other load folders: the game skips files with the same relative path. Same for language files.
 
@@ -144,3 +177,7 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 ## Open questions
 
 - `About/Preview.png` is missing (needed for the workshop).
+- Diabolito health scale (user, 2026-12-31): revisit once it is clear in play how tanky it really is. 2 is more than any vanilla
+  light (militor 1) or medium mech has: scyther 1.32, cyclops 0.9, pikeman 0.85, lancer, legionary and tesseron 0.72,
+  scorcher 0.7. Even the heavy tunneler has only 1.5. Its armour (40% / 15%) is about the medium standard (40% / 20%). It needs enough to survive the 4
+  seconds of charging. Applies to both versions, the swarm one inherits it.
