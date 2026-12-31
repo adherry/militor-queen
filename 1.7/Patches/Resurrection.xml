@@ -8,4 +8,11 @@
     </value>
   </Operation>
 
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/RecipeDef[defName="ResurrectMediumMech"]/fixedIngredientFilter/thingDefs</xpath>
+    <value>
+      <li>Corpse_MQ_Mech_Diabolito</li>
+    </value>
+  </Operation>
+
 </Patch>

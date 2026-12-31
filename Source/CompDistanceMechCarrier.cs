@@ -90,20 +90,26 @@ namespace MilitorQueen
             }
         }
 
-        /// <summary>The mechs on the buttons: the chosen one, or one of each distance class, closest first.</summary>
+        /// <summary>
+        /// The mechs on the buttons: the chosen one, or one of each distance class, closest first. Rare ones with a fixed share
+        /// only show when there is nothing else.
+        /// </summary>
         private List<PawnKindDef> ShownKinds()
         {
             if (FixedKind != null || Props.summons.Count == 0)
             {
                 return new List<PawnKindDef> { FixedKind ?? Props.spawnPawnKind };
             }
-            return Props.AutomaticSummons.GroupBy(s => s.distanceClass).OrderBy(g => g.Key.index).Select(g => g.First().pawnKind).ToList();
+            List<Summon> automatic = Props.AutomaticSummons;
+            List<Summon> common = automatic.Where(s => s.distanceClass.fixedShare <= 0f).ToList();
+            return (common.Count > 0 ? common : automatic).GroupBy(s => s.distanceClass).OrderBy(g => g.Key.index).Select(g => g.First().pawnKind).ToList();
         }
 
         /// <summary>The vanilla button with our mechs instead of urchins. Its text always names spawnPawnKind.</summary>
         private Command_Swarm ReleaseCommand(Command_ActionWithCooldown vanilla)
         {
-            var command = new Command_Swarm(ShownKinds())
+            List<PawnKindDef> shown = ShownKinds();
+            var command = new Command_Swarm(shown, single: shown.Count == 1 && Props.MaxCountOf(shown[0]) == 1)
             {
                 defaultLabel = vanilla.defaultLabel,
                 defaultDesc = vanilla.defaultDesc,
@@ -118,7 +124,7 @@ namespace MilitorQueen
             if (kind != null)
             {
                 command.defaultLabel = "MechCarrierRelease".Translate(kind.labelPlural);
-                command.defaultDesc = "MechCarrierDesc".Translate(Props.maxPawnsToSpawn, kind.labelPlural, kind.label, Props.CostOf(kind), Props.fixedIngredient.label);
+                command.defaultDesc = "MechCarrierDesc".Translate(Props.MaxCountOf(kind), kind.labelPlural, kind.label, Props.CostOf(kind), Props.fixedIngredient.label);
             }
             else if (automatic.Count > 1)
             {

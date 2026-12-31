@@ -12,6 +12,9 @@ namespace MilitorQueen
 
         /// <summary>Ingredients per mech, costPerPawn of the carrier if not set.</summary>
         public int? cost;
+
+        /// <summary>Most mechs per release, maxPawnsToSpawn of the carrier if not set.</summary>
+        public int? maxCount;
     }
 
     /// <summary>A mech carrier that picks what it releases by the distance to the enemy.</summary>
@@ -31,6 +34,9 @@ namespace MilitorQueen
             Summon summon = summons.FirstOrDefault(s => s.pawnKind == kind);
             return summon == null ? costPerPawn : CostOf(summon);
         }
+
+        /// <summary>The most mechs of this kind in one release.</summary>
+        public int MaxCountOf(PawnKindDef kind) => summons.FirstOrDefault(s => s.pawnKind == kind)?.maxCount ?? maxPawnsToSpawn;
 
         /// <summary>What automatic may pick by the mod settings. All of them if the settings leave none.</summary>
         public List<Summon> AutomaticSummons
@@ -101,6 +107,10 @@ namespace MilitorQueen
             foreach (Summon summon in summons.Where(s => CostOf(s) <= 0 || CostOf(s) > maxIngredientCount))
             {
                 yield return $"the cost of {summon.pawnKind} must be between 1 and maxIngredientCount";
+            }
+            foreach (Summon summon in summons.Where(s => s.maxCount <= 0))
+            {
+                yield return $"the maxCount of {summon.pawnKind} must be at least 1";
             }
         }
     }

@@ -68,11 +68,17 @@
       <li Class="MilitorQueen.CompProperties_DistanceMechCarrier">
         <spawnPawnKind>MQ_Mech_SwarmMilitor</spawnPawnKind>
         <!-- What she releases, by distance to the enemy. Mods/ adds more when other mods are active.
-             A summon can set its own <cost>, otherwise it costs costPerPawn. -->
+             A summon can set its own <cost>, otherwise it costs costPerPawn. <maxCount> limits how many come at once. -->
         <summons>
           <li>
             <pawnKind>MQ_Mech_SwarmMilitor</pawnKind>
             <distanceClass>MQ_MediumRange</distanceClass>
+          </li>
+          <li>
+            <pawnKind>MQ_Mech_SwarmDiabolito</pawnKind>
+            <distanceClass>MQ_Special</distanceClass>
+            <cost>120</cost>
+            <maxCount>1</maxCount>
           </li>
         </summons>
         <fixedIngredient>Steel</fixedIngredient>

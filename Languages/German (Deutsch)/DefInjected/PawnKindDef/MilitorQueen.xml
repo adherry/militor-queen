@@ -4,4 +4,8 @@
   <MQ_Mech_MilitorQueen.labelPlural>Militorköniginnen</MQ_Mech_MilitorQueen.labelPlural>
   <MQ_Mech_SwarmMilitor.label>Schwarm-Militor</MQ_Mech_SwarmMilitor.label>
   <MQ_Mech_SwarmMilitor.labelPlural>Schwarm-Militoren</MQ_Mech_SwarmMilitor.labelPlural>
+  <MQ_Mech_Diabolito.label>Diabolito</MQ_Mech_Diabolito.label>
+  <MQ_Mech_Diabolito.labelPlural>Diabolitos</MQ_Mech_Diabolito.labelPlural>
+  <MQ_Mech_SwarmDiabolito.label>Schwarm-Diabolito</MQ_Mech_SwarmDiabolito.label>
+  <MQ_Mech_SwarmDiabolito.labelPlural>Schwarm-Diabolitos</MQ_Mech_SwarmDiabolito.labelPlural>
 </LanguageData>

@@ -6,4 +6,16 @@
   <MQ_Mech_SwarmMilitor.label>Schwarm-Militor</MQ_Mech_SwarmMilitor.label>
   <MQ_Mech_SwarmMilitor.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Militorkönigin produziert wird. Schwarm-Militoren sind entbehrliche Kampfeinheiten, die für den Schwarmangriff auf Feinde entwickelt wurden. Sie verfügen über eine Mini-Schrotflinte und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmMilitor.description>
   <MQ_Mech_SwarmMilitor.tools.head.label>Kopf</MQ_Mech_SwarmMilitor.tools.head.label>
+  <MQ_Mech_Diabolito.label>Diabolito</MQ_Mech_Diabolito.label>
+  <MQ_Mech_Diabolito.description>Ein kleiner Mechanoid nach dem Vorbild des Diabolus. Seine verkleinerte Höllensphärenkanone lädt schneller als das Original, hat aber weitaus weniger Schusskraft und einen kleineren Explosionsradius. Die Kanone kann nicht auf nahe Ziele schießen, weshalb der Diabolito im Nahkampf verwundbar ist.</MQ_Mech_Diabolito.description>
+  <MQ_Mech_Diabolito.tools.head.label>Kopf</MQ_Mech_Diabolito.tools.head.label>
+  <MQ_Mech_SwarmDiabolito.label>Schwarm-Diabolito</MQ_Mech_SwarmDiabolito.label>
+  <MQ_Mech_SwarmDiabolito.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Militorkönigin produziert wird. Schwarm-Diabolitos sind entbehrliche Kampfeinheiten, die für das Aufbrechen von Verteidigungsstellungen entwickelt wurden. Sie verfügen über eine verkleinerte Höllensphärenkanone und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmDiabolito.description>
+  <MQ_Mech_SwarmDiabolito.tools.head.label>Kopf</MQ_Mech_SwarmDiabolito.tools.head.label>
+  <MQ_Gun_DiabolitoCannon.label>kleine Höllensphärenkanone</MQ_Gun_DiabolitoCannon.label>
+  <MQ_Gun_DiabolitoCannon.description>Eine verkleinerte Höllensphärenkanone. Sie muss ihr Ziel während des Ladevorgangs einige Sekunden lang anvisieren. Die Hitze der Explosion entzündet alles in der Nähe. Kann nicht auf nahe Ziele schießen.</MQ_Gun_DiabolitoCannon.description>
+  <MQ_Gun_DiabolitoCannon.tools.barrel.label>Lauf</MQ_Gun_DiabolitoCannon.tools.barrel.label>
+  <MQ_Gun_DiabolitoCannon.verbs.Verb_Shoot.label>kleine Höllensphärenkanone</MQ_Gun_DiabolitoCannon.verbs.Verb_Shoot.label>
+  <MQ_Bullet_DiabolitoCannon.label>Schuss der kleinen Höllensphärenkanone</MQ_Bullet_DiabolitoCannon.label>
+  <MQ_Mote_DiabolitoCannon_Target.label>Mote</MQ_Mote_DiabolitoCannon_Target.label>
 </LanguageData>
