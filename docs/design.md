@@ -204,6 +204,8 @@ The curves are linear in between.
 
 ### Adding a mech
 
+For players: `AddingMechs.md` in the mod root, uploaded with the mod. Keep its table and example in sync. In this repo:
+
 1. Name the original by patch (like `Mods/MoreLightMechs/Patches/SwarmBases.xml`) and inherit the swarm version from it
    (copy `Mods/MoreLightMechs/Defs/SwarmSickle.xml`), plus German texts. Its mod goes into `loadAfter`.
 2. Add it to the `summons` with a class (`Mods/MoreLightMechs/Patches/MoreLightMechs.xml` shows how). If it should cost
