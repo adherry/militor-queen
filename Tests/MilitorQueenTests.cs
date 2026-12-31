@@ -97,6 +97,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Release")]
         public void QueenReleasesArmedMilitorsForSteel()
         {
             OnlyMilitors();
@@ -112,6 +113,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Release")]
         public void RefilledQueenReleasesUntilHerSteelIsUsedUp()
         {
             OnlyMilitors();
@@ -145,6 +147,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Summons")]
         public void SummonsHaveTheBehaviourOfAnUrchin()
         {
             ThingDef urchin = ThingDef.Named("Mech_WarUrchin");
@@ -167,6 +170,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Summons")]
         public void SummonsTakeEverythingElseFromTheOriginal()
         {
             foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))
@@ -200,6 +204,7 @@ namespace MilitorQueen.Tests
         private static string Needs(Pawn pawn) => string.Join(",", pawn.needs.AllNeeds.Select(n => n.def.defName).OrderBy(n => n));
 
         [Test]
+        [TestCategory("Summons")]
         public IEnumerator MilitorsAttackAnEnemyByThemselves()
         {
             OnlyMilitors();
@@ -212,6 +217,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Summons")]
         public IEnumerator MilitorDiesWithItsPowerCell()
         {
             OnlyMilitors();
@@ -221,6 +227,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Queen")]
         public void SpawnedQueenStartsFull()
         {
             Expect.AreEqual(1200, Carrier.maxIngredientCount, "storage");
@@ -229,6 +236,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Queen")]
         public void GestatedQueenIsCheapAndStartsEmpty()
         {
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_MilitorQueen");
@@ -255,6 +263,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Queen")]
         public void QueenCanBeGestatedAndResurrected()
         {
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_MilitorQueen");
@@ -265,6 +274,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Queen")]
         public void EnemyQueenDropsAPowerfocusChip()
         {
             IntVec3 cell = OpenCell();
@@ -279,6 +289,7 @@ namespace MilitorQueen.Tests
         // The war queen is the control: both must behave the same in a raid.
         [TestCase("Mech_Warqueen")]
         [TestCase("MQ_Mech_MilitorQueen")]
+        [TestCategory("Release")]
         public IEnumerator RaidingQueenReleasesItsMechs(string queenKind)
         {
             List<PawnKindDef> released = Carrier.summons.Select(s => s.pawnKind).ToList();
@@ -295,6 +306,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Queen")]
         public void QueenAppearsAsBoss()
         {
             PawnKindDef warqueen = PawnKindDef.Named("Mech_Warqueen");
@@ -341,6 +353,7 @@ namespace MilitorQueen.Tests
         [TestCase("Mech_WarUrchin", 149, 0, 149)]
         [TestCase("Mech_Lifter", 30, 1, 10)]
         [TestCase("MQ_Mech_SwarmMilitor", 960, 3, 840)]
+        [TestCategory("Release")]
         public void EachMechHasItsOwnCost(string kind, int steel, int count, int left)
         {
             UseDifferentCosts();
@@ -368,6 +381,7 @@ namespace MilitorQueen.Tests
 
         [TestCase("<li><cost>150</cost></li>", 150)]
         [TestCase("<li></li>", 40)]
+        [TestCategory("Release")]
         public void CostIsReadFromXml(string xml, int expected)
         {
             var document = new System.Xml.XmlDocument();
@@ -376,6 +390,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Release")]
         public void AutomaticOnlyPicksMechsItCanPayFor()
         {
             UseDifferentCosts();
@@ -395,6 +410,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Texts")]
         public void TextsShowTheCost()
         {
             UseDifferentCosts();
@@ -416,6 +432,7 @@ namespace MilitorQueen.Tests
         [TestCase(1200, 1, 1080)]
         [TestCase(120, 1, 0)]
         [TestCase(119, 0, 119)]
+        [TestCategory("Release", "Diabolito")]
         public void DiabolitosAreReleasedOneAtATime(int steel, int count, int left)
         {
             IntVec3 cell = OpenCell();
@@ -437,6 +454,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Diabolito")]
         public void DiabolitoIsASmallDiabolus()
         {
             PawnKindDef diabolus = PawnKindDef.Named("Mech_Diabolus");
@@ -462,6 +480,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Diabolito")]
         public void CannonLooksScaledDown()
         {
             ThingDef own = ThingDef.Named("MQ_Gun_DiabolitoCannon");
@@ -489,6 +508,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Defs")]
         public void DefsHaveNoConfigErrors()
         {
             // The game only reports them in dev mode.
@@ -499,6 +519,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Diabolito")]
         public void DiabolitoCanBeGestatedAndResurrected()
         {
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_Diabolito");
@@ -528,6 +549,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Diabolito")]
         public IEnumerator SwarmDiabolitoShootsByItself()
         {
             IntVec3 cell = OpenCell();
@@ -552,6 +574,7 @@ namespace MilitorQueen.Tests
         [TestCase(1, true)]
         [TestCase(2, false)]
         [TestCase(4, false)]
+        [TestCategory("Diabolito")]
         public IEnumerator CannonOnlyHitsCloseToTheImpact(int distance, bool hit)
         {
             IntVec3 cell = OpenCell();
@@ -596,6 +619,7 @@ namespace MilitorQueen.Tests
 
         [TestCase(5, "Mech_WarUrchin")]
         [TestCase(20, "MQ_Mech_SwarmMilitor")]
+        [TestCategory("Distance")]
         public IEnumerator RaidingQueenReleasesTheMechForTheDistance(int distance, string expected)
         {
             UseSeparateRanges();
@@ -616,6 +640,7 @@ namespace MilitorQueen.Tests
 
         [TestCase(5, "Mech_WarUrchin")]
         [TestCase(15, "MQ_Mech_SwarmMilitor")]
+        [TestCategory("Distance")]
         public IEnumerator QueenReleasesTheMechForTheDistance(int distance, string expected)
         {
             UseSeparateRanges();
@@ -634,6 +659,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Distance")]
         public void InsectsDefendingTheirHiveCountAsEnemies()
         {
             IntVec3 cell = OpenCell();
@@ -658,6 +684,7 @@ namespace MilitorQueen.Tests
         private static DistanceClassDef Special => DefDatabase<DistanceClassDef>.GetNamed("MQ_Special");
 
         [Test]
+        [TestCategory("Distance")]
         public void SpecialMechsHaveTheSameShareAtEveryDistance()
         {
             Expect.AreEqual("MQ_Mech_SwarmDiabolito", string.Join(",", originalSummons.Where(s => s.distanceClass == Special).Select(s => s.pawnKind.defName)), "special mechs");
@@ -672,6 +699,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Settings")]
         public void AutomaticSkipsMechsTurnedOffInTheSettings()
         {
             UseDifferentCosts();
@@ -705,6 +733,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Settings")]
         public void SettingsSurviveSavingAndLoading()
         {
             var saved = new MilitorQueenSettings();
@@ -732,6 +761,7 @@ namespace MilitorQueen.Tests
 
         [Test]
         [LoadIfModsActive(RimsenalSpacer)]
+        [TestCategory("Summons", "RimsenalSpacer")]
         public void PsiloidIsAMeleeSummonFor50Steel()
         {
             Summon psiloid = Carrier.summons.Single(s => s.pawnKind.defName == "MQ_Mech_SwarmPsiloid");
@@ -741,6 +771,7 @@ namespace MilitorQueen.Tests
 
         [Test]
         [LoadIfModsInactive(MoreLightMechs, RimsenalSpacer)]
+        [TestCategory("Distance")]
         public void WithoutOtherMechsAllDistancesFallBackToMilitors()
         {
             Carrier.summons = Carrier.summons.Where(s => s.distanceClass != Special).ToList();
@@ -751,6 +782,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Distance")]
         public void ClassWithoutAChanceIsUsedWhenThereIsNoOther()
         {
             Carrier.summons = new List<Summon> { new Summon { pawnKind = Militor, distanceClass = ClassOnlyAt(1f, 5f) } };
@@ -763,6 +795,7 @@ namespace MilitorQueen.Tests
         [TestCase(60, 0.05f, 0.25f, 0.70f)]
         [TestCase(-1, 0f, 1f, 0f)]
         [LoadIfModsActive(MoreLightMechs)]
+        [TestCategory("Distance", "MoreLightMechs")]
         public void SharesFollowTheDistance(int distance, float melee, float medium, float far)
         {
             Dictionary<string, float> shares = Shares(distance < 0 ? (float?)null : distance);
@@ -785,10 +818,12 @@ namespace MilitorQueen.Tests
         [TestCase("MQ_Mech_SwarmSickle", false)]
         [TestCase("MQ_Mech_SwarmFootman", true)]
         [LoadIfModsActive(MoreLightMechs)]
+        [TestCategory("Summons", "MoreLightMechs")]
         public IEnumerator SummonFightsAtItsRange(string kind, bool ranged) => FightsAtItsRange(kind, ranged, ranged ? "Gun_NeedleLauncher" : null);
 
         [Test]
         [LoadIfModsActive(RimsenalSpacer)]
+        [TestCategory("Summons", "RimsenalSpacer")]
         public IEnumerator PsiloidFightsInMelee() => FightsAtItsRange("MQ_Mech_SwarmPsiloid", false, "MeleeWeapon_StunProd");
 
         private IEnumerator FightsAtItsRange(string kind, bool ranged, string weapon)
@@ -805,6 +840,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Texts")]
         public void ReleaseButtonNamesNoSingleKindWhenThereAreSeveral()
         {
             Pawn overseer = SpawnMechanitor(OpenCell());
@@ -821,6 +857,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Release")]
         public void PlayerCanChooseWhatIsReleased()
         {
             UseSeparateRanges();
@@ -850,6 +887,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Queen")]
         public void QueenHasHerOwnMask()
         {
             PawnKindDef warQueen = PawnKindDef.Named("Mech_Warqueen");
@@ -870,6 +908,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Queen")]
         public void MaskFitsTheActiveWarQueenTexture()
         {
             ModContentPack mod = Queen.modContentPack;
@@ -882,6 +921,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Texts")]
         public void ButtonsShowTheReleasedMechs()
         {
             Pawn overseer = SpawnMechanitor(OpenCell());
@@ -916,6 +956,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Release")]
         public void ChoiceIsIgnoredForEnemiesAndMissingMechs()
         {
             IntVec3 cell = OpenCell();
@@ -940,6 +981,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Release")]
         public void ChoiceSurvivesSavingAndLoading()
         {
             IntVec3 cell = OpenCell();
@@ -966,6 +1008,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Texts")]
         public void GermanTranslatesEveryKeyedText()
         {
             string root = LoadedModManager.RunningModsListForReading.First(m => m.PackageId.StartsWith("adherry.swarmqueen")).RootDir;
@@ -975,6 +1018,7 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
+        [TestCategory("Texts")]
         public void GermanTranslatesEveryDefText()
         {
             ModContentPack content = LoadedModManager.RunningModsListForReading.First(m => m.PackageId.StartsWith("adherry.swarmqueen"));
