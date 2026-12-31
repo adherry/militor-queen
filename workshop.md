@@ -21,4 +21,7 @@ that counts for enemy queens too.
 Missing a mech? You can add it yourself with a few lines of XML and choose its range. AddingMechs.md in the mod folder
 shows how, with an example to copy.
 
+[Biotech Mechanoid Retexture](https://steamcommunity.com/sharedfiles/filedetails/?id=3164022710) is supported: the swarm queen has
+her own color mask for it, so you can still tell her from a war queen.
+
 Needs Biotech and Harmony. English and German.
