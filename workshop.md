@@ -12,8 +12,8 @@ and then, some raids bring them, and you can gestate your own with standard mech
 What she releases depends on the distance to the closest enemy: mostly melee mechs up close, militors at medium range and
 long-range mechs further away. On her own she only has militors and the diabolito, other mods fill the other ranges:
 
-- More Light Mechs: sickles (melee) and footmen (long range).
-- Rimsenal Faction Pack - Spacer: psiloids (melee).
+- [More Light Mechs](https://steamcommunity.com/sharedfiles/filedetails/?id=3853282068): sickles (melee) and footmen (long range).
+- [Rimsenal Faction Pack - Spacer](https://steamcommunity.com/sharedfiles/filedetails/?id=3086137468): psiloids (melee).
 
 You can pick what your queen releases or leave it on automatic. The mod settings control what automatic may use, and
 that counts for enemy queens too.
