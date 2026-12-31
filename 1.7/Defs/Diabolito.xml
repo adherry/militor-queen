@@ -17,6 +17,7 @@
       <body>Mech_Diabolus</body>
       <baseBodySize>1</baseBodySize>
       <baseHealthScale>2</baseHealthScale>
+      <mechWeightClass>Light</mechWeightClass>
       <lifeStageAges Inherit="False">
         <li>
           <def>MechanoidFullyFormed</def>
@@ -105,13 +106,14 @@
   </PawnKindDef>
 
   <!-- One research tier below the diabolus. -->
-  <RecipeDef ParentName="MediumMechanoidRecipe">
+  <RecipeDef ParentName="LightMechanoidRecipe">
     <defName>MQ_Diabolito</defName>
     <label>gestate diabolito</label>
     <description>Gestate a diabolito mechanoid.</description>
+    <researchPrerequisite>StandardMechtech</researchPrerequisite>
     <gestationCycles>3</gestationCycles>
     <recipeUsers>
-      <li>LargeMechGestator</li>
+      <li>MechGestator</li>
     </recipeUsers>
     <products>
       <MQ_Mech_Diabolito>1</MQ_Mech_Diabolito>

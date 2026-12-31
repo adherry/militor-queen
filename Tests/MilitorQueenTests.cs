@@ -474,14 +474,20 @@ namespace MilitorQueen.Tests
         public void DiabolitoCanBeGestatedAndResurrected()
         {
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_Diabolito");
-            Expect.IsTrue(ThingDef.Named("LargeMechGestator").AllRecipes.Contains(recipe), "large mech gestator recipe");
+            RecipeDef resurrect = DefDatabase<RecipeDef>.GetNamed("ResurrectLightMech");
+            foreach (RecipeDef r in new[] { recipe, resurrect })
+            {
+                Expect.IsTrue(ThingDef.Named("MechGestator").AllRecipes.Contains(r), r + " in the small gestator");
+                Expect.IsFalse(ThingDef.Named("LargeMechGestator").AllRecipes.Contains(r), r + " not in the large gestator");
+            }
+            Expect.ReferencesAreEqual(MechWeightClassDefOf.Light, Diabolito.race.race.mechWeightClass, "weight class, decides the recharger");
             Expect.AreEqual("StandardMechtech", recipe.researchPrerequisite.defName, "research");
             Expect.AreEqual(3, recipe.gestationCycles, "cycles");
             string cost = string.Join(",", recipe.ingredients.Select(i => i.filter.AllowedThingDefs.Single().defName + "=" + i.GetBaseCount()));
             Expect.AreEqual("Steel=100,Plasteel=75,ComponentIndustrial=4,SubcoreRegular=1", cost, "cost");
-            ThingFilter medium = DefDatabase<RecipeDef>.GetNamed("ResurrectMediumMech").fixedIngredientFilter;
-            Expect.IsTrue(medium.Allows(Diabolito.race.race.corpseDef), "corpse can be resurrected");
-            Expect.IsFalse(medium.Allows(SwarmDiabolito.race.race.corpseDef), "not the swarm version");
+            Expect.IsTrue(resurrect.fixedIngredientFilter.Allows(Diabolito.race.race.corpseDef), "corpse can be resurrected");
+            Expect.IsFalse(resurrect.fixedIngredientFilter.Allows(SwarmDiabolito.race.race.corpseDef), "not the swarm version");
+            Expect.IsFalse(DefDatabase<RecipeDef>.GetNamed("ResurrectMediumMech").fixedIngredientFilter.Allows(Diabolito.race.race.corpseDef), "not as a medium mech");
 
             Pawn mechanitor = SpawnMechanitor(OpenCell());
             var bill = new Bill_ProductionMech(recipe);
