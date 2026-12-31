@@ -222,7 +222,6 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 
 ## Open questions
 
-- `About/Preview.png` is missing (needed for the workshop).
 - Diabolito health scale (user, 2026-12-31): revisit once it is clear in play how tanky it really is. 2 is more than any vanilla
   light (militor 1) or medium mech has: scyther 1.32, cyclops 0.9, pikeman 0.85, lancer, legionary and tesseron 0.72,
   scorcher 0.7. Even the heavy tunneler has only 1.5. Its armour (40% / 15%) is about the medium standard (40% / 20%). It needs enough to survive the 4
