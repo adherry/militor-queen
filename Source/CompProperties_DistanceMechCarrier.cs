@@ -94,15 +94,22 @@ namespace MilitorQueen
             return byDistance.TryRandomElementByWeight(c => c.ChanceAt(distance), out DistanceClassDef chosen) ? chosen : byDistance.RandomElement();
         }
 
+        /// <summary>Drops summons with a missing def, such as a misspelled one from an add-on, so the others still work.</summary>
+        public override void ResolveReferences(ThingDef parentDef)
+        {
+            base.ResolveReferences(parentDef);
+            int removed = summons.RemoveAll(s => s.pawnKind == null || s.distanceClass == null);
+            if (removed > 0)
+            {
+                Log.Error($"[Swarm Queen] Skipped {removed} summon(s) of {parentDef.defName}: each needs an existing pawnKind and distanceClass. Check the names in the mod that adds them.");
+            }
+        }
+
         public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
         {
             foreach (string error in base.ConfigErrors(parentDef))
             {
                 yield return error;
-            }
-            if (summons.Any(s => s.pawnKind == null || s.distanceClass == null))
-            {
-                yield return "a summon needs a pawnKind and a distanceClass";
             }
             foreach (Summon summon in summons.Where(s => CostOf(s) <= 0 || CostOf(s) > maxIngredientCount))
             {
