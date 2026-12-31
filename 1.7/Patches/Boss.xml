@@ -17,6 +17,20 @@
     </value>
   </Operation>
 
+  <!-- Apex Mechanoids adds about 18 mechs to the same raids. With weight 10, diabolitos come about as often as without it.
+       Here and not in Mods/, because patches there run before this file. -->
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Apex Mechanoids</li>
+    </mods>
+    <match Class="PatchOperationReplace">
+      <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options/MQ_Mech_Diabolito</xpath>
+      <value>
+        <MQ_Mech_Diabolito>10</MQ_Mech_Diabolito>
+      </value>
+    </match>
+  </Operation>
+
   <!-- Summoned war queen threat: waves 3 and 6 (counted from 0) bring a swarm queen instead of the second war queen. -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/BossgroupDef[defName="Warqueen"]/waves/li[position()=4 or position()=7]/bossCount</xpath>

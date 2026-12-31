@@ -19,6 +19,7 @@ namespace MilitorQueen.Tests
     {
         private const string MoreLightMechs = "CupofCoffee.MLM";
         private const string RimsenalSpacer = "Rimsenal.Spacer";
+        private const string ApexMechanoids = "Mortis.ApexMechanoids";
 
         private readonly List<Pawn> pawns = new List<Pawn>();
         private List<Summon> originalSummons;
@@ -485,9 +486,11 @@ namespace MilitorQueen.Tests
             PawnKindDef[] bosses = { PawnKindDef.Named("Mech_Warqueen"), PawnKindDef.Named("Mech_Diabolus") };
             List<PawnGroupMaker> groups = FactionDefOf.Mechanoid.pawnGroupMakers;
             float Weight(PawnGroupMaker group, PawnKindDef kind) => group.options.Where(o => o.kind == kind).Sum(o => o.selectionWeight);
+            // Apex adds many mechs to the same groups.
+            float expected = ModsConfig.IsActive(ApexMechanoids) ? 10f : 2f;
             foreach (PawnGroupMaker group in groups)
             {
-                Expect.AreEqual(bosses.Any(b => Weight(group, b) > 0f) ? 2f : 0f, Weight(group, Diabolito), "weight in a raid group");
+                Expect.AreEqual(bosses.Any(b => Weight(group, b) > 0f) ? expected : 0f, Weight(group, Diabolito), "weight in a raid group");
                 Expect.AreEqual(0f, Weight(group, SwarmDiabolito), "swarm version only comes from queens");
             }
             foreach (PawnKindDef boss in bosses)

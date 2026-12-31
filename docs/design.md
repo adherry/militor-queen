@@ -105,9 +105,21 @@ Measured 2026-12-31, 10 fights each, against 6 colonists (skill 8, flak vest, si
 - 3 diabolitos are worth about 5 cyclopes, so 550 / 3 = about 180 points each.
 - The game also counts the value of the player's own mechs when it sizes raids, so gestated and swarm diabolitos raise raid
   points more than before (100).
-- Simulated with 1500 raids per size (vanilla mechs and this mod, year 8): 5% of raids with 300 points have a
-  diabolito, 27% with 1500 (1 or 2 of them), about a third from 3000, on average 4 of them at 10000. Raids with a boss at 6000
-  and 10000 points: 54% and 59% with it, 56% and 58% without. At 3000 points 17% instead of 23%.
+
+How often they come, measured with 300 real raids per size (vanilla mechs and this mod, year 8):
+
+| Raid points | Raids with a diabolito | Average number in those | Raids with a boss mech | The same without diabolitos |
+|---|---|---|---|---|
+| 300 | 5% | 1 | 0% | 0% |
+| 1500 | 18% | 1.3 | 0% | 0% |
+| 3000 | 22% | 1.6 | 3% | 5% |
+| 6000 | 23% | 2.3 | 32% | 32% |
+| 10000 | 25% | 3.6 | 39% | 37% |
+
+- With Apex Mechanoids (`Mortis.ApexMechanoids`) the weight is 10 (user, 2026-12-31): it adds about 18 mechs to the same groups, so
+  weight 2 gave only 7 to 8% of raids with 3000 points. With 10 it is 23 to 31%, 1.6 to 1.8 each. The patch is in `Boss.xml`,
+  because patches in `Mods/` run before it.
+- `RaidSpawnTests` spawns raids with 3000 points and logs which mechs come. Test after changes to the weight or points.
 
 ## Queen mask
 
