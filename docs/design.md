@@ -10,23 +10,26 @@
 
 | Def | Based on | Difference |
 |---|---|---|
-| `MQ_Mech_MilitorQueen` | `Mech_Warqueen` | `CompProperties_DistanceMechCarrier` releases the summons below, 40 steel each instead of 25, 960 stored instead of 600 |
+| `MQ_Mech_MilitorQueen` | `Mech_Warqueen` | `CompProperties_DistanceMechCarrier` releases the summons below, 40 steel each by default instead of 25, 1200 stored instead of 600 |
 | `MQ_Mech_SwarmMilitor` | `Mech_Militor` (look, sounds, speed, health, mini-shotgun) | urchin behaviour, see below |
 | `MQ_Mech_SwarmSickle`, `MQ_Mech_SwarmFootman` | `Mech_Sickle`, `Mech_Footman` (More Light Mechs) | same urchin behaviour, only with that mod |
-| `MQ_MilitorQueen` (recipe) | `Warqueen` | 960 steel instead of 600, otherwise same cost and research, large mech gestator |
+| `MQ_Mech_SwarmPsiloid` | `Mech_Psiloid` (Rimsenal Faction Pack - Spacer) | same urchin behaviour, keeps its shield, only with that mod |
+| `MQ_MilitorQueen` (recipe) | `Warqueen` | 200 steel instead of 600 and the queen comes out empty, otherwise same cost and research, large mech gestator |
 
 Spawning the vanilla `Mech_Militor` would give mechs that need an overseer, bandwidth and recharging. What makes an urchin
 an urchin is all in its def. So each swarm mech inherits from its original and takes over exactly that:
 
 - `thinkTreeConstant` = `WarUrchinConstant`: fights, trashes and wanders by itself.
 - `comps Inherit="False"`: no `CompOverseerSubject` (bandwidth, control, going feral) and no `CompMechRepairable`.
+- A shield (`CompProperties_Shield`) is added back if the original has one (psiloid).
 - `CompProperties_MechPowerCell`, 15000 ticks (6 hours): dies when it is empty, never recharges.
 - `forceNoDeathNotification`, and not allowed in mech clusters.
 - `modExtensions Inherit="False"`: other mods use them for player features, e.g. letting militors man mortars.
 
 Everything else (stats, body, tools, sounds, textures, weapon, combat power) comes from the original, including XML
 patches by other mods. `ParentName` needs a `Name` attribute, which the originals don't have, so
-`1.7/Patches/SwarmMilitorBase.xml` and `Mods/MoreLightMechs/Patches/SwarmBases.xml` add `MQ_<Mech>Base` and
+`1.7/Patches/SwarmMilitorBase.xml`, `Mods/MoreLightMechs/Patches/SwarmBases.xml` and
+`Mods/RimsenalSpacer/Patches/PsiloidBase.xml` add `MQ_<Mech>Base` and
 `MQ_<Mech>KindBase`. Names must be unique across def types. The original's mod has to load first (`loadAfter`).
 
 The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can't be resurrected in the gestator, like urchins.
@@ -34,7 +37,7 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 ## Placeholder textures
 
 - Queen: `Things/Pawn/Mechanoid/Warqueen` and `WarqueenAncient`, with our own mask (below).
-- Swarm militor: the vanilla militor textures. Swarm sickle and footman: those of More Light Mechs, referenced by path.
+- Swarm militor: the vanilla militor textures. Swarm sickle, footman and psiloid: those of their mods, referenced by path.
 - To replace them: own 192x192 PNGs (`_south`, `_east`, `_north`) under an `MQ_` path, then change `texPath`/`maskPath`
   (swarm mechs inherit theirs: give them their own `<lifeStages Inherit="False">`).
 - [AV] Work Queen (workshop 3344087854) ships edited copies of the vanilla art. Don't copy those files.
@@ -59,9 +62,11 @@ queens apart. The masks are drawn by us: sources in `docs/masks/`, `scripts/rend
 
 ## Decisions (user, 2026-12-24)
 
-- 40 steel per mech by default (a summon can set its own `cost`, user, 2026-12-26), 3 per release. 960 stored = 8 releases,
-  like the war queen (25 each, 600 stored). She starts full, so the recipe costs the same 960 steel (user, 2026-12-25;
-  before: 50 each, 600 stored).
+- 40 steel per mech by default (a summon can set its own `cost`, user, 2026-12-26), 3 per release. 1200 stored = 10 releases
+  of militors or 8 of psiloids (user, 2026-12-31; before: 960).
+- Gestating costs 200 steel and the queen comes out empty, so she is affordable (user, 2026-12-31; before: 960 steel, full).
+  `Patch_CreateProducts` empties her when the gestator is done. Colonists then fill her up to 1200, unless the player lowers
+  the target on her steel bar. Queens that aren't gestated (raids, boss waves, dev mode) start full.
 - Label "swarm militor", to tell them from normal militors.
 - The queen sometimes appears as a boss mech and drops a powerfocus chip.
 
@@ -83,10 +88,17 @@ sorted into distance classes so more mechs can be added later. A class without m
 
 - `MilitorQueen.DistanceClassDef` (`1.7/Defs/DistanceClasses.xml`): `chanceByDistance` is a curve over the distance to the
   enemy, relative to the other classes. `chanceWithoutEnemy` counts when there is no enemy.
+- A class with a `fixedShare` gets that share of all releases instead, the same at every distance and without an enemy. The
+  other classes split the rest. `MQ_Special` (5%, user, 2026-12-31) is reserved for unusual mechs, such as a mini diabolus if
+  More Light Mechs ever adds one. No mech uses it yet, so it changes nothing for now.
+- Mod settings (user, 2026-12-31): a checkbox per mech, whether automatic may pick it. Counts for all queens, also enemy ones,
+  because they are always on automatic. The menu of a player queen still offers every mech. Stored as the defNames that are
+  off (`notAutomatic`), so new mechs are on and mechs of inactive mods keep their setting. The last one can't be turned off;
+  if none is left because a mod is missing, all count as on. A class whose mechs are all off works like an empty one.
 - The queen's comp lists `summons`, each a `pawnKind` with a `distanceClass`. A release first picks a class, then one of
   its mechs (all equally likely). All 3 mechs of a release are the same kind.
-- Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without More Light
-  Mechs that is always the militor.
+- Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without the
+  other mods that is always the militor.
 - The distance is to the closest active, visible threat, including insects that defend their hive. AI queens always use it.
 - `cost` of a summon is optional, the default is the queen's `costPerPawn` (40). Automatic only picks mechs she has enough
   steel for, at least for one of them. With less than 3 times the cost she releases fewer, as in vanilla. The release
@@ -105,6 +117,9 @@ sorted into distance classes so more mechs can be added later. A class without m
 | 16 to 26 | 15% | 70% | 15% |
 | 34 and more | 5% | 25% | 70% |
 | no enemy | 0% | 100% | 0% |
+
+Melee: sickle and psiloid (50 steel, user, 2026-12-31), equally likely if both mods are active. Once a special mech exists,
+it takes 5% off the top of every row.
 
 The curves are linear in between.
 

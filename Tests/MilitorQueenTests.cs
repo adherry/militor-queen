@@ -18,9 +18,11 @@ namespace MilitorQueen.Tests
     public class MilitorQueenTests
     {
         private const string MoreLightMechs = "CupofCoffee.MLM";
+        private const string RimsenalSpacer = "Rimsenal.Spacer";
 
         private readonly List<Pawn> pawns = new List<Pawn>();
         private List<Summon> originalSummons;
+        private HashSet<string> originalNotAutomatic;
 
         private static Map Map => Find.CurrentMap;
         private static PawnKindDef Queen => PawnKindDef.Named("MQ_Mech_MilitorQueen");
@@ -33,12 +35,16 @@ namespace MilitorQueen.Tests
         {
             Find.TickManager.CurTimeSpeed = TimeSpeed.Ultrafast;
             originalSummons = Carrier.summons;
+            // Never saved, so the settings file stays as it is.
+            originalNotAutomatic = MilitorQueenMod.Settings.notAutomatic;
+            MilitorQueenMod.Settings.notAutomatic = new HashSet<string>();
         }
 
         [TearDown]
         public void TearDown()
         {
             Carrier.summons = originalSummons;
+            MilitorQueenMod.Settings.notAutomatic = originalNotAutomatic;
             foreach (Pawn pawn in pawns)
             {
                 pawn.Corpse?.Destroy();
@@ -88,7 +94,7 @@ namespace MilitorQueen.Tests
         {
             List<Pawn> released = Release(OpenCell(), out CompMechCarrier carrier);
             Expect.AreEqual(3, released.Count, "militors per release");
-            Expect.AreEqual(960 - 3 * 40, carrier.IngredientCount, "steel left");
+            Expect.AreEqual(1200 - 3 * 40, carrier.IngredientCount, "steel left");
             foreach (Pawn pawn in released)
             {
                 Expect.ReferencesAreEqual(Militor, pawn.kindDef, "released kind");
@@ -139,7 +145,9 @@ namespace MilitorQueen.Tests
             {
                 Expect.ReferencesAreEqual(urchin.race.thinkTreeMain, kind.race.race.thinkTreeMain, kind + " main think tree");
                 Expect.ReferencesAreEqual(urchin.race.thinkTreeConstant, kind.race.race.thinkTreeConstant, kind + " constant think tree");
-                Expect.AreEqual(Comps(urchin), Comps(kind.race), kind + " comps");
+                Expect.AreEqual(Comps(urchin), Comps(kind.race, exceptShield: true), kind + " comps");
+                ThingDef original = ThingDef.Named(kind.defName.Replace("MQ_Mech_Swarm", "Mech_"));
+                Expect.AreEqual(original.HasComp(typeof(CompShield)), kind.race.HasComp(typeof(CompShield)), kind + " has a shield like " + original);
                 Pawn summoned = Spawn(kind, Faction.OfPlayer, cell);
                 Expect.IsNull(summoned.OverseerSubject, kind + " needs no overseer");
                 Expect.AreEqual(Needs(vanilla), Needs(summoned), kind + " needs");
@@ -171,7 +179,8 @@ namespace MilitorQueen.Tests
             });
         }
 
-        private static string Comps(ThingDef def) => string.Join(",", def.comps.Select(c => c.compClass.Name).OrderBy(n => n));
+        private static string Comps(ThingDef def, bool exceptShield = false) => string.Join(",", def.comps
+            .Where(c => !exceptShield || c.compClass != typeof(CompShield)).Select(c => c.compClass.Name).OrderBy(n => n));
 
         private static string Needs(Pawn pawn) => string.Join(",", pawn.needs.AllNeeds.Select(n => n.def.defName).OrderBy(n => n));
 
@@ -195,15 +204,37 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
-        public void QueenStoresAsManyReleasesAsTheWarQueen()
+        public void SpawnedQueenStartsFull()
         {
-            int Releases(CompProperties_MechCarrier carrier) => carrier.maxIngredientCount / (carrier.costPerPawn * carrier.maxPawnsToSpawn);
-            var warqueen = ThingDef.Named("Mech_Warqueen").GetCompProperties<CompProperties_MechCarrier>();
-            Expect.AreEqual(Releases(warqueen), Releases(Carrier), "releases with full storage");
-            Expect.AreEqual(Carrier.maxIngredientCount, Carrier.startingIngredientCount, "starts full");
-            float steel = DefDatabase<RecipeDef>.GetNamed("MQ_MilitorQueen").ingredients
-                .Single(i => i.filter.Allows(ThingDefOf.Steel)).GetBaseCount();
-            Expect.AreEqual((float)Carrier.startingIngredientCount, steel, "the recipe pays for the starting steel");
+            Expect.AreEqual(1200, Carrier.maxIngredientCount, "storage");
+            var enemy = Spawn(Queen, Faction.OfMechanoids, OpenCell()).GetComp<CompMechCarrier>();
+            Expect.AreEqual(1200, enemy.IngredientCount, "steel of an enemy queen");
+        }
+
+        [Test]
+        public void GestatedQueenIsCheapAndStartsEmpty()
+        {
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_MilitorQueen");
+            Expect.AreEqual(200f, recipe.ingredients.Single(i => i.filter.Allows(ThingDefOf.Steel)).GetBaseCount(), "steel in the recipe");
+
+            Pawn mechanitor = SpawnMechanitor(OpenCell());
+            CompMechCarrier Gestate(string recipeName)
+            {
+                var bill = new Bill_ProductionMech(DefDatabase<RecipeDef>.GetNamed(recipeName));
+                AccessTools.Field(typeof(Bill_Mech), "boundPawn").SetValue(bill, mechanitor);
+                var mech = (Pawn)bill.CreateProducts();
+                GenSpawn.Spawn(mech, mechanitor.Position, Map);
+                pawns.Add(mech);
+                return mech.GetComp<CompMechCarrier>();
+            }
+
+            CompMechCarrier queen = Gestate("MQ_MilitorQueen");
+            Expect.AreEqual(0, queen.IngredientCount, "steel after gestation");
+            Expect.AreEqual(1200, queen.AmountToAutofill, "colonists fill her up");
+            Expect.IsFalse(queen.CanSpawn.Accepted, "nothing to release yet");
+            SetSteel(queen, 120);
+            Expect.IsTrue(queen.CanSpawn.Accepted, "can release once filled: " + queen.CanSpawn.Reason);
+            Expect.IsTrue(Gestate("Warqueen").IngredientCount > 0, "the vanilla war queen keeps her starting steel");
         }
 
         [Test]
@@ -445,8 +476,92 @@ namespace MilitorQueen.Tests
                 .GroupBy(name => name).ToDictionary(g => g.Key, g => g.Count() / (float)Rolls);
         }
 
+        private static DistanceClassDef Special => DefDatabase<DistanceClassDef>.GetNamed("MQ_Special");
+
         [Test]
-        [LoadIfModsInactive(MoreLightMechs)]
+        public void SpecialMechsHaveTheSameShareAtEveryDistance()
+        {
+            Expect.IsFalse(originalSummons.Any(s => s.distanceClass == Special), "no mech uses it yet");
+            Carrier.summons = originalSummons.Append(new Summon { pawnKind = PawnKindDef.Named("Mech_Lifter"), distanceClass = Special }).ToList();
+            foreach (float? distance in new float?[] { null, 1f, 12f, 20f, 30f, 60f })
+            {
+                float share = Shares(distance).TryGetValue("Mech_Lifter", 0f);
+                Expect.IsTrue(Mathf.Abs(share - 0.05f) < 0.02f, $"share at {distance}: {share}");
+            }
+            Carrier.summons.RemoveAll(s => s.distanceClass != Special);
+            Expect.AreEqual("Mech_Lifter", string.Join(",", Shares(20f).Keys), "the only class gets everything");
+        }
+
+        [Test]
+        public void AutomaticSkipsMechsTurnedOffInTheSettings()
+        {
+            UseDifferentCosts();
+            MilitorQueenSettings settings = MilitorQueenMod.Settings;
+            PawnKindDef lifter = PawnKindDef.Named("Mech_Lifter");
+            settings.SetAutomatic(lifter, false);
+            Expect.AreEqual("Mech_WarUrchin,MQ_Mech_SwarmMilitor", string.Join(",", Shares(5f).Keys.OrderBy(n => n)), "lifter turned off");
+            Expect.AreEqual(40, Carrier.LowestCost, "cheapest mech on automatic");
+
+            IntVec3 cell = OpenCell();
+            var enemy = Spawn(Queen, Faction.OfMechanoids, cell).GetComp<CompDistanceMechCarrier>();
+            SetSteel(enemy, 39);
+            Expect.IsFalse(enemy.CanSpawn.Accepted, "steel for the lifter only");
+
+            Pawn queen = Spawn(Queen, Faction.OfPlayer, cell);
+            SpawnMechanitor(cell).relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            var own = queen.GetComp<CompDistanceMechCarrier>();
+            Command_Swarm Release() => own.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null);
+            Expect.IsTrue(Release().defaultDesc.Contains("40-150"), "cost range: " + Release().defaultDesc);
+            Expect.AreEqual(4, own.ChooseOptions().Count(), "the menu still offers every mech");
+            own.chosenKind = lifter;
+            Expect.ReferencesAreEqual(lifter, own.NextSummon(), "can still be chosen by hand");
+            own.chosenKind = null;
+
+            settings.SetAutomatic(PawnKindDef.Named("Mech_WarUrchin"), false);
+            Expect.AreEqual("MechCarrierRelease".Translate(Militor.labelPlural).ToString(), Release().defaultLabel, "names the only mech left");
+            settings.SetAutomatic(Militor, false);
+            Expect.AreEqual(3, Shares(5f).Count, "all off counts as all on");
+            settings.SetAutomatic(lifter, true);
+            Expect.AreEqual("Mech_Lifter", string.Join(",", Shares(5f).Keys), "turned on again");
+        }
+
+        [Test]
+        public void SettingsSurviveSavingAndLoading()
+        {
+            var saved = new MilitorQueenSettings();
+            saved.SetAutomatic(Militor, false);
+            saved.notAutomatic.Add("MechOfAnInactiveMod");
+            string path = Path.GetTempFileName();
+            try
+            {
+                Scribe.saver.InitSaving(path, "test");
+                Scribe_Deep.Look(ref saved, "settings");
+                Scribe.saver.FinalizeSaving();
+                saved = null;
+                Scribe.loader.InitLoading(path);
+                Scribe_Deep.Look(ref saved, "settings");
+                Scribe.loader.FinalizeLoading();
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+            Expect.IsFalse(saved.IsAutomatic(Militor), "militor stays off");
+            Expect.IsTrue(saved.IsAutomatic(PawnKindDef.Named("Mech_WarUrchin")), "others stay on");
+            Expect.IsTrue(saved.notAutomatic.Contains("MechOfAnInactiveMod"), "mechs of inactive mods are remembered");
+        }
+
+        [Test]
+        [LoadIfModsActive(RimsenalSpacer)]
+        public void PsiloidIsAMeleeSummonFor50Steel()
+        {
+            Summon psiloid = Carrier.summons.Single(s => s.pawnKind.defName == "MQ_Mech_SwarmPsiloid");
+            Expect.AreEqual("MQ_Melee", psiloid.distanceClass.defName, "class");
+            Expect.AreEqual(50, Carrier.CostOf(psiloid), "cost");
+        }
+
+        [Test]
+        [LoadIfModsInactive(MoreLightMechs, RimsenalSpacer)]
         public void WithoutOtherMechsAllDistancesFallBackToMilitors()
         {
             foreach (float? distance in new float?[] { null, 1f, 20f, 60f })
@@ -468,24 +583,37 @@ namespace MilitorQueen.Tests
         [TestCase(60, 0.05f, 0.25f, 0.70f)]
         [TestCase(-1, 0f, 1f, 0f)]
         [LoadIfModsActive(MoreLightMechs)]
-        public void SharesFollowTheDistance(int distance, float sickle, float militor, float footman)
+        public void SharesFollowTheDistance(int distance, float melee, float medium, float far)
         {
             Dictionary<string, float> shares = Shares(distance < 0 ? (float?)null : distance);
-            void Check(string kind, float expected) => Expect.IsTrue(
-                Mathf.Abs(shares.TryGetValue(kind, 0f) - expected) < 0.04f, $"{kind}: expected {expected}, got {shares.TryGetValue(kind, 0f)}");
-            Check("MQ_Mech_SwarmSickle", sickle);
-            Check("MQ_Mech_SwarmMilitor", militor);
-            Check("MQ_Mech_SwarmFootman", footman);
+            void Check(string distanceClass, float expected)
+            {
+                List<Summon> mechs = Carrier.summons.Where(s => s.distanceClass.defName == distanceClass).ToList();
+                foreach (Summon mech in mechs)
+                {
+                    float share = shares.TryGetValue(mech.pawnKind.defName, 0f);
+                    Expect.IsTrue(Mathf.Abs(share - expected / mechs.Count) < 0.04f, $"{mech.pawnKind}: expected {expected / mechs.Count}, got {share}");
+                }
+            }
+            Check("MQ_Melee", melee);
+            Check("MQ_MediumRange", medium);
+            Check("MQ_LongRange", far);
         }
 
         [TestCase("MQ_Mech_SwarmSickle", false)]
         [TestCase("MQ_Mech_SwarmFootman", true)]
         [LoadIfModsActive(MoreLightMechs)]
-        public IEnumerator SummonFightsAtItsRange(string kind, bool ranged)
+        public IEnumerator SummonFightsAtItsRange(string kind, bool ranged) => FightsAtItsRange(kind, ranged, ranged ? "Gun_NeedleLauncher" : null);
+
+        [Test]
+        [LoadIfModsActive(RimsenalSpacer)]
+        public IEnumerator PsiloidFightsInMelee() => FightsAtItsRange("MQ_Mech_SwarmPsiloid", false, "MeleeWeapon_StunProd");
+
+        private IEnumerator FightsAtItsRange(string kind, bool ranged, string weapon)
         {
             IntVec3 cell = OpenCell();
             Pawn summoned = Spawn(PawnKindDef.Named(kind), Faction.OfPlayer, cell - new IntVec3(7, 0, 0));
-            Expect.AreEqual(ranged ? "Gun_NeedleLauncher" : null, summoned.equipment.Primary?.def.defName, "weapon");
+            Expect.AreEqual(weapon, summoned.equipment.Primary?.def.defName, "weapon");
             // Unarmed and slow to approach, so the distance is up to the summoned mech.
             Pawn enemy = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(7, 0, 0));
             enemy.stances.stunner.StunFor(10000, null, false, false);
@@ -585,11 +713,14 @@ namespace MilitorQueen.Tests
             string Mechs(Command_Action button) => string.Join(",", ((Command_Swarm)button).mechs.Select(Name));
 
             bool moreLightMechs = ModsConfig.IsActive(MoreLightMechs);
+            bool spacer = ModsConfig.IsActive(RimsenalSpacer);
+            bool choice = moreLightMechs || spacer;
             Expect.IsTrue(Carrier.summons.All(s => s.pawnKind.race.uiIcon != null && s.pawnKind.race.uiIcon != BaseContent.BadTex), "icons exist");
-            string automatic = moreLightMechs ? "Sickle,Footman,Militor" : "Militor,Militor,Militor";
+            string melee = Name(Carrier.summons.FirstOrDefault(s => s.distanceClass.defName == "MQ_Melee")?.pawnKind ?? Militor);
+            string automatic = moreLightMechs ? melee + ",Footman,Militor" : spacer ? "Psiloid,Psiloid,Militor" : "Militor,Militor,Militor";
             Expect.AreEqual(automatic, Mechs(Release()), "release button on automatic (left, right, front)");
-            Expect.AreEqual(moreLightMechs, Menu() != null, "menu button only if there is a choice");
-            if (moreLightMechs)
+            Expect.AreEqual(choice, Menu() != null, "menu button only if there is a choice");
+            if (choice)
             {
                 Expect.AreEqual(automatic, Mechs(Menu()), "menu button on automatic");
             }
@@ -597,7 +728,7 @@ namespace MilitorQueen.Tests
             {
                 carrier.chosenKind = kind;
                 Expect.AreEqual($"{Name(kind)},{Name(kind)},{Name(kind)}", Mechs(Release()), "release button with a chosen mech");
-                if (moreLightMechs)
+                if (choice)
                 {
                     Expect.IsFalse(Menu() is Command_Swarm, "menu button shows the chosen mech once");
                     Expect.ReferencesAreEqual(kind.race.uiIcon, Menu().icon, "menu button icon");
@@ -650,7 +781,7 @@ namespace MilitorQueen.Tests
                 File.Delete(path);
             }
             Expect.ReferencesAreEqual(Militor, target.chosenKind, "loaded choice");
-            Expect.AreEqual(960, target.IngredientCount, "loaded steel");
+            Expect.AreEqual(1200, target.IngredientCount, "loaded steel");
         }
 
         [Test]
@@ -674,7 +805,8 @@ namespace MilitorQueen.Tests
                     {
                         if (!isCollection && allowed && DefInjectionUtility.ShouldCheckMissingInjection(text, field, def))
                         {
-                            texts.Add(defType.Name + "/" + suggestedPath);
+                            // Folders of def types from mods need the namespace.
+                            texts.Add(GenTypes.GetTypeNameWithoutIgnoredNamespaces(defType) + "/" + suggestedPath);
                         }
                     }, content.ModMetaData);
             }

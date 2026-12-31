@@ -77,8 +77,9 @@
         </summons>
         <fixedIngredient>Steel</fixedIngredient>
         <costPerPawn>40</costPerPawn>
-        <startingIngredientCount>960</startingIngredientCount>
-        <maxIngredientCount>960</maxIngredientCount>
+        <!-- Gestated queens start empty (Patch_CreateProducts). -->
+        <startingIngredientCount>1200</startingIngredientCount>
+        <maxIngredientCount>1200</maxIngredientCount>
         <spawnEffecter>WarqueenWarUrchinsSpawned</spawnEffecter>
         <spawnedMechEffecter>WarUrchinSpawned</spawnedMechEffecter>
         <attachSpawnedEffecter>true</attachSpawnedEffecter>
@@ -152,7 +153,7 @@
   <RecipeDef ParentName="SuperHeavyMechanoidRecipe">
     <defName>MQ_MilitorQueen</defName>
     <label>gestate militor queen</label>
-    <description>Gestate a militor queen mechanoid.</description>
+    <description>Gestate a militor queen mechanoid. She starts without steel and cannot release mechs until she is filled.</description>
     <recipeUsers>
       <li>LargeMechGestator</li>
     </recipeUsers>
@@ -169,7 +170,7 @@
             <li>Steel</li>
           </thingDefs>
         </filter>
-        <count>960</count>
+        <count>200</count>
       </li>
       <li>
         <filter>

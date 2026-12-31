@@ -16,4 +16,4 @@ RimWorld closed, Steam running, this clone linked into `~/Nextcloud/RimworldMods
 - `dotnet build -c Release Source/MilitorQueen.csproj` (commit the DLL)
 - `dotnet build -c Release Tests/MilitorQueen.Tests.csproj`
 - `~/claude/rimworld/tools/rwtest/rwtest.py adherry.MilitorQueen` (smoke test), then the same with `--devtools`.
-- Both again with `--with CupofCoffee.MLM` (swarm sickle and footman) and with `--with EL.BiotechMechRT` (queen mask).
+- Both again with `--with CupofCoffee.MLM` (swarm sickle and footman), `--with Rimsenal.Spacer` (swarm psiloid) and `--with EL.BiotechMechRT` (queen mask).

@@ -6,6 +6,7 @@
 
   <MilitorQueen.DistanceClassDef>
     <defName>MQ_Melee</defName>
+    <label>melee</label>
     <chanceByDistance>
       <points>
         <li>(8, 70)</li>
@@ -18,6 +19,7 @@
 
   <MilitorQueen.DistanceClassDef>
     <defName>MQ_MediumRange</defName>
+    <label>medium range</label>
     <chanceByDistance>
       <points>
         <li>(8, 25)</li>
@@ -31,6 +33,7 @@
 
   <MilitorQueen.DistanceClassDef>
     <defName>MQ_LongRange</defName>
+    <label>long range</label>
     <chanceByDistance>
       <points>
         <li>(8, 5)</li>
@@ -39,6 +42,13 @@
         <li>(34, 70)</li>
       </points>
     </chanceByDistance>
+  </MilitorQueen.DistanceClassDef>
+
+  <!-- For unusual mechs. Its share is the same at every distance, the classes above split the rest. No mech uses it yet. -->
+  <MilitorQueen.DistanceClassDef>
+    <defName>MQ_Special</defName>
+    <label>special</label>
+    <fixedShare>0.05</fixedShare>
   </MilitorQueen.DistanceClassDef>
 
 </Defs>

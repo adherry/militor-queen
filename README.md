@@ -2,7 +2,8 @@
 
 RimWorld 1.7 mod (Biotech and Harmony required): an ultra-heavy mechanoid like the war queen that releases militors instead
 of war urchins. The released militors behave like war urchins. With More Light Mechs (workshop 3853282068) she also releases
-sickles and footmen, depending on the distance to the enemy. Design notes: `docs/design.md`.
+sickles and footmen, depending on the distance to the enemy, and with Rimsenal Faction Pack - Spacer (workshop 3086137468)
+psiloids. The mod settings control which mechs automatic may pick. Design notes: `docs/design.md`.
 
 Build: `dotnet build -c Release Source/MilitorQueen.csproj` (writes `1.7/Assemblies/MilitorQueen.dll`, which is committed).
 

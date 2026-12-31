@@ -97,7 +97,7 @@ namespace MilitorQueen
             {
                 return new List<PawnKindDef> { FixedKind ?? Props.spawnPawnKind };
             }
-            return Props.summons.GroupBy(s => s.distanceClass).OrderBy(g => g.Key.index).Select(g => g.First().pawnKind).ToList();
+            return Props.AutomaticSummons.GroupBy(s => s.distanceClass).OrderBy(g => g.Key.index).Select(g => g.First().pawnKind).ToList();
         }
 
         /// <summary>The vanilla button with our mechs instead of urchins. Its text always names spawnPawnKind.</summary>
@@ -113,13 +113,14 @@ namespace MilitorQueen
                 Disabled = vanilla.Disabled,
                 disabledReason = vanilla.disabledReason
             };
-            PawnKindDef kind = FixedKind ?? (Props.summons.Count == 1 ? Props.summons[0].pawnKind : null);
+            List<Summon> automatic = Props.AutomaticSummons;
+            PawnKindDef kind = FixedKind ?? (automatic.Count == 1 ? automatic[0].pawnKind : null);
             if (kind != null)
             {
                 command.defaultLabel = "MechCarrierRelease".Translate(kind.labelPlural);
                 command.defaultDesc = "MechCarrierDesc".Translate(Props.maxPawnsToSpawn, kind.labelPlural, kind.label, Props.CostOf(kind), Props.fixedIngredient.label);
             }
-            else if (Props.summons.Count > 1)
+            else if (automatic.Count > 1)
             {
                 string cost = Props.LowestCost == Props.HighestCost ? Props.LowestCost.ToString() : Props.LowestCost + "-" + Props.HighestCost;
                 command.defaultLabel = "MQ_ReleaseSwarm".Translate();
