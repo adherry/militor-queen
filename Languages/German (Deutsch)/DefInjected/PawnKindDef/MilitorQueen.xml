@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <MQ_Mech_MilitorQueen.label>Militorkönigin</MQ_Mech_MilitorQueen.label>
-  <MQ_Mech_MilitorQueen.labelPlural>Militorköniginnen</MQ_Mech_MilitorQueen.labelPlural>
+  <MQ_Mech_MilitorQueen.label>Schwarmkönigin</MQ_Mech_MilitorQueen.label>
+  <MQ_Mech_MilitorQueen.labelPlural>Schwarmköniginnen</MQ_Mech_MilitorQueen.labelPlural>
   <MQ_Mech_SwarmMilitor.label>Schwarm-Militor</MQ_Mech_SwarmMilitor.label>
   <MQ_Mech_SwarmMilitor.labelPlural>Schwarm-Militoren</MQ_Mech_SwarmMilitor.labelPlural>
   <MQ_Mech_Diabolito.label>Diabolito</MQ_Mech_Diabolito.label>

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>Militor Queen</name>
+  <name>Swarm Queen</name>
   <author>adherry</author>
-  <packageId>adherry.MilitorQueen</packageId>
+  <packageId>adherry.SwarmQueen</packageId>
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Adds the militor queen, an ultra-heavy mechanoid like the war queen that releases militors instead of war urchins. Like urchins, they need no bandwidth, fight on their own and die when their power cell runs out. Now and then she releases a diabolito instead.
+  <description>Adds the swarm queen, an ultra-heavy mechanoid like the war queen that releases militors instead of war urchins. Like urchins, they need no bandwidth, fight on their own and die when their power cell runs out. Now and then she releases a diabolito instead.
 
 The diabolito is a militor-sized diabolus with a small hellsphere cannon. You can also gestate it yourself (standard mechtech).
 

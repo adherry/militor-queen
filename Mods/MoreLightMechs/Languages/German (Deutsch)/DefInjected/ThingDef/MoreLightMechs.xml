@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MQ_Mech_SwarmSickle.label>Schwarm-Sichel</MQ_Mech_SwarmSickle.label>
-  <MQ_Mech_SwarmSickle.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Militorkönigin produziert wird. Schwarm-Sicheln sind entbehrliche Kampfeinheiten, die für den Schwarmangriff auf Feinde entwickelt wurden. Sie verfügen über zwei Armklingen und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmSickle.description>
+  <MQ_Mech_SwarmSickle.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Schwarmkönigin produziert wird. Schwarm-Sicheln sind entbehrliche Kampfeinheiten, die für den Schwarmangriff auf Feinde entwickelt wurden. Sie verfügen über zwei Armklingen und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmSickle.description>
   <MQ_Mech_SwarmSickle.tools.head.label>Kopf</MQ_Mech_SwarmSickle.tools.head.label>
   <MQ_Mech_SwarmSickle.tools.left_blade.label>linke Klinge</MQ_Mech_SwarmSickle.tools.left_blade.label>
   <MQ_Mech_SwarmSickle.tools.left_blade.labelNoLocation>Klinge</MQ_Mech_SwarmSickle.tools.left_blade.labelNoLocation>
   <MQ_Mech_SwarmSickle.tools.right_blade.label>rechte Klinge</MQ_Mech_SwarmSickle.tools.right_blade.label>
   <MQ_Mech_SwarmSickle.tools.right_blade.labelNoLocation>Klinge</MQ_Mech_SwarmSickle.tools.right_blade.labelNoLocation>
   <MQ_Mech_SwarmFootman.label>Schwarm-Fußsoldat</MQ_Mech_SwarmFootman.label>
-  <MQ_Mech_SwarmFootman.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Militorkönigin produziert wird. Schwarm-Fußsoldaten sind entbehrliche Kampfeinheiten, die für den Schwarmangriff auf Feinde entwickelt wurden. Sie verfügen über einen Nadelwerfer und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmFootman.description>
+  <MQ_Mech_SwarmFootman.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Schwarmkönigin produziert wird. Schwarm-Fußsoldaten sind entbehrliche Kampfeinheiten, die für den Schwarmangriff auf Feinde entwickelt wurden. Sie verfügen über einen Nadelwerfer und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmFootman.description>
   <MQ_Mech_SwarmFootman.tools.head.label>Kopf</MQ_Mech_SwarmFootman.tools.head.label>
   <MQ_Mech_SwarmFootman.tools.front_left_leg.label>linkes Vorderbein</MQ_Mech_SwarmFootman.tools.front_left_leg.label>
   <MQ_Mech_SwarmFootman.tools.front_left_leg.labelNoLocation>Bein</MQ_Mech_SwarmFootman.tools.front_left_leg.labelNoLocation>

@@ -9,7 +9,7 @@
     </value>
   </Operation>
 
-  <!-- Summoned war queen threat: waves 3 and 6 (counted from 0) bring a militor queen instead of the second war queen. -->
+  <!-- Summoned war queen threat: waves 3 and 6 (counted from 0) bring a swarm queen instead of the second war queen. -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/BossgroupDef[defName="Warqueen"]/waves/li[position()=4 or position()=7]/bossCount</xpath>
     <value>

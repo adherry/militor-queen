@@ -1,5 +1,12 @@
 # Design
 
+## Name
+
+Called "Swarm Queen" / "Schwarmkönigin", packageId `adherry.SwarmQueen` (user, 2026-12-31; before: "Militor Queen",
+`adherry.MilitorQueen`), because she releases more than militors. Only names that players see and the packageId changed. Def
+names (`MQ_…MilitorQueen`), namespace, DLL and file names keep the old name on purpose: renaming the defs would remove
+existing queens from saves.
+
 ## Requirements (user, 2026-12-24)
 
 - A new type of war queen that produces militors instead of war urchins.
@@ -82,7 +89,7 @@ A small diabolus (user, 2026-12-31): once as a mech to gestate, once as a swarm 
 The mask is where the faction or mechanitor colour goes. As with the vanilla centipedes, only its position tells the two
 queens apart. The masks are drawn by us: sources in `docs/masks/`, `scripts/render-masks.sh` writes the PNGs.
 
-| Texture | War queen | Militor queen | PNGs |
+| Texture | War queen | Swarm queen | PNGs |
 |---|---|---|---|
 | Vanilla, Vanilla Textures Expanded (same outline) | cheeks, outer rib edges | forehead chevrons, horns, rib tips | `Textures/` |
 | Biotech Mechanoid Retexture (`EL.BiotechMechRT`) | forehead emblem, ribs | cheek stripes, leg guards, tail plate | `Mods/BiotechMechRetexture/` |
@@ -110,7 +117,7 @@ queens apart. The masks are drawn by us: sources in `docs/masks/`, `scripts/rend
   points (war queen: 4000). Above roughly 1190 she would never appear, because raids are capped at 10000 points.
 - Raids: same mechanoid raid group and weight as the war queen. `BossDef` `MQ_MilitorQueen` keeps it out until year 4, or
   until one was defeated.
-- Summoned war queen threat (mechband antenna): waves 3 and 6 (counted from 0) have one war queen and one militor queen
+- Summoned war queen threat (mechband antenna): waves 3 and 6 (counted from 0) have one war queen and one swarm queen
   instead of two war queens. There is no caller of its own.
 - The chip comes from `killedLeavingsPlayerHostile`, so only enemy queens drop it.
 

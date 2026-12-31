@@ -5,7 +5,7 @@
   <ThingDef ParentName="MQ_MilitorBase">
     <defName>MQ_Mech_SwarmMilitor</defName>
     <label>swarm militor</label>
-    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy militor queen mech. Swarm militors are expendable fighters designed to swarm-attack enemies. They are armed with a mini-shotgun and have a non-rechargeable power source.</description>
+    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy swarm queen mech. Swarm militors are expendable fighters designed to swarm-attack enemies. They are armed with a mini-shotgun and have a non-rechargeable power source.</description>
     <race>
       <thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
     </race>

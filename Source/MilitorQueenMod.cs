@@ -6,7 +6,7 @@ namespace MilitorQueen
 {
     public class MilitorQueenMod : Mod
     {
-        public const string HarmonyId = "adherry.MilitorQueen";
+        public const string HarmonyId = "adherry.SwarmQueen";
 
         public static MilitorQueenSettings Settings { get; private set; }
 
