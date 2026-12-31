@@ -8,7 +8,7 @@
   </supportedVersions>
   <description>Adds the militor queen, an ultra-heavy mechanoid like the war queen that releases militors instead of war urchins. Like urchins, they need no bandwidth, fight on their own and die when their power cell runs out.
 
-With More Light Mechs by CupofCoffee she also releases sickles and footmen, depending on the distance to the enemy. For your own queens you can also choose the mech yourself.
+With More Light Mechs by CupofCoffee she also releases sickles and footmen, depending on the distance to the enemy. With Rimsenal Faction Pack - Spacer she also releases psiloids. The mod settings control which mechs she may pick by herself. For your own queens you can also choose the mech yourself.
 
 Languages: English, German.</description>
   <modDependencies>
@@ -26,5 +26,6 @@ Languages: English, German.</description>
     <li>brrainz.harmony</li>
     <li>Ludeon.RimWorld.Biotech</li>
     <li>CupofCoffee.MLM</li>
+    <li>Rimsenal.Spacer</li>
   </loadAfter>
 </ModMetaData>

@@ -32,9 +32,21 @@ namespace MilitorQueen
             return summon == null ? costPerPawn : CostOf(summon);
         }
 
-        public int LowestCost => summons.Count == 0 ? costPerPawn : summons.Min(CostOf);
+        /// <summary>What automatic may pick by the mod settings. All of them if the settings leave none.</summary>
+        public List<Summon> AutomaticSummons
+        {
+            get
+            {
+                List<Summon> automatic = summons.Where(s => MilitorQueenMod.Settings.IsAutomatic(s.pawnKind)).ToList();
+                return automatic.Count > 0 ? automatic : summons;
+            }
+        }
 
-        public int HighestCost => summons.Count == 0 ? costPerPawn : summons.Max(CostOf);
+        /// <summary>The cheapest mech on automatic.</summary>
+        public int LowestCost => summons.Count == 0 ? costPerPawn : AutomaticSummons.Min(CostOf);
+
+        /// <summary>The most expensive mech on automatic.</summary>
+        public int HighestCost => summons.Count == 0 ? costPerPawn : AutomaticSummons.Max(CostOf);
 
         /// <summary>
         /// Only classes that have a mech take part, so the others share the chance of an empty class. Mechs that cost more
@@ -42,21 +54,38 @@ namespace MilitorQueen
         /// </summary>
         public PawnKindDef RandomSummon(float? distance, int stored = int.MaxValue)
         {
-            List<Summon> affordable = summons.Where(s => CostOf(s) <= stored).ToList();
+            List<Summon> automatic = AutomaticSummons;
+            List<Summon> affordable = automatic.Where(s => CostOf(s) <= stored).ToList();
             if (affordable.Count == 0)
             {
-                affordable = summons;
+                affordable = automatic;
             }
             List<DistanceClassDef> classes = affordable.Select(s => s.distanceClass).Distinct().ToList();
             if (classes.Count == 0)
             {
                 return spawnPawnKind;
             }
-            if (!classes.TryRandomElementByWeight(c => c.ChanceAt(distance), out DistanceClassDef chosen))
-            {
-                chosen = classes.RandomElement();
-            }
+            DistanceClassDef chosen = RandomClass(classes, distance);
             return affordable.Where(s => s.distanceClass == chosen).RandomElement().pawnKind;
+        }
+
+        private static DistanceClassDef RandomClass(List<DistanceClassDef> classes, float? distance)
+        {
+            List<DistanceClassDef> byDistance = classes.Where(c => c.fixedShare <= 0f).ToList();
+            if (byDistance.Count == 0)
+            {
+                return classes.RandomElementByWeight(c => c.fixedShare);
+            }
+            float roll = Rand.Value;
+            foreach (DistanceClassDef fixedClass in classes.Where(c => c.fixedShare > 0f))
+            {
+                if (roll < fixedClass.fixedShare)
+                {
+                    return fixedClass;
+                }
+                roll -= fixedClass.fixedShare;
+            }
+            return byDistance.TryRandomElementByWeight(c => c.ChanceAt(distance), out DistanceClassDef chosen) ? chosen : byDistance.RandomElement();
         }
 
         public override IEnumerable<string> ConfigErrors(ThingDef parentDef)
