@@ -12,9 +12,28 @@ to both). Workspace rules: `~/claude/rimworld/CLAUDE.md`.
 
 ## Test
 
-RimWorld closed, Steam running, this clone linked into `~/Nextcloud/RimworldMods/militor-queen`. One after the other:
+Rules: memory `devtools-test-policy`, "Which tests to run when". RimWorld closed, Steam running, this clone linked into
+`~/Nextcloud/RimworldMods/militor-queen`. Build first, then one run after the other (`rwtest.py` =
+`~/claude/rimworld/tools/rwtest/rwtest.py`, called by its full path):
 
-- `dotnet build -c Release Source/MilitorQueen.csproj` (commit the DLL)
-- `dotnet build -c Release Tests/MilitorQueen.Tests.csproj`
-- `~/claude/rimworld/tools/rwtest/rwtest.py adherry.SwarmQueen` (smoke test), then the same with `--devtools`.
-- Both again with `--with CupofCoffee.MLM` (swarm sickle and footman), `--with Rimsenal.Spacer` (swarm psiloid) and `--with EL.BiotechMechRT` (queen mask).
+- `dotnet build -c Release -v q -nologo Source/MilitorQueen.csproj` (only after changes in `Source/`; commit the DLL)
+- `dotnet build -c Release -v q -nologo Tests/MilitorQueen.Tests.csproj`
+
+**While working**, only what the change touches, no smoke test:
+
+- `rwtest.py adherry.SwarmQueen --devtools --where "category == Diabolito"`. Categories: `Queen`, `Release`, `Distance`,
+  `Summons`, `Diabolito`, `Settings`, `Texts`, `Defs`, `MoreLightMechs`, `RimsenalSpacer`. Combine them with `||`.
+- Changed defs: add `|| category == Defs`. New or changed texts: add `|| category == Texts`.
+- Shared code (`Source/`, the queen's defs, `SwarmMilitorBase.xml`): the whole plain suite, without `--where`.
+- Files in `Mods/<X>/`: add only that mod, `--with CupofCoffee.MLM` (swarm sickle and footman), `--with Rimsenal.Spacer`
+  (swarm psiloid) or `--with EL.BiotechMechRT` (queen mask, category `Queen`).
+
+**Once before the PR**, again only if something changes afterwards:
+
+- `rwtest.py adherry.SwarmQueen --devtools`
+- `rwtest.py adherry.SwarmQueen --devtools --with CupofCoffee.MLM --with Rimsenal.Spacer --with EL.BiotechMechRT`
+- `rwtest.py adherry.SwarmQueen --run-seconds 10` (smoke test: the mod without DevTools loaded)
+- If the combined run fails, or the change affects how summons or distance classes are picked: also `--devtools` with each
+  optional mod alone.
+
+Every new test gets a `[TestCategory]`.
