@@ -476,7 +476,47 @@ namespace MilitorQueen.Tests
                 Expect.AreEqual(0.4f, pawn.GetStatValue(StatDefOf.ArmorRating_Sharp), kind + " sharp armour");
             }
             Expect.AreEqual(2f, Diabolito.race.GetStatValueAbstract(StatDefOf.BandwidthCost), "bandwidth");
-            Expect.IsFalse(FactionDefOf.Mechanoid.pawnGroupMakers.Any(g => g.options.Any(o => o.kind == Diabolito || o.kind == SwarmDiabolito)), "not in raids");
+        }
+
+        [Test]
+        [TestCategory("Diabolito")]
+        public void DiabolitoIsANormalRaidMech()
+        {
+            PawnKindDef[] bosses = { PawnKindDef.Named("Mech_Warqueen"), PawnKindDef.Named("Mech_Diabolus") };
+            List<PawnGroupMaker> groups = FactionDefOf.Mechanoid.pawnGroupMakers;
+            float Weight(PawnGroupMaker group, PawnKindDef kind) => group.options.Where(o => o.kind == kind).Sum(o => o.selectionWeight);
+            foreach (PawnGroupMaker group in groups)
+            {
+                Expect.AreEqual(bosses.Any(b => Weight(group, b) > 0f) ? 2f : 0f, Weight(group, Diabolito), "weight in a raid group");
+                Expect.AreEqual(0f, Weight(group, SwarmDiabolito), "swarm version only comes from queens");
+            }
+            foreach (PawnKindDef boss in bosses)
+            {
+                Expect.IsTrue(groups.Any(g => Weight(g, boss) == 1f), boss + " keeps its place");
+            }
+
+            Find.BossgroupManager.DebugResetDefeatedPawns();
+            Expect.IsFalse(Find.BossgroupManager.ReservedByBossgroup(Diabolito), "not held back like a boss");
+            var parms = new PawnGroupMakerParms { groupKind = PawnGroupKindDefOf.Combat, faction = Faction.OfMechanoids, points = 400f };
+            PawnGroupMaker mixed = groups.First(g => Weight(g, Diabolito) > 0f);
+            Expect.IsTrue(PawnGroupMakerUtility.GetOptions(parms, FactionDefOf.Mechanoid, mixed.options, 400f, 400f, null)
+                .Any(o => o.Option.kind == Diabolito), "affordable in a small raid");
+        }
+
+        [Test]
+        [TestCategory("Diabolito")]
+        public IEnumerator RaidingDiabolitoShootsColonists()
+        {
+            IntVec3 cell = OpenCell();
+            Pawn mech = Spawn(Diabolito, Faction.OfMechanoids, cell - new IntVec3(6, 0, 0));
+            Pawn colonist = Spawn(PawnKindDefOf.Colonist, Faction.OfPlayer, cell + new IntVec3(6, 0, 0));
+            colonist.stances.stunner.StunFor(10000, null, false, false);
+            LordMaker.MakeNewLord(Faction.OfMechanoids, new LordJob_AssaultColony(Faction.OfMechanoids), Map, new[] { mech });
+            yield return new WaitUntilTimeout(() => colonist.Dead || colonist.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 2500);
+            float distance = mech.Position.DistanceTo(colonist.PositionHeld);
+            yield return NoExplosionLeft();
+            ClearFires();
+            Expect.IsTrue(distance > 5.9f, "hit by the cannon, not in melee: " + distance);
         }
 
         [Test]

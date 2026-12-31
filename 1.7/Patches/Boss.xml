@@ -9,6 +9,14 @@
     </value>
   </Operation>
 
+  <!-- The diabolito is no boss: a rare extra option in the mixed raids, next to the bosses and from the start. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options[Mech_Warqueen or Mech_Diabolus]</xpath>
+    <value>
+      <MQ_Mech_Diabolito>2</MQ_Mech_Diabolito>
+    </value>
+  </Operation>
+
   <!-- Summoned war queen threat: waves 3 and 6 (counted from 0) bring a swarm queen instead of the second war queen. -->
   <Operation Class="PatchOperationReplace">
     <xpath>Defs/BossgroupDef[defName="Warqueen"]/waves/li[position()=4 or position()=7]/bossCount</xpath>
