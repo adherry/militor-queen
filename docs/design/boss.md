@@ -24,8 +24,11 @@ Measured 2027-01-01 with `docs/fights/` and Apex Mechanoids loaded, 13 to 124 fi
 | Cyclopes: count → result | 4 → 1.3, 5 → 2.9, 6 → 4.9 | 7 → 1.0, 9 → 2.3, 10 → 4.7 | 5 → 0.7, 7 → 2.9 | 5 → 0.3, 6 → 0.7, 7 → 1.1, 9 → 2.6 | 7 → 1.0, 9 → 5.5 | 13 → 3.6, 18 → 9.7, 20 → 15.6 | 14 → 3.7, 18 → 9.5 |
 | Swarm queen in cyclops points | 680 | 1045 | 770 | 640 | 1010 | 1100 or more | 775 |
 
-- On average about 860 cyclops points, the same yardstick as for our other mechs. On that scale the gazer is worth about 785,
-  the terminus 960 and the celerus 995: Apex prices the last two low. At Apex's own prices she would be about 650.
+- On average about 860 cyclops points, the same yardstick as for our other mechs. On that scale the gazer is worth about 785, so at
+  the gazer's price she would be about 850 too.
+- Terminus (960) and celerus (995) are upper limits, not a sign that Apex prices them too low (user, 2027-01-01). The test colonists stand
+  still, 2 cells apart. That suits the area attack of the terminus (worst with its overdrive) and the smoke bomb of the celerus, which is
+  invisible inside it. Both are squishy against defenders who spread out, keep their distance or leave the smoke.
 - Dominus (600) and diabolus (500) were only measured against riflemen: 2.9 and 2.4 of 6, 0.4 and 0.3 of 12.
 - She swings a lot: killed early she does little, but once her swarm is out she often wins outright. Two together are much
   stronger than twice one. Focused charge rifles are her weakness.
