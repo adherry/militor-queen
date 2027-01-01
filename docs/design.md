@@ -146,9 +146,9 @@ A small centipede gunner (user, 2027-01-01), the queen's own long-range mech. We
 - First guesses of Claude's: health scale 1.3, armour 40% / 15%, speed 2.6, bandwidth 2. The queen pays 60 steel each.
 - Gestating: 2 cycles, 100 steel, 40 plasteel, 3 components, standard subcore. Confirmed by the user as a start (2027-01-01). Between scorcher (80 / 32 / 3) and
   pikeman (100 / 40 / 4), which have the same research and about the same raid points.
-- Raids (user, 2027-01-01): in the same two mixed groups as the diabolito, with weight 5 like scorcher and cyclops, 25 with Apex
+- Raids (user, 2027-01-01): in the militor raids (see Raid groups below) and in the same two mixed groups as the diabolito, with weight 5 like scorcher and cyclops, 25 with Apex
   Mechanoids (same factor as for the diabolito). Not in mech clusters. The swarm version only comes from queens. Measured at 3000
-  points, year 2 / year 8: in 21% / 17% of raids, 2.3 / 2.1 each then. With Apex 22% / 18%, 1.4 each.
+  points, year 2 / year 8: in 35% / 25% of raids, 3.3 each then. With Apex 22% / 19%, 3.5 / 3.9 each. Before it was added to the militor raids: 21% / 17%, 2.3 / 2.1 each.
 - Biotech Mechanoid Retexture has no centipede or minigun, so the millipede looks the same with it and needs no patch (user, 2027-01-01).
 - Comparison picture: `docs/cover/millipede-overview.png`, rendered by the scene `Lineup` in `docs/cover/src/`.
 
@@ -191,16 +191,16 @@ knife was the other candidate: it has no place to hold it.
   small chance of fire is the user's choice (2027-01-01), the numbers are first guesses of Claude's. About 10% of measured hits on
   unarmoured colonists set them on fire (7 runs of 400 hits: 8.5% to 13%).
 - It cuts first, like the vanilla plasmasword, because mechs have 200% heat armour: burns alone would do nothing to them.
-- The knife texture is by mobilekeksuit, who shared it for free use in the art channel of the RimWorld Discord. Asked for wishes about
-  the credit, no answer yet (2027-01-01). Until then name the handle wherever the mod gives thanks.
+- The knife texture is by mobilekeksuit, who shared it for free use in the art channel of the RimWorld Discord. Display name there:
+  Imperial Warsmith. No special wishes for the credit (user, 2027-01-01), so the handle is named wherever the mod gives thanks.
 - Drawn at 0.85, turned by -70 (`equippedAngleOffset`), nearly the pose of the vanilla knife, and 0.1 cells closer
   (`equippedDistanceOffset`), because the militor has no arms (user, 2027-01-01).
 - No sounds of the plasmasword: they are part of Royalty.
 - Gestating (first guess of Claude's): standard mechtech, 1 cycle, 60 steel, 20 plasteel, 2 components, basic subcore. The queen pays 50 steel
   each, like for a psiloid.
-- Raids (Claude's choice, same as the millipede): the two mixed groups, weight 5, 25 with Apex Mechanoids. Not in mech clusters. The swarm
-  version only comes from queens. Measured at 3000 points, year 2 / year 8: in 13 to 18% / 7 to 15% of raids, 1.6 to 1.9 each then. With Apex
-  only 5 to 6% / 6 to 7%, about 1 each.
+- Raids (user, 2027-01-01): see Raid groups below. Measured at 3000 points, year 2 / year 8: in 19% / 24% of raids, 9.3 / 8.4 each then
+  (max 22), mostly from the melee and militor raids. With Apex 16% / 16%, about 6 each. Not in mech clusters. The swarm version only
+  comes from queens.
 - Comparison picture: `docs/cover/scorchling-overview.png`, scene `Scorchling` in `docs/cover/src/`.
 
 ### Raid points
@@ -217,6 +217,22 @@ knife was the other candidate: it has no place to hold it.
 | 12 militors (540) | 0.4 | 1.8 |
 
 - As strong as the 5 cyclopes: about 8.3 scorchlings with rifles (66 points each) and 7 with swords (79). Together about 70.
+
+## Raid groups
+
+Which of our mechs come in which vanilla raid group, with their weights (with Apex Mechanoids). User, 2027-01-01.
+
+| Vanilla group | Share | Diabolito | Millipede | Scorchling |
+|---|---|---|---|---|
+| All types | 32% | 2 (10) | 5 (25) | 5 (25) |
+| Ranged only | 26% | 2 (10) | 5 (25) | - |
+| Melee only (scyther 10) | 23% | - | - | 5 (25) |
+| Centipede only | 10% | - | - | - |
+| Militor only (militor 10) | 10% | - | 3 (3) | 5 (5) |
+| Breach | 0.3% | - | - | - |
+
+- The groups have no names, so the patches in `Boss.xml` find them by their mechs. A test checks that each is found exactly once.
+- Apex Mechanoids doesn't touch the militor raids, so the weights there stay the same. More Light Mechs adds sickle and footman to all groups.
 
 ## Queen mask
 

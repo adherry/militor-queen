@@ -911,6 +911,30 @@ namespace MilitorQueen.Tests
             }
         }
 
+        private enum RaidGroup { Other, AllTypes, Ranged, Melee, Militors }
+
+        private static float Weight(PawnGroupMaker group, string kind) => group.options.Where(o => o.kind.defName == kind).Sum(o => o.selectionWeight);
+
+        /// <summary>The vanilla raid groups have no names, so tell them by their mechs.</summary>
+        private static RaidGroup TypeOf(PawnGroupMaker group)
+        {
+            bool Has(string kind) => Weight(group, kind) > 0f;
+            if (Has("Mech_Warqueen")) return RaidGroup.AllTypes;
+            if (Has("Mech_Diabolus")) return RaidGroup.Ranged;
+            if (Has("Mech_Pikeman")) return RaidGroup.Other;
+            return Has("Mech_Scyther") ? RaidGroup.Melee : Has("Mech_Militor") ? RaidGroup.Militors : RaidGroup.Other;
+        }
+
+        [Test]
+        [TestCategory("Millipede", "Scorchling")]
+        public void EachKindOfRaidGroupExistsOnce()
+        {
+            foreach (RaidGroup type in new[] { RaidGroup.AllTypes, RaidGroup.Ranged, RaidGroup.Melee, RaidGroup.Militors })
+            {
+                Expect.AreEqual(1, FactionDefOf.Mechanoid.pawnGroupMakers.Count(g => TypeOf(g) == type), type + " groups");
+            }
+        }
+
         private static PawnKindDef Millipede => PawnKindDef.Named("MQ_Mech_Millipede");
         private static PawnKindDef SwarmMillipede => PawnKindDef.Named("MQ_Mech_SwarmMillipede");
 
@@ -936,12 +960,12 @@ namespace MilitorQueen.Tests
         [TestCategory("Millipede")]
         public void MillipedeIsANormalRaidMech()
         {
-            float Weight(PawnGroupMaker group, string kind) => group.options.Where(o => o.kind.defName == kind).Sum(o => o.selectionWeight);
-            float expected = ModsConfig.IsActive(ApexMechanoids) ? 25f : 5f;
+            float weight = ModsConfig.IsActive(ApexMechanoids) ? 25f : 5f;
             foreach (PawnGroupMaker group in FactionDefOf.Mechanoid.pawnGroupMakers)
             {
-                bool mixed = Weight(group, "Mech_Warqueen") > 0f || Weight(group, "Mech_Diabolus") > 0f;
-                Expect.AreEqual(mixed ? expected : 0f, Weight(group, "MQ_Mech_Millipede"), "weight in a raid group");
+                RaidGroup type = TypeOf(group);
+                float expected = type == RaidGroup.AllTypes || type == RaidGroup.Ranged ? weight : type == RaidGroup.Militors ? 3f : 0f;
+                Expect.AreEqual(expected, Weight(group, "MQ_Mech_Millipede"), "weight in the raid group " + type);
                 Expect.AreEqual(0f, Weight(group, "MQ_Mech_SwarmMillipede"), "swarm version only comes from queens");
             }
         }
@@ -1007,12 +1031,12 @@ namespace MilitorQueen.Tests
         [TestCategory("Scorchling")]
         public void ScorchlingIsANormalRaidMech()
         {
-            float Weight(PawnGroupMaker group, string kind) => group.options.Where(o => o.kind.defName == kind).Sum(o => o.selectionWeight);
-            float expected = ModsConfig.IsActive(ApexMechanoids) ? 25f : 5f;
+            float weight = ModsConfig.IsActive(ApexMechanoids) ? 25f : 5f;
             foreach (PawnGroupMaker group in FactionDefOf.Mechanoid.pawnGroupMakers)
             {
-                bool mixed = Weight(group, "Mech_Warqueen") > 0f || Weight(group, "Mech_Diabolus") > 0f;
-                Expect.AreEqual(mixed ? expected : 0f, Weight(group, "MQ_Mech_Scorchling"), "weight in a raid group");
+                RaidGroup type = TypeOf(group);
+                float expected = type == RaidGroup.AllTypes || type == RaidGroup.Melee ? weight : type == RaidGroup.Militors ? 5f : 0f;
+                Expect.AreEqual(expected, Weight(group, "MQ_Mech_Scorchling"), "weight in the raid group " + type);
                 Expect.AreEqual(0f, Weight(group, "MQ_Mech_SwarmScorchling"), "swarm version only comes from queens");
             }
         }
