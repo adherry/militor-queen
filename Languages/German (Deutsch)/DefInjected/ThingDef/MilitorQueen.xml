@@ -21,7 +21,7 @@
   <MQ_Mote_DiabolitoCannon_Charge.label>Mote</MQ_Mote_DiabolitoCannon_Charge.label>
   <MQ_Mote_DiabolitoCannon_Target.label>Mote</MQ_Mote_DiabolitoCannon_Target.label>
   <MQ_Mech_Millipede.label>Tausendfüßer</MQ_Mech_Millipede.label>
-  <MQ_Mech_Millipede.description>Ein kleiner, offensiver Mechanoid nach dem Vorbild der Raupe. Er ist langsam, aber für seine Größe gut gepanzert, und seine Nanogun, eine geschrumpfte Minigun, reicht weiter als die Waffen der meisten leichten Mechs.</MQ_Mech_Millipede.description>
+  <MQ_Mech_Millipede.description>Ein kleiner, offensiver Mechanoid nach dem Vorbild der Raupe. Er ist langsam, aber für seine Größe gut gepanzert. Seine Nanogun, eine geschrumpfte Minigun, schießt weit, trifft aber nur durch die Menge ihrer Kugeln.</MQ_Mech_Millipede.description>
   <MQ_Mech_Millipede.tools.head.label>Kopf</MQ_Mech_Millipede.tools.head.label>
   <MQ_Mech_SwarmMillipede.label>Schwarm-Tausendfüßer</MQ_Mech_SwarmMillipede.label>
   <MQ_Mech_SwarmMillipede.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Schwarmkönigin produziert wird. Schwarm-Tausendfüßer sind entbehrliche Kampfeinheiten, die Feinde aus der Ferne unter Beschuss nehmen. Sie verfügen über eine Nanogun und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmMillipede.description>

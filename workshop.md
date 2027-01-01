@@ -28,7 +28,7 @@ The little brother of the diabolus, but do not think it's harmless. The Hive may
 
 ## The Millipede
 
-The shrunken cousin of the centipede gunner, and the long-range mech of the swarm queen. Its minigun was shrunk too and is now a nanogun. It won't win any accuracy contests, but it fires a lot of very small bullets to make up. One or two are harmless, a whole group is not. If you manage to get close, they are in trouble.
+The shrunken cousin of the centipede gunner, and the long-range mech of the swarm queen. Its minigun was shrunk into a nanogun. It won't win any accuracy contests, especially not at range, but it fires a lot of very small bullets to make up for it. One or two are harmless, a whole group is not. If you manage to get close, they are in trouble.
 
 - The further away the enemy, the more millipedes the queen releases.
 - You can gestate your own with standard mechtech.

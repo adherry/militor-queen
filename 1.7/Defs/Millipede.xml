@@ -5,7 +5,7 @@
   <ThingDef Name="MQ_MillipedeBase" ParentName="BaseMechanoidWalker">
     <defName>MQ_Mech_Millipede</defName>
     <label>millipede</label>
-    <description>A small combat mechanoid patterned after the centipede. It is slow, but well-armored for its size, and its nanogun, a shrunk minigun, reaches further than the weapons of most light mechs.</description>
+    <description>A small combat mechanoid patterned after the centipede. It is slow, but well-armored for its size. Its nanogun, a shrunk minigun, can fire far, but relies on the number of bullets to actually hit.</description>
     <statBases>
       <MoveSpeed>2.6</MoveSpeed>
       <ArmorRating_Blunt>0.15</ArmorRating_Blunt>
