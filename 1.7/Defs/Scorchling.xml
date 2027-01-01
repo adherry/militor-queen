@@ -5,10 +5,15 @@
   <ThingDef Name="MQ_ScorchlingBase" ParentName="MQ_MilitorBase">
     <defName>MQ_Mech_Scorchling</defName>
     <label>scorchling</label>
-    <description>A small combat mechanoid armed with a plasma knife. It is built on the frame of a militor, but runs faster and has to get close to cut and burn its enemies.</description>
+    <description>A small combat mechanoid armed with a plasma knife. It is built on the frame of a militor, but runs faster, and a mini-shield generator helps it get close enough to cut and burn its enemies.</description>
     <statBases>
       <MoveSpeed>4.5</MoveSpeed>
+      <!-- Stops about 15 damage from shots, like the psiloid of Rimsenal Spacer. -->
+      <EnergyShieldEnergyMax>0.5</EnergyShieldEnergyMax>
     </statBases>
+    <comps>
+      <li Class="CompProperties_Shield" />
+    </comps>
   </ThingDef>
 
   <PawnKindDef Name="MQ_ScorchlingKindBase" ParentName="MQ_MilitorKindBase">
@@ -17,19 +22,17 @@
     <labelPlural>scorchlings</labelPlural>
     <race>MQ_Mech_Scorchling</race>
     <!-- Raid points, measured in test fights: see docs/design.md. -->
-    <combatPower>70</combatPower>
+    <combatPower>85</combatPower>
     <allowInMechClusters>false</allowInMechClusters>
     <weaponTags Inherit="False">
       <li>MQ_PlasmaKnife</li>
     </weaponTags>
   </PawnKindDef>
 
-  <!-- Same research as the diabolito and millipede. -->
   <RecipeDef ParentName="LightMechanoidRecipe">
     <defName>MQ_Scorchling</defName>
     <label>gestate scorchling</label>
     <description>Gestate a scorchling mechanoid.</description>
-    <researchPrerequisite>StandardMechtech</researchPrerequisite>
     <recipeUsers>
       <li>MechGestator</li>
     </recipeUsers>
@@ -46,7 +49,7 @@
             <li>Steel</li>
           </thingDefs>
         </filter>
-        <count>60</count>
+        <count>70</count>
       </li>
       <li>
         <filter>
@@ -54,7 +57,7 @@
             <li>Plasteel</li>
           </thingDefs>
         </filter>
-        <count>20</count>
+        <count>10</count>
       </li>
       <li>
         <filter>
@@ -62,7 +65,7 @@
             <li>ComponentIndustrial</li>
           </thingDefs>
         </filter>
-        <count>2</count>
+        <count>3</count>
       </li>
       <li>
         <filter>
@@ -79,7 +82,7 @@
   <ThingDef ParentName="MQ_ScorchlingBase">
     <defName>MQ_Mech_SwarmScorchling</defName>
     <label>swarm scorchling</label>
-    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy swarm queen mech. Swarm scorchlings are expendable fighters designed to rush enemies. They are armed with a plasma knife and have a non-rechargeable power source.</description>
+    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy swarm queen mech. Swarm scorchlings are expendable fighters designed to rush enemies. They are armed with a plasma knife and have a mini-shield generator and a non-rechargeable power source.</description>
     <race>
       <thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
     </race>
@@ -93,6 +96,8 @@
         <wakeUpCheckRadius>30</wakeUpCheckRadius>
         <wakeUpSound>MechanoidsWakeUp</wakeUpSound>
       </li>
+      <!-- Like the original. -->
+      <li Class="CompProperties_Shield" />
       <li Class="CompProperties_MechPowerCell">
         <totalPowerTicks>15000</totalPowerTicks>
       </li>

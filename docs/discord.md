@@ -18,7 +18,7 @@ The little brother of the diabolus. The flamethrower and turret had to be cut du
 A shrunken centipede gunner with an equally shrunken minigun, the nanogun. It is her long-range mech: not accurate, but it outranges the other light mechs, and a group of them hurts. It can join mech raids too, and you can gestate your own with standard mechtech.
 
 **The Scorchling**
-A militor that traded its shotgun for a plasma knife, her melee mech. It is fast, every hit cuts and burns, and now and then one sets the target on fire. It can join mech raids too, and you can gestate your own with standard mechtech.
+A militor that traded its shotgun for a plasma knife, her melee mech. It is fast, has a mini-shield to get close, every hit cuts and burns, and now and then one sets the target on fire. It can join mech raids too, and you can gestate your own with basic mechtech.
 
 **Supported out of the box**
 - More Light Mechs: sickles (melee) and footmen (long range)

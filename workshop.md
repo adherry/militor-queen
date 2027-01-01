@@ -37,10 +37,10 @@ The shrunken cousin of the centipede gunner, and the long-range mech of the swar
 
 ## The Scorchling
 
-A militor that traded its shotgun for a plasma knife, and the melee mech of the swarm queen. It is faster than a militor and wants to get close. Every hit cuts and burns, and now and then one sets the target on fire.
+A militor that traded its shotgun for a plasma knife, and the melee mech of the swarm queen. It is faster than a militor and wants to get close, so it also got a mini-shield that stops the first bullets. Every hit cuts and burns, and now and then one sets the target on fire.
 
 - The closer the enemy, the more scorchlings the queen releases.
-- You can gestate your own with standard mechtech.
+- You can gestate your own with basic mechtech.
 - Can spawn in mech raids.
 
 ## Supported mods

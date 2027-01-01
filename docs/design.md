@@ -25,7 +25,7 @@ existing queens from saves.
 | `MQ_Mech_SwarmDiabolito` | `MQ_Mech_Diabolito` | same urchin behaviour, keeps its targeting beam |
 | `MQ_Mech_Millipede` | own mech, vanilla centipede gunner textures at militor size | scaled-down gun, gestated and controlled like any mech, see Millipede |
 | `MQ_Mech_SwarmMillipede` | `MQ_Mech_Millipede` | same urchin behaviour |
-| `MQ_Mech_Scorchling` | `Mech_Militor` | plasma knife instead of the mini-shotgun, faster, gestated and controlled like any mech, see Scorchling |
+| `MQ_Mech_Scorchling` | `Mech_Militor` | plasma knife instead of the mini-shotgun, faster, small shield, gestated and controlled like any mech, see Scorchling |
 | `MQ_Mech_SwarmScorchling` | `MQ_Mech_Scorchling` | same urchin behaviour |
 | `MQ_MilitorQueen` (recipe) | `Warqueen` | 200 steel instead of 600 and the queen comes out empty, otherwise same cost and research, large mech gestator |
 
@@ -34,7 +34,7 @@ an urchin is all in its def. So each swarm mech inherits from its original and t
 
 - `thinkTreeConstant` = `WarUrchinConstant`: fights, trashes and wanders by itself.
 - `comps Inherit="False"`: no `CompOverseerSubject` (bandwidth, control, going feral) and no `CompMechRepairable`.
-- A shield (`CompProperties_Shield`) is added back if the original has one (psiloid), the same for the targeting beam (diabolito).
+- A shield (`CompProperties_Shield`) is added back if the original has one (psiloid, scorchling), the same for the targeting beam (diabolito).
 - `CompProperties_MechPowerCell`, 15000 ticks (6 hours): dies when it is empty, never recharges.
 - `forceNoDeathNotification`, and not allowed in mech clusters.
 - `modExtensions Inherit="False"`: other mods use them for player features, e.g. letting militors man mortars.
@@ -196,27 +196,32 @@ knife was the other candidate: it has no place to hold it.
 - Drawn at 0.85, turned by -70 (`equippedAngleOffset`), nearly the pose of the vanilla knife, and 0.1 cells closer
   (`equippedDistanceOffset`), because the militor has no arms (user, 2027-01-01).
 - No sounds of the plasmasword: they are part of Royalty.
-- Gestating (first guess of Claude's): standard mechtech, 1 cycle, 60 steel, 20 plasteel, 2 components, basic subcore. The queen pays 50 steel
-  each, like for a psiloid.
-- Raids (user, 2027-01-01): see Raid groups below. Measured at 3000 points, year 2 / year 8: in 19% / 24% of raids, 9.3 / 8.4 each then
-  (max 22), mostly from the melee and militor raids. With Apex 16% / 16%, about 6 each. Not in mech clusters. The swarm version only
+- Shield (user, 2027-01-01): 0.5 energy, the same as the psiloid. It stops about 15 damage from shots and refills quickly, but nothing in melee.
+- Gestating (user, 2027-01-01): basic mechtech, as an alternative to the psiloid there. 1 cycle, 70 steel, 10 plasteel, 3 components, basic
+  subcore. The queen pays 50 steel each, like for a psiloid.
+- Raids (user, 2027-01-01): see Raid groups below. Measured at 3000 points, year 2 / year 8: in 21% / 22% of raids, 8.6 / 8.3 each then
+  (max 19), mostly from the melee and militor raids. With Apex (measured before the shield, at 70 points) 16% / 16%, about 6 each. Not in mech clusters. The swarm version only
   comes from queens.
 - Comparison picture: `docs/cover/scorchling-overview.png`, scene `Scorchling` in `docs/cover/src/`.
 
 ### Raid points
 
-`combatPower` 70. Measured 2027-01-01 with `docs/fights/`, 25 fights each with rifles and 73 with swords. Average colonists downed or killed:
+`combatPower` 85. Measured 2027-01-01 with `docs/fights/`, 47 fights each with rifles and 63 with swords. Average colonists downed or killed:
 
 | Mechs (points) | Rifles behind sandbags | Rushing with longswords |
 |---|---|---|
-| 6 scorchlings | 0.3 | 0.3 |
-| 8 scorchlings | 2.4 | 1.9 |
-| 10 scorchlings | 4.3 | 4.6 |
-| 12 scorchlings | 6.0 | 5.8 |
-| 5 cyclopes (550) | 2.7 | 1.1 |
-| 12 militors (540) | 0.4 | 1.8 |
+| 4 scorchlings | 0.7 | - |
+| 5 scorchlings | 1.1 | 0.1 |
+| 6 scorchlings | 2.1 | 0.2 |
+| 8 scorchlings | 5.4 | 2.3 |
+| 10 scorchlings | - | 4.7 |
+| 6 psiloids | 1.3 | 0.1 |
+| 8 psiloids | 5.2 | 2.5 |
+| 5 cyclopes (550) | 2.8 | 0.9 |
 
-- As strong as the 5 cyclopes: about 8.3 scorchlings with rifles (66 points each) and 7 with swords (79). Together about 70.
+- As strong as the 5 cyclopes: about 6.4 scorchlings with rifles (86 points each) and 6.7 with swords (82). Together about 85.
+- About as strong as the psiloid, which has more armour and stuns, but only counts 45 points.
+- Without the shield (first version, 70 points): 8 scorchlings downed 2.4 with rifles and 1.9 with swords.
 
 ## Raid groups
 

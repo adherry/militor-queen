@@ -1046,8 +1046,8 @@ namespace MilitorQueen.Tests
         public void ScorchlingCanBeGestatedAndResurrected()
         {
             RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_Scorchling");
-            Expect.AreEqual("StandardMechtech", recipe.researchPrerequisite.defName, "research");
-            Expect.AreEqual("Steel=60,Plasteel=20,ComponentIndustrial=2,SubcoreBasic=1",
+            Expect.AreEqual("BasicMechtech", recipe.researchPrerequisite.defName, "research");
+            Expect.AreEqual("Steel=70,Plasteel=10,ComponentIndustrial=3,SubcoreBasic=1",
                 string.Join(",", recipe.ingredients.Select(i => i.filter.AllowedThingDefs.Single().defName + "=" + i.GetBaseCount())), "cost");
             Expect.IsTrue(ThingDef.Named("MechGestator").AllRecipes.Contains(recipe), "in the small gestator");
             RecipeDef resurrect = DefDatabase<RecipeDef>.GetNamed("ResurrectLightMech");
@@ -1058,6 +1058,26 @@ namespace MilitorQueen.Tests
         [Test]
         [TestCategory("Scorchling")]
         public IEnumerator SwarmScorchlingFightsInMelee() => FightsAtItsRange("MQ_Mech_SwarmScorchling", false, "MQ_MeleeWeapon_PlasmaKnife");
+
+        [Test]
+        [TestCategory("Scorchling")]
+        public void ShieldStopsShotsButNotBlades()
+        {
+            foreach (PawnKindDef kind in new[] { Scorchling, SwarmScorchling })
+            {
+                Pawn mech = Spawn(kind, Faction.OfPlayer, OpenCell());
+                CompShield shield = mech.GetComp<CompShield>();
+                AccessTools.Field(typeof(CompShield), "energy").SetValue(shield, 0.5f);
+                bool Hurt() => mech.health.hediffSet.hediffs.Any(h => h is Hediff_Injury || h is Hediff_MissingPart);
+                mech.TakeDamage(new DamageInfo(DamageDefOf.Bullet, 10f, 1f));
+                Expect.IsFalse(Hurt(), kind + " shield stops the first bullet");
+                Expect.IsTrue(shield.ShieldState == ShieldState.Active, kind + " shield holds");
+                mech.TakeDamage(new DamageInfo(DamageDefOf.Bullet, 10f, 1f));
+                Expect.IsFalse(shield.ShieldState == ShieldState.Active, kind + " shield breaks at about 15 damage");
+                mech.TakeDamage(new DamageInfo(DamageDefOf.Cut, 10f, 1f));
+                Expect.IsTrue(Hurt(), kind + " blades get through");
+            }
+        }
 
         /// <summary>Real hits of the knife on fresh targets: always cut and burned, rarely on fire.</summary>
         [Test]
