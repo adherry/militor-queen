@@ -5,6 +5,7 @@ The pictures are posed in the game and rendered by a DevTools test project, then
 | File | What it does |
 |---|---|
 | `Scenes.cs` | The scenes, one test each. Change positions, mechs and moments here |
+| `Lineup.cs` | The scenes `Lineup` and `Scorchling`, which compare the new mechs with others |
 | `Studio.cs` | Helpers: clearing the map, posing pawns, fire, rendering a picture (`Shot`) |
 | `Options.cs` | The command line options `--cover-out` (required) and `--cover-seed` |
 | `finish.sh` | Scales a raw picture and writes the title on it |

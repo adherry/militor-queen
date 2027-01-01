@@ -316,7 +316,7 @@ sorted into distance classes so more mechs can be added later. A class without m
 | 34 and more | 5% | 25% | 70% |
 | no enemy | 0% | 100% | 0% |
 
-Melee: scorchling (50 steel), and with their mods sickle and psiloid (50 steel, user, 2026-12-31), all equally likely. The special class takes 5%
+Melee: scorchling (50 steel), and with their mods sickle (40 steel) and psiloid (50 steel, user, 2026-12-31), all equally likely. The special class takes 5%
 off the top of every row.
 
 The curves are linear in between.
@@ -340,7 +340,7 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 ### Known limits
 
 - Raid queens can acquire targets up to 65 cells away and release at once, so their first waves are mostly long range.
-  If too few sickles show up, keep a steel reserve or change the cooldown.
+  If too few melee mechs show up, keep a steel reserve or change the cooldown.
 - Swarm sickle and footman cost the default 40 steel, although a footman has more combat power (75) than a militor (45).
 - The tooltip of the steel bar still names only militors (vanilla uses `spawnPawnKind`).
 

@@ -23,7 +23,7 @@ Rules: memory `devtools-test-policy`, "Which tests to run when". RimWorld closed
 
 - `rwtest.py adherry.SwarmQueen --devtools --where "category == Diabolito"`. Categories: `Queen`, `Release`, `Distance`,
   `Summons`, `Diabolito`, `Millipede`, `Scorchling`, `RaidSpawns`, `Settings`, `Texts`, `Defs`, `MoreLightMechs`, `RimsenalSpacer`. Combine them with `||`.
-- Raid options or points of the diabolito: `category == Diabolito || category == RaidSpawns`, once plain and once `--with
+- Raid options or points of one of our mechs: its category and `RaidSpawns`, e.g. `category == Scorchling || category == RaidSpawns`, once plain and once `--with
   Mortis.ApexMechanoids`. The raid statistics are the `RAIDS` lines in the run's `Player.log`.
 - Changed defs: add `|| category == Defs`. New or changed texts: add `|| category == Texts`.
 - Shared code (`Source/`, the queen's defs, `SwarmMilitorBase.xml`): the whole plain suite, without `--where`.
