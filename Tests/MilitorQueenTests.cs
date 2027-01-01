@@ -905,8 +905,27 @@ namespace MilitorQueen.Tests
 
         [Test]
         [TestCategory("Millipede")]
+        public void MillipedeIsANormalRaidMech()
+        {
+            float Weight(PawnGroupMaker group, string kind) => group.options.Where(o => o.kind.defName == kind).Sum(o => o.selectionWeight);
+            float expected = ModsConfig.IsActive(ApexMechanoids) ? 25f : 5f;
+            foreach (PawnGroupMaker group in FactionDefOf.Mechanoid.pawnGroupMakers)
+            {
+                bool mixed = Weight(group, "Mech_Warqueen") > 0f || Weight(group, "Mech_Diabolus") > 0f;
+                Expect.AreEqual(mixed ? expected : 0f, Weight(group, "MQ_Mech_Millipede"), "weight in a raid group");
+                Expect.AreEqual(0f, Weight(group, "MQ_Mech_SwarmMillipede"), "swarm version only comes from queens");
+            }
+        }
+
+        [Test]
+        [TestCategory("Millipede")]
         public void MillipedeCanBeGestatedAndResurrected()
         {
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_Millipede");
+            Expect.AreEqual("StandardMechtech", recipe.researchPrerequisite.defName, "research");
+            Expect.AreEqual(2, recipe.gestationCycles, "cycles");
+            Expect.AreEqual("Steel=100,Plasteel=40,ComponentIndustrial=3,SubcoreRegular=1",
+                string.Join(",", recipe.ingredients.Select(i => i.filter.AllowedThingDefs.Single().defName + "=" + i.GetBaseCount())), "cost");
             RecipeDef resurrect = DefDatabase<RecipeDef>.GetNamed("ResurrectLightMech");
             Expect.IsTrue(ThingDef.Named("MechGestator").AllRecipes.Contains(DefDatabase<RecipeDef>.GetNamed("MQ_Millipede")), "in the small gestator");
             Expect.ReferencesAreEqual(MechWeightClassDefOf.Light, Millipede.race.race.mechWeightClass, "weight class");

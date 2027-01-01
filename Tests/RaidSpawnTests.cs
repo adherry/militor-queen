@@ -19,10 +19,9 @@ namespace MilitorQueen.Tests
         [TestCase(2)]
         [TestCase(8)]
         [TestCategory("RaidSpawns")]
-        public void DiabolitosAppearInRaids(int years)
+        public void OurMechsAppearInRaids(int years)
         {
             Map map = Find.CurrentMap;
-            PawnKindDef diabolito = PawnKindDef.Named("MQ_Mech_Diabolito");
             var worker = (IncidentWorker_Raid)IncidentDefOf.RaidEnemy.Worker;
             var perRaid = new List<List<PawnKindDef>>();
             int failed = 0;
@@ -51,13 +50,18 @@ namespace MilitorQueen.Tests
                 Find.TickManager.DebugSetTicksGame(oldTicks);
             }
 
-            List<int> counts = perRaid.Select(r => r.Count(k => k == diabolito)).ToList();
-            int with = counts.Count(c => c > 0);
-            Log.Message($"RAIDS year {years}: {perRaid.Count} raids ({failed} failed), {perRaid.Average(r => r.Count):F1} mechs each, "
-                + $"diabolitos in {100f * with / perRaid.Count:F0}%, {(with > 0 ? (float)counts.Sum() / with : 0f):F1} each then, max {counts.Max()}");
+            var missing = new List<string>();
+            foreach (string name in new[] { "MQ_Mech_Diabolito", "MQ_Mech_Millipede" })
+            {
+                List<int> counts = perRaid.Select(r => r.Count(k => k.defName == name)).ToList();
+                int with = counts.Count(c => c > 0);
+                Log.Message($"RAIDS year {years}: {perRaid.Count} raids ({failed} failed), {perRaid.Average(r => r.Count):F1} mechs each, "
+                    + $"{name} in {100f * with / perRaid.Count:F0}%, {(with > 0 ? (float)counts.Sum() / with : 0f):F1} each then, max {counts.Max()}");
+                if (with == 0) missing.Add(name);
+            }
             Log.Message($"RAIDS year {years}, share of raids with: " + string.Join(", ", perRaid.SelectMany(r => r.Distinct()).GroupBy(k => k)
                 .OrderByDescending(g => g.Count()).Select(g => $"{g.Key.defName} {100f * g.Count() / perRaid.Count:F0}%")));
-            Expect.IsTrue(with > 0, "diabolitos in " + perRaid.Count + " raids");
+            Expect.AreEqual("", string.Join(",", missing), "never in " + perRaid.Count + " raids");
         }
     }
 }

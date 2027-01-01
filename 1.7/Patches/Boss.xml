@@ -17,17 +17,35 @@
     </value>
   </Operation>
 
-  <!-- Apex Mechanoids adds about 18 mechs to the same raids. With weight 10, diabolitos come about as often as without it.
+  <!-- The millipede in the same raids, as often as scorcher and cyclops, which are worth about as many points. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options[Mech_Warqueen or Mech_Diabolus]</xpath>
+    <value>
+      <MQ_Mech_Millipede>5</MQ_Mech_Millipede>
+    </value>
+  </Operation>
+
+  <!-- Apex Mechanoids adds about 18 mechs to the same raids. With these weights, ours come about as often as without it.
        Here and not in Mods/, because patches there run before this file. -->
   <Operation Class="PatchOperationFindMod">
     <mods>
       <li>Apex Mechanoids</li>
     </mods>
-    <match Class="PatchOperationReplace">
-      <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options/MQ_Mech_Diabolito</xpath>
-      <value>
-        <MQ_Mech_Diabolito>10</MQ_Mech_Diabolito>
-      </value>
+    <match Class="PatchOperationSequence">
+      <operations>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options/MQ_Mech_Diabolito</xpath>
+          <value>
+            <MQ_Mech_Diabolito>10</MQ_Mech_Diabolito>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options/MQ_Mech_Millipede</xpath>
+          <value>
+            <MQ_Mech_Millipede>25</MQ_Mech_Millipede>
+          </value>
+        </li>
+      </operations>
     </match>
   </Operation>
 
