@@ -111,12 +111,12 @@ namespace Cover.Tests
             return Place(p, cell, rot, dx, dz);
         }
 
-        private static void Blood(IntVec3 c, ThingDef filth, int n)
+        internal static void Blood(IntVec3 c, ThingDef filth, int n)
         {
             for (int i = 0; i < n; i++) FilthMaker.TryMakeFilth(c + GenRadial.RadialPattern[Rand.Range(0, 7)], Map, filth);
         }
 
-        private static void Dead(Pawn p, float angle)
+        internal static void Dead(Pawn p, float angle)
         {
             Actors.Remove(p); Rot.Remove(p); Offset.Remove(p);
             ThingDef blood = p.RaceProps.BloodDef;
@@ -239,7 +239,7 @@ namespace Cover.Tests
             Faction me = Faction.OfPlayer;
             IntVec3 row = o + new IntVec3(0, 0, -1);
             Actor("MQ_Mech_MilitorQueen", me, row + E * 5, Rot4.East, 0.3f, 0.5f);
-            string[] line = { "Militor", "Sickle", "Footman", "Psiloid", "Diabolito", "Militor", "Sickle" };
+            string[] line = { "Scorchling", "Militor", "Millipede", "Sickle", "Footman", "Psiloid", "Diabolito" };
             for (int i = 0; i < line.Length; i++)
             {
                 float x = 2.3f - i * 1.5f;
