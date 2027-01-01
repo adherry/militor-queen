@@ -17,6 +17,7 @@
       <baseBodySize>4</baseBodySize>
       <baseHealthScale>5.2</baseHealthScale>
       <dutyBoss>Warqueen</dutyBoss>
+      <thinkTreeConstant>MQ_SwarmQueenConstant</thinkTreeConstant>
       <lifeStageAges>
         <li>
           <def>MechanoidFullyFormed</def>

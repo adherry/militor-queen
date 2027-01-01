@@ -233,6 +233,9 @@ sorted into distance classes so more mechs can be added later. A class without m
 - Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without the
   other mods militor and millipede share the chance of the melee class.
 - The distance is to the closest active, visible threat, including insects that defend their hive. AI queens always use it.
+- Hostile queens release as soon as their turret fires, range 44.9 (user, 2027-01-01; think tree `MQ_SwarmQueenConstant`). In
+  vanilla the AI needs a target of its own first. It only looks for one every few seconds while walking or smashing a
+  building, or at once when hit. The war queen keeps that behaviour.
 - `cost` of a summon is optional, the default is the queen's `costPerPawn` (40). Automatic only picks mechs she has enough
   steel for, at least for one of them. With less than 3 times the cost she releases fewer, as in vanilla. The release
   button shows the range on automatic, the menu the cost of each mech.

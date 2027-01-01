@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- Like other mechs, but a hostile queen also releases as soon as her turret fires. -->
+  <ThinkTreeDef>
+    <defName>MQ_SwarmQueenConstant</defName>
+    <thinkRoot Class="ThinkNode_Priority">
+      <subNodes>
+        <li Class="ThinkNode_Subtree">
+          <treeDef>MechConstant</treeDef>
+        </li>
+        <li Class="ThinkNode_ConditionalPlayerMech">
+          <invert>true</invert>
+          <subNodes>
+            <li Class="ThinkNode_ConditionalCanDoConstantThinkTreeJobNow">
+              <subNodes>
+                <li Class="MilitorQueen.ThinkNode_ConditionalTurretFiring">
+                  <subNodes>
+                    <li Class="JobGiver_AIReleaseMechs" />
+                  </subNodes>
+                </li>
+              </subNodes>
+            </li>
+          </subNodes>
+        </li>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
+
+</Defs>

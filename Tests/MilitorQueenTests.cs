@@ -319,6 +319,36 @@ namespace MilitorQueen.Tests
             pawns.AddRange(Map.mapPawns.AllPawnsSpawned.Where(p => released.Contains(p.kindDef)));
         }
 
+        // Busy with a job, so the AI itself doesn't look for a target. The war queen shows that vanilla waits.
+        [TestCase("MQ_Mech_MilitorQueen", true, true)]
+        [TestCase("MQ_Mech_MilitorQueen", false, false)]
+        [TestCase("Mech_Warqueen", true, false)]
+        [TestCategory("Release")]
+        public IEnumerator BusyQueenReleasesWhenHerTurretFires(string queenKind, bool hostile, bool expected)
+        {
+            IntVec3 cell = OpenCell();
+            Pawn queen = Spawn(PawnKindDef.Named(queenKind), hostile ? Faction.OfMechanoids : Faction.OfPlayer, cell);
+            Pawn enemy = Spawn(hostile ? PawnKindDefOf.Colonist : PawnKindDef.Named("Mech_CentipedeBurner"), hostile ? Faction.OfPlayer : Faction.OfMechanoids, cell + new IntVec3(7, 0, 0));
+            enemy.stances.stunner.StunFor(2000, null);
+            queen.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait, 2000), JobCondition.InterruptForced);
+            var carrier = queen.GetComp<CompMechCarrier>();
+            var turret = queen.GetComp<CompTurretGun>();
+            List<PawnKindDef> kinds = Carrier.summons.Select(s => s.pawnKind).Append(PawnKindDef.Named("Mech_WarUrchin")).ToList();
+            bool Released() => Map.mapPawns.AllPawnsSpawned.Any(p => kinds.Contains(p.kindDef) && p.Faction == queen.Faction);
+
+            if (!hostile)
+            {
+                SpawnMechanitor(cell).relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            }
+            Expect.IsTrue(carrier.CanSpawn, "can release");
+            yield return new WaitUntilTimeout(() => turret.LastAttackedTarget.IsValid, 300);
+            int fired = Find.TickManager.TicksGame;
+            yield return new WaitUntil(() => Released() || Find.TickManager.TicksGame > fired + 200);
+            pawns.AddRange(Map.mapPawns.AllPawnsSpawned.Where(p => kinds.Contains(p.kindDef)));
+            Expect.IsTrue(!hostile || queen.mindState.enemyTarget == null, "a hostile AI has no target of its own yet");
+            Expect.AreEqual(expected, Released(), "released");
+        }
+
         [Test]
         [TestCategory("Queen")]
         public void QueenAppearsAsBoss()
