@@ -21,7 +21,7 @@ In between, the chances change gradually. Classes without a mech are skipped.
 
 Which one to use:
 
-- `MQ_Melee`: blades, or weapons with a range below about 10 (sickle, scorcher).
+- `MQ_Melee`: blades, or weapons with a range below about 10 (scorchling, sickle, scorcher).
 - `MQ_MediumRange`: a range of about 10 to 20 (militor).
 - `MQ_LongRange`: a range above about 20 (millipede, footman, pikeman).
 - `MQ_Special`: rare mechs. This class gets 5% of all releases at any distance, and the others share the rest.

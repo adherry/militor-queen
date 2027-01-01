@@ -51,7 +51,7 @@ namespace MilitorQueen.Tests
             }
 
             var missing = new List<string>();
-            foreach (string name in new[] { "MQ_Mech_Diabolito", "MQ_Mech_Millipede" })
+            foreach (string name in new[] { "MQ_Mech_Diabolito", "MQ_Mech_Millipede", "MQ_Mech_Scorchling" })
             {
                 List<int> counts = perRaid.Select(r => r.Count(k => k.defName == name)).ToList();
                 int with = counts.Count(c => c > 0);

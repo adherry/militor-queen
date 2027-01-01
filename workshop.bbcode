@@ -11,14 +11,14 @@ Needs Biotech and Harmony. English and German.
 [list]
 [*]Automatic rangefinder for optimal enemy removal.
 [*]4 mech classes: melee, medium range, long range and special.
-[*]Automatic picks by the distance to the closest enemy: the closer it is, the more melee mechs she releases, the further away, the more long-range ones.
+[*]Automatic mode picks by the distance to the closest enemy: the closer it is, the more melee mechs she releases, the further away, the more long-range ones.
 [*]Your own queens can also release the mech you pick. Enemy queens are always on automatic.
 [*]The mod settings control which mechs automatic may use. That counts for enemy queens too.
 [*]Her mechs work like war urchins: no bandwidth, no recharging, and they die when their power cell runs out or the queen dies.
 [*]Stores 1200 steel, so she can gestate for a bit. You build her in the large mech gestator and she comes out empty, so have some steel ready.
 [*]Custom mask, so you can tell her apart from her little sisters.
 [*]Shows up in raids and replaces the second war queen in waves 4 and 7 of the war queen summon.
-[*]Comes with two new mechs: the millipede (long range) and the diabolito (special).
+[*]Comes with three new mechs: the scorchling (melee), the millipede (long range) and the diabolito (special). All of them can also spawn in normal raids.
 [/list]
 
 [h2]The Diabolito[/h2]
@@ -28,17 +28,24 @@ The little brother of the diabolus, but do not think it's harmless. The Hive may
 [list]
 [*]5% of the swarm queen's automatic releases are a diabolito.
 [*]You can gestate your own with standard mechtech (may change, I'm not 100% sure about the balance yet).
-[*]Can spawn in mech raids.
 [/list]
 
 [h2]The Millipede[/h2]
 
-The shrunken cousin of the centipede gunner, and the long-range mech of the swarm queen. Its minigun was shrunk too and is now a nanogun. It won't win any accuracy contests, but it outranges the other light mechs and fires a lot of very small bullets. One or two are harmless, a whole group is not. If you manage to get close, they are in trouble.
+The shrunken cousin of the centipede gunner, and the long-range mech of the swarm queen. Its minigun was shrunk into a nanogun. It won't win any accuracy contests, especially not at range, but it fires a lot of very small bullets to make up for it. One or two are harmless, a whole group is not. If you manage to get close, they are in trouble.
 
 [list]
 [*]The further away the enemy, the more millipedes the queen releases.
 [*]You can gestate your own with standard mechtech.
-[*]Can spawn in mech raids.
+[/list]
+
+[h2]The Scorchling[/h2]
+
+A militor that traded its shotgun for a plasma knife, and the melee mech of the swarm queen. It is faster than a militor and wants to get close, so it also got a mini-shield that stops the first bullets. Every hit cuts and burns, and now and then one sets the target on fire.
+
+[list]
+[*]The closer the enemy, the more scorchlings the queen releases.
+[*]You can gestate your own with basic mechtech.
 [/list]
 
 [h2]Supported mods[/h2]
@@ -51,17 +58,13 @@ The shrunken cousin of the centipede gunner, and the long-range mech of the swar
 
 [h2]Add your own mechs[/h2]
 
-Missing a mech? Adding one takes only 3 XML files. AddingMechs.md in the mod folder shows how, with templates to copy. You choose its class, its steel cost (a militor costs 40, a millipede 60, a psiloid 50 for the shield, a diabolito 120) and how many come at once.
+Missing a mech? Adding one takes only 3 XML files. AddingMechs.md in the mod folder shows how, with templates to copy. You choose its class, its steel cost (a militor costs 40, a scorchling 50, a millipede 60, a psiloid 50 for the shield, a diabolito 120) and how many come at once.
 
 If you make a mistake, the invalid mech is skipped and logged instead of bricking the queen. There is no safeguard against adding full-sized diaboli, apocritons or even war queens as swarmers, but be aware: what you give her, she can use against you.
 
-[h2]Planned[/h2]
-
-On her own, the queen has no melee mech yet, for that you currently need other mods. I am planning to fill that gap with the Scorchling.
-
 [h2]Thanks[/h2]
 
-To the More Light Mechs author for giving me the idea, and to SmashPhil for DevTools, which probably saved me weeks of my life by automating repetitive gestation tests away.
+To the More Light Mechs author for giving me the idea, to mobilekeksuit for the plasma knife texture, and to SmashPhil for DevTools, which probably saved me weeks of my life by automating repetitive gestation tests away.
 
 AI was used so that someone actually writes tests for features.
 

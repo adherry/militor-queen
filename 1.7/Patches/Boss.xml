@@ -25,7 +25,25 @@
     </value>
   </Operation>
 
-  <!-- Apex Mechanoids adds about 18 mechs to the same raids. With these weights, ours come about as often as without it.
+  <!-- The scorchling in the raids with all types and in the melee raids (vanilla: only scythers), not in the ranged ones. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options[Mech_Warqueen or (Mech_Scyther and not(Mech_Pikeman))]</xpath>
+    <value>
+      <MQ_Mech_Scorchling>5</MQ_Mech_Scorchling>
+    </value>
+  </Operation>
+
+  <!-- Both in the militor raids (vanilla: only militors, weight 10). -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options[Mech_Militor and not(Mech_Scyther or Mech_Pikeman)]</xpath>
+    <value>
+      <MQ_Mech_Scorchling>5</MQ_Mech_Scorchling>
+      <MQ_Mech_Millipede>3</MQ_Mech_Millipede>
+    </value>
+  </Operation>
+
+  <!-- Apex Mechanoids adds many mechs to the same raids, up to about 18. These weights make up for that. It leaves the militor raids
+       alone, so they keep their weights.
        Here and not in Mods/, because patches there run before this file. -->
   <Operation Class="PatchOperationFindMod">
     <mods>
@@ -40,9 +58,15 @@
           </value>
         </li>
         <li Class="PatchOperationReplace">
-          <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options/MQ_Mech_Millipede</xpath>
+          <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options[Mech_Scyther or Mech_Pikeman]/MQ_Mech_Millipede</xpath>
           <value>
             <MQ_Mech_Millipede>25</MQ_Mech_Millipede>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options[Mech_Scyther or Mech_Pikeman]/MQ_Mech_Scorchling</xpath>
+          <value>
+            <MQ_Mech_Scorchling>25</MQ_Mech_Scorchling>
           </value>
         </li>
       </operations>
