@@ -21,7 +21,7 @@
     <label>scorchling</label>
     <labelPlural>scorchlings</labelPlural>
     <race>MQ_Mech_Scorchling</race>
-    <!-- Raid points, measured in test fights: see docs/design.md. -->
+    <!-- Raid points, measured in test fights: see docs/design/scorchling.md. -->
     <combatPower>85</combatPower>
     <allowInMechClusters>false</allowInMechClusters>
     <weaponTags Inherit="False">

@@ -139,7 +139,7 @@
     <allowInMechClusters>false</allowInMechClusters>
     <controlGroupPortraitZoom>0.62</controlGroupPortraitZoom>
     <lifeStages>
-      <!-- Vanilla war queen textures with an own mask, slightly bigger (war queen: 3), see docs/design.md. -->
+      <!-- Vanilla war queen textures with an own mask, slightly bigger (war queen: 3), see docs/design/textures.md. -->
       <li>
         <bodyGraphicData>
           <texPath>Things/Pawn/Mechanoid/Warqueen</texPath>

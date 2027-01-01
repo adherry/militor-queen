@@ -1,0 +1,67 @@
+# Summons by distance
+
+User, 2026-12-25: sickle (melee) and footman (long range) from More Light Mechs (`CupofCoffee.MLM`, workshop 3853282068),
+sorted into distance classes so more mechs can be added later. A class without mechs falls back to the others.
+
+- `MilitorQueen.DistanceClassDef` (`1.7/Defs/DistanceClasses.xml`): `chanceByDistance` is a curve over the distance to the
+  enemy, relative to the other classes. `chanceWithoutEnemy` counts when there is no enemy.
+- A class with a `fixedShare` gets that share of all releases instead, the same at every distance and without an enemy. The
+  other classes split the rest. `MQ_Special` (5%, user, 2026-12-31) is for unusual mechs, currently only the swarm diabolito.
+  The buttons don't show it on automatic.
+- Mod settings (user, 2026-12-31): a checkbox per mech, whether automatic may pick it. Counts for all queens, also enemy ones,
+  because they are always on automatic. The menu of a player queen still offers every mech. Stored as the defNames that are
+  off (`notAutomatic`), so new mechs are on and mechs of inactive mods keep their setting. The last one can't be turned off;
+  if none is left because a mod is missing, all count as on. A class whose mechs are all off works like an empty one.
+- The queen's comp lists `summons`, each a `pawnKind` with a `distanceClass`. A release first picks a class, then one of
+  its mechs (all equally likely). All mechs of a release are the same kind: 3, or fewer with a `maxCount`.
+- Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Since the
+  scorchling, every class has one even without other mods.
+- The distance is to the closest active, visible threat, including insects that defend their hive. AI queens always use it.
+- Hostile queens release as soon as their turret fires, range 44.9 (user, 2027-01-01; think tree `MQ_SwarmQueenConstant`). In
+  vanilla the AI needs a target of its own first. It only looks for one every few seconds while walking or smashing a
+  building, or at once when hit. The war queen keeps that behaviour.
+- `cost` of a summon is optional, the default is the queen's `costPerPawn` (40). Automatic only picks mechs she has enough
+  steel for, at least for one of them. With less than 3 times the cost she releases fewer, as in vanilla. The release
+  button shows the range on automatic, the menu the cost of each mech.
+- `Patch_CanSpawn` makes the vanilla steel check use the cost of the chosen mech, or the cheapest one on automatic.
+- `Patch_TrySpawnPawns` sets the chosen kind, its cost and its `maxCount` for the length of the vanilla call, because the method isn't virtual.
+  It also merges the stored steel into one stack first: refills arrive in stacks of 75, and vanilla fails when a stack runs
+  out before the last mech of a release.
+
+- Player queens have a menu next to the release button: automatic (default) or one fixed mech (user, 2026-12-25). The choice
+  is saved per queen (`chosenKind`) and set for all selected queens. The menu only shows with more than one summon.
+
+| Distance (cells) | Melee | Medium range (militor) | Long range |
+|---|---|---|---|
+| up to 8 | 70% | 25% | 5% |
+| 16 to 26 | 15% | 70% | 15% |
+| 34 and more | 5% | 25% | 70% |
+| no enemy | 0% | 100% | 0% |
+
+Melee: scorchling (50 steel), and with their mods sickle (40 steel) and psiloid (50 steel, user, 2026-12-31), all equally likely. The special class takes 5%
+off the top of every row.
+
+The curves are linear in between.
+
+## Adding a mech
+
+For players: `AddingMechs.md` in the mod root, uploaded with the mod. Keep its table and example in sync. In this repo:
+
+1. Name the original by patch (like `Mods/MoreLightMechs/Patches/SwarmBases.xml`) and inherit the swarm version from it
+   (copy `Mods/MoreLightMechs/Defs/SwarmSickle.xml`), plus German texts. Its mod goes into `loadAfter`.
+2. Add it to the `summons` with a class (`Mods/MoreLightMechs/Patches/MoreLightMechs.xml` shows how). If it should cost
+   more or less than 40 steel, add e.g. `<cost>150</cost>`. `<maxCount>` limits how many come at once.
+3. For a mech from another mod, put both into `Mods/<Mod>/` with an `IfModActive` line in `LoadFolders.xml`. File names must
+   differ from those in other load folders: the game skips files with the same relative path. Same for language files.
+
+Summons with a missing `pawnKind` or `distanceClass` are dropped at load with an error, so a typo in an add-on doesn't break
+the queen.
+
+A new class only needs a `DistanceClassDef` and a mech that uses it.
+
+## Known limits
+
+- Raid queens can acquire targets up to 65 cells away and release at once, so their first waves are mostly long range.
+  If too few melee mechs show up, keep a steel reserve or change the cooldown.
+- Swarm sickle and footman cost the default 40 steel, although a footman has more combat power (75) than a militor (45).
+- The tooltip of the steel bar still names only militors (vanilla uses `spawnPawnKind`).

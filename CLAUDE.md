@@ -5,7 +5,10 @@ Repo: `origin` = GitHub `adherry/militor-queen` (private), `gitea` = LAN mirror 
 to both). Workspace rules: `~/claude/rimworld/CLAUDE.md`.
 
 - Formerly "Militor Queen": def names, namespace, DLL and repo keep that name on purpose (see `docs/design.md`).
-- Read `docs/design.md` first and keep it in sync with the defs. Its open questions are the user's to decide.
+- Read `docs/design.md` first (short overview), then only the file in `docs/design/` that its index names for the topic. Keep
+  both in sync with the defs. The open questions are the user's to decide.
+- Tests: one file per category, `Tests/MilitorQueenTests.<Category>.cs`, all parts of one class. Shared setup and helpers are
+  in `Tests/MilitorQueenTests.cs`, raid spawns in `Tests/RaidSpawnTests.cs`. Read only the files you need.
 - Textures are placeholders: vanilla ones referenced by path, except the plasma knife (by mobilekeksuit, credit them) and the queen's own masks (edit `docs/masks/*.svg`, then
   run `scripts/render-masks.sh`). Never ship copied or edited vanilla textures.
 - Every new text needs its German version in `Languages/German (Deutsch)/` (a test checks it).
@@ -24,7 +27,7 @@ Rules: memory `devtools-test-policy`, "Which tests to run when". RimWorld closed
 - `rwtest.py adherry.SwarmQueen --devtools --where "category == Diabolito"`. Categories: `Queen`, `Release`, `Distance`,
   `Summons`, `Diabolito`, `Millipede`, `Scorchling`, `RaidSpawns`, `Settings`, `Texts`, `Defs`, `MoreLightMechs`, `RimsenalSpacer`. Combine them with `||`.
 - Raid options or points of one of our mechs: its category and `RaidSpawns`, e.g. `category == Scorchling || category == RaidSpawns`, once plain and once `--with
-  Mortis.ApexMechanoids`. The raid statistics are the `RAIDS` lines in the run's `Player.log`.
+  Mortis.ApexMechanoids`. Add `--show RAIDS` to print the raid statistics after the result.
 - Changed defs: add `|| category == Defs`. New or changed texts: add `|| category == Texts`.
 - Shared code (`Source/`, the queen's defs, `SwarmMilitorBase.xml`): the whole plain suite, without `--where`.
 - Files in `Mods/<X>/`: add only that mod, `--with CupofCoffee.MLM` (swarm sickle and footman), `--with Rimsenal.Spacer`
