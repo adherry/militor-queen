@@ -5,8 +5,8 @@ flak vest, simple helmet), either with assault rifles behind sandbags (`Rifles`)
 
 ```bash
 dotnet build -c Release -v q -nologo docs/fights/Fights.Tests.csproj
-~/claude/rimworld/tools/rwtest/rwtest.py adherry.SwarmQueen --devtools --where "category == Rifles" --tests ~/claude/rimworld/militor-queen/docs/fights/bin/Fights.Tests.dll --run-seconds 200 --game-arg=--fights=MQ_Mech_Millipede:5,Mech_Cyclops:5 --game-arg=--fight-seconds=50
+~/claude/rimworld/tools/rwtest/rwtest.py adherry.SwarmQueen --devtools --where "category == Rifles" --tests ~/claude/rimworld/militor-queen/docs/fights/bin/Fights.Tests.dll --run-seconds 200 --game-arg=--fights=MQ_Mech_Millipede:5,Mech_Cyclops:5 --game-arg=--fight-seconds=50 --show FIGHTS
 ```
 
-The results are the `FIGHTS` lines in the run's `Player.log`. Compare groups worth about 550 to 600 points, and always measure known
+`--show FIGHTS` prints the results after the run (the `FIGHTS` lines of its `Player.log`). Compare groups worth about 550 to 600 points, and always measure known
 mechs in the same run.

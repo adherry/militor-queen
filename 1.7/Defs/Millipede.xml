@@ -65,7 +65,7 @@
     <label>millipede</label>
     <labelPlural>millipedes</labelPlural>
     <race>MQ_Mech_Millipede</race>
-    <!-- Raid points, measured in test fights: see docs/design.md. -->
+    <!-- Raid points, measured in test fights: see docs/design/millipede.md. -->
     <combatPower>100</combatPower>
     <allowInMechClusters>false</allowInMechClusters>
     <lifeStages>

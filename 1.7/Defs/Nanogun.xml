@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- The gun of the millipede, see docs/design.md. Vanilla minigun textures, scaled down. -->
+  <!-- The gun of the millipede, see docs/design/millipede.md. Vanilla minigun textures, scaled down. -->
 
   <!-- Vanilla minigun: 25 shots of 10 damage, range 30.9, warmup 2.5. Same poor accuracy. -->
   <ThingDef ParentName="BaseGun">

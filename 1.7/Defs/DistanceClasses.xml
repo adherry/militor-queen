@@ -2,7 +2,7 @@
 <Defs>
 
   <!-- Points are (distance to the enemy in cells, chance relative to the other classes). A class without mechs is skipped.
-       To add a mech, add it with one of these classes to the summons of the queen (see docs/design.md). -->
+       To add a mech, add it with one of these classes to the summons of the queen (see docs/design/summons.md). -->
 
   <MilitorQueen.DistanceClassDef>
     <defName>MQ_Melee</defName>

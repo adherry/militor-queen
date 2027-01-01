@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <!-- The knife of the scorchling, see docs/design.md. Texture by mobilekeksuit.
+  <!-- The knife of the scorchling, see docs/design/scorchling.md. Texture by mobilekeksuit.
        Like the vanilla plasmasword it cuts first: fire alone does nothing to mechs, which have 200% heat armour. -->
   <ThingDef ParentName="BaseWeapon">
     <defName>MQ_MeleeWeapon_PlasmaKnife</defName>
