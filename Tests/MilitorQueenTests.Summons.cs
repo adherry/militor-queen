@@ -107,6 +107,16 @@ namespace MilitorQueen.Tests
             Expect.AreEqual(50, Carrier.CostOf(psiloid), "cost");
         }
 
+        [Test]
+        [LoadIfModsActive(MoreLightMechs)]
+        [TestCategory("Summons", "MoreLightMechs")]
+        public void SickleIsAMeleeSummonFor50Steel()
+        {
+            Summon sickle = Carrier.summons.Single(s => s.pawnKind.defName == "MQ_Mech_SwarmSickle");
+            Expect.AreEqual("MQ_Melee", sickle.distanceClass.defName, "class");
+            Expect.AreEqual(50, Carrier.CostOf(sickle), "cost");
+        }
+
         [TestCase("MQ_Mech_SwarmSickle", false)]
         [TestCase("MQ_Mech_SwarmFootman", true)]
         [LoadIfModsActive(MoreLightMechs)]

@@ -79,5 +79,7 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
   - Cost of gestating the swarm queen: double-check it. She takes the same chip as a war queen (1 nano structuring chip), which is the
     limiting ingredient, but is worth 850 points instead of 600. Maybe add 1 or 2 signal chips, not decided.
   - Swarm psiloid: counts 45 points, measured about 77.
-  - Steel cost of the swarm footman and sickle (40, like the militor), see Raid points in `docs/design/summons.md`.
+  - Swarm militor: may need another look, it feels like the weakest mech she releases. The test fights agree: about 43 points,
+    the lowest of all, and the fewest per steel of the light ones measured (1.1), see Raid points in `docs/design/summons.md`.
+  - Steel cost of the swarm footman (40, like the militor).
   - Swarm footman: whether its 75 points hold against armoured targets.

@@ -7,6 +7,7 @@
       <li>
         <pawnKind>MQ_Mech_SwarmSickle</pawnKind>
         <distanceClass>MQ_Melee</distanceClass>
+        <cost>50</cost>
       </li>
       <li>
         <pawnKind>MQ_Mech_SwarmFootman</pawnKind>
