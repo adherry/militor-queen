@@ -8,4 +8,8 @@
   <MQ_Mech_Diabolito.labelPlural>Diabolitos</MQ_Mech_Diabolito.labelPlural>
   <MQ_Mech_SwarmDiabolito.label>Schwarm-Diabolito</MQ_Mech_SwarmDiabolito.label>
   <MQ_Mech_SwarmDiabolito.labelPlural>Schwarm-Diabolitos</MQ_Mech_SwarmDiabolito.labelPlural>
+  <MQ_Mech_Millipede.label>Tausendfüßer</MQ_Mech_Millipede.label>
+  <MQ_Mech_Millipede.labelPlural>Tausendfüßer</MQ_Mech_Millipede.labelPlural>
+  <MQ_Mech_SwarmMillipede.label>Schwarm-Tausendfüßer</MQ_Mech_SwarmMillipede.label>
+  <MQ_Mech_SwarmMillipede.labelPlural>Schwarm-Tausendfüßer</MQ_Mech_SwarmMillipede.labelPlural>
 </LanguageData>

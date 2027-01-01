@@ -20,4 +20,20 @@
   <MQ_Mote_DiabolitoCannon_Aim.label>Mote</MQ_Mote_DiabolitoCannon_Aim.label>
   <MQ_Mote_DiabolitoCannon_Charge.label>Mote</MQ_Mote_DiabolitoCannon_Charge.label>
   <MQ_Mote_DiabolitoCannon_Target.label>Mote</MQ_Mote_DiabolitoCannon_Target.label>
+  <MQ_Mech_Millipede.label>Tausendfüßer</MQ_Mech_Millipede.label>
+  <MQ_Mech_Millipede.description>Ein kleiner, offensiver Mechanoid nach dem Vorbild der Raupe. Er ist langsam, aber für seine Größe gut gepanzert, und seine verkleinerte Waffe reicht weiter als die der meisten leichten Mechs.</MQ_Mech_Millipede.description>
+  <MQ_Mech_Millipede.tools.head.label>Kopf</MQ_Mech_Millipede.tools.head.label>
+  <MQ_Mech_SwarmMillipede.label>Schwarm-Tausendfüßer</MQ_Mech_SwarmMillipede.label>
+  <MQ_Mech_SwarmMillipede.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Schwarmkönigin produziert wird. Schwarm-Tausendfüßer sind entbehrliche Kampfeinheiten, die Feinde aus der Ferne unter Beschuss nehmen. Sie verfügen über eine verkleinerte Waffe und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmMillipede.description>
+  <MQ_Mech_SwarmMillipede.tools.head.label>Kopf</MQ_Mech_SwarmMillipede.tools.head.label>
+  <MQ_Gun_Nanogun.label>Nanogun</MQ_Gun_Nanogun.label>
+  <MQ_Gun_Nanogun.description>Eine Minigun, die für einen leichten Mechanoiden geschrumpft wurde. Ihre winzigen Kugeln richten einzeln wenig Schaden an, aber sie verschießt sehr viele davon.</MQ_Gun_Nanogun.description>
+  <MQ_Gun_Nanogun.tools.barrels.label>Lauf</MQ_Gun_Nanogun.tools.barrels.label>
+  <MQ_Gun_Nanogun.verbs.Verb_Shoot.label>Nanogun</MQ_Gun_Nanogun.verbs.Verb_Shoot.label>
+  <MQ_Bullet_Nanogun.label>Nanogun-Kugel</MQ_Bullet_Nanogun.label>
+  <MQ_Gun_NeedleGatling.label>Nadel-Gatling</MQ_Gun_NeedleGatling.label>
+  <MQ_Gun_NeedleGatling.description>Ein verkleinerter Nadelwerfer mit schnellerer Zufuhr. Er feuert kurze, präzise Salven dünner Nadeln, die Panzerung gut durchdringen.</MQ_Gun_NeedleGatling.description>
+  <MQ_Gun_NeedleGatling.tools.barrels.label>Lauf</MQ_Gun_NeedleGatling.tools.barrels.label>
+  <MQ_Gun_NeedleGatling.verbs.Verb_Shoot.label>Nadel-Gatling</MQ_Gun_NeedleGatling.verbs.Verb_Shoot.label>
+  <MQ_Bullet_NeedleGatling.label>kleine Nadel</MQ_Bullet_NeedleGatling.label>
 </LanguageData>

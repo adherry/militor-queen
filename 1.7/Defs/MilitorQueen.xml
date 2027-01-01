@@ -75,6 +75,11 @@
             <distanceClass>MQ_MediumRange</distanceClass>
           </li>
           <li>
+            <pawnKind>MQ_Mech_SwarmMillipede</pawnKind>
+            <distanceClass>MQ_LongRange</distanceClass>
+            <cost>60</cost>
+          </li>
+          <li>
             <pawnKind>MQ_Mech_SwarmDiabolito</pawnKind>
             <distanceClass>MQ_Special</distanceClass>
             <cost>120</cost>
