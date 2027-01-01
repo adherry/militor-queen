@@ -10,3 +10,6 @@ dotnet build -c Release -v q -nologo docs/fights/Fights.Tests.csproj
 
 `--show FIGHTS` prints the results after the run (the `FIGHTS` lines of its `Player.log`). Compare groups worth about 550 to 600 points, and always measure known
 mechs in the same run.
+
+For bosses, more `--game-arg`s: `--colonists=12` (up to 18), `--gear=marine` (marine armour, charge rifles or monoswords, skill 12) and
+`--max-ticks=12000`, because a queen needs about 9000 ticks to release everything. Apex mechs need `--with Mortis.ApexMechanoids`.

@@ -133,7 +133,7 @@
     <label>swarm queen</label>
     <labelPlural>swarm queens</labelPlural>
     <race>MQ_Mech_MilitorQueen</race>
-    <combatPower>750</combatPower>
+    <combatPower>850</combatPower>
     <maxPerGroup>3</maxPerGroup>
     <isBoss>true</isBoss>
     <allowInMechClusters>false</allowInMechClusters>
