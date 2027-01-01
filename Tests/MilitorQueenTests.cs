@@ -59,7 +59,7 @@ namespace MilitorQueen.Tests
 
         /// <summary>The mech a summon was made from.</summary>
         private static string OriginalName(PawnKindDef kind) =>
-            kind.defName == "MQ_Mech_SwarmDiabolito" ? "MQ_Mech_Diabolito" : kind.defName.Replace("MQ_Mech_Swarm", "Mech_");
+            kind == SwarmDiabolito || kind == SwarmMillipede ? kind.defName.Replace("Swarm", "") : kind.defName.Replace("MQ_Mech_Swarm", "Mech_");
 
         /// <summary>Leaves out the special mechs, so the result of a release isn't random.</summary>
         private static void OnlyMilitors() => Carrier.summons = Carrier.summons.Where(s => s.pawnKind == Militor).ToList();
@@ -317,6 +317,36 @@ namespace MilitorQueen.Tests
             LordMaker.MakeNewLord(Faction.OfMechanoids, new LordJob_AssaultColony(Faction.OfMechanoids), Map, new[] { queen });
             yield return new WaitUntilTimeout(() => Map.mapPawns.AllPawnsSpawned.Any(p => released.Contains(p.kindDef)), 1200);
             pawns.AddRange(Map.mapPawns.AllPawnsSpawned.Where(p => released.Contains(p.kindDef)));
+        }
+
+        // Busy with a job, so the AI itself doesn't look for a target. The war queen shows that vanilla waits.
+        [TestCase("MQ_Mech_MilitorQueen", true, true)]
+        [TestCase("MQ_Mech_MilitorQueen", false, false)]
+        [TestCase("Mech_Warqueen", true, false)]
+        [TestCategory("Release")]
+        public IEnumerator BusyQueenReleasesWhenHerTurretFires(string queenKind, bool hostile, bool expected)
+        {
+            IntVec3 cell = OpenCell();
+            Pawn queen = Spawn(PawnKindDef.Named(queenKind), hostile ? Faction.OfMechanoids : Faction.OfPlayer, cell);
+            Pawn enemy = Spawn(hostile ? PawnKindDefOf.Colonist : PawnKindDef.Named("Mech_CentipedeBurner"), hostile ? Faction.OfPlayer : Faction.OfMechanoids, cell + new IntVec3(7, 0, 0));
+            enemy.stances.stunner.StunFor(2000, null);
+            queen.jobs.StartJob(JobMaker.MakeJob(JobDefOf.Wait, 2000), JobCondition.InterruptForced);
+            var carrier = queen.GetComp<CompMechCarrier>();
+            var turret = queen.GetComp<CompTurretGun>();
+            List<PawnKindDef> kinds = Carrier.summons.Select(s => s.pawnKind).Append(PawnKindDef.Named("Mech_WarUrchin")).ToList();
+            bool Released() => Map.mapPawns.AllPawnsSpawned.Any(p => kinds.Contains(p.kindDef) && p.Faction == queen.Faction);
+
+            if (!hostile)
+            {
+                SpawnMechanitor(cell).relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
+            }
+            Expect.IsTrue(carrier.CanSpawn, "can release");
+            yield return new WaitUntilTimeout(() => turret.LastAttackedTarget.IsValid, 300);
+            int fired = Find.TickManager.TicksGame;
+            yield return new WaitUntil(() => Released() || Find.TickManager.TicksGame > fired + 200);
+            pawns.AddRange(Map.mapPawns.AllPawnsSpawned.Where(p => kinds.Contains(p.kindDef)));
+            Expect.IsTrue(!hostile || queen.mindState.enemyTarget == null, "a hostile AI has no target of its own yet");
+            Expect.AreEqual(expected, Released(), "released");
         }
 
         [Test]
@@ -870,13 +900,80 @@ namespace MilitorQueen.Tests
         [Test]
         [LoadIfModsInactive(MoreLightMechs, RimsenalSpacer)]
         [TestCategory("Distance")]
-        public void WithoutOtherMechsAllDistancesFallBackToMilitors()
+        public void WithoutOtherModsMillipedesCoverTheLongRange()
         {
             Carrier.summons = Carrier.summons.Where(s => s.distanceClass != Special).ToList();
-            foreach (float? distance in new float?[] { null, 1f, 20f, 60f })
+            Expect.AreEqual("MQ_Mech_SwarmMilitor", string.Join(",", Shares(null).Keys), "released without an enemy");
+            // Without a melee mech the other two share its chance.
+            foreach (var (distance, expected) in new[] { (5f, 5f / 30f), (20f, 15f / 85f), (60f, 70f / 95f) })
             {
-                Expect.AreEqual("MQ_Mech_SwarmMilitor", string.Join(",", Shares(distance).Keys), "released at " + distance);
+                float share = Shares(distance).TryGetValue("MQ_Mech_SwarmMillipede", 0f);
+                Expect.IsTrue(Mathf.Abs(share - expected) < 0.04f, $"millipedes at {distance}: expected {expected}, got {share}");
             }
+        }
+
+        private static PawnKindDef Millipede => PawnKindDef.Named("MQ_Mech_Millipede");
+        private static PawnKindDef SwarmMillipede => PawnKindDef.Named("MQ_Mech_SwarmMillipede");
+
+        [Test]
+        [TestCategory("Millipede")]
+        public void MillipedeIsASmallCentipedeGunner()
+        {
+            PawnKindDef gunner = PawnKindDef.Named("Mech_CentipedeGunner");
+            PawnKindDef militor = PawnKindDef.Named("Mech_Militor");
+            foreach (PawnKindDef kind in new[] { Millipede, SwarmMillipede })
+            {
+                for (int stage = 0; stage < gunner.lifeStages.Count; stage++)
+                {
+                    GraphicData own = kind.lifeStages[stage].bodyGraphicData;
+                    Expect.AreEqual(militor.lifeStages[stage].bodyGraphicData.drawSize, own.drawSize, kind + " is as big as a militor");
+                    Expect.ReferencesAreEqual(gunner.lifeStages[stage].bodyGraphicData.Graphic.MatSouth.mainTexture,
+                        own.Graphic.MatSouth.mainTexture, kind + " looks like a centipede gunner");
+                }
+            }
+        }
+
+        [Test]
+        [TestCategory("Millipede")]
+        public void MillipedeIsANormalRaidMech()
+        {
+            float Weight(PawnGroupMaker group, string kind) => group.options.Where(o => o.kind.defName == kind).Sum(o => o.selectionWeight);
+            float expected = ModsConfig.IsActive(ApexMechanoids) ? 25f : 5f;
+            foreach (PawnGroupMaker group in FactionDefOf.Mechanoid.pawnGroupMakers)
+            {
+                bool mixed = Weight(group, "Mech_Warqueen") > 0f || Weight(group, "Mech_Diabolus") > 0f;
+                Expect.AreEqual(mixed ? expected : 0f, Weight(group, "MQ_Mech_Millipede"), "weight in a raid group");
+                Expect.AreEqual(0f, Weight(group, "MQ_Mech_SwarmMillipede"), "swarm version only comes from queens");
+            }
+        }
+
+        [Test]
+        [TestCategory("Millipede")]
+        public void MillipedeCanBeGestatedAndResurrected()
+        {
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_Millipede");
+            Expect.AreEqual("StandardMechtech", recipe.researchPrerequisite.defName, "research");
+            Expect.AreEqual(2, recipe.gestationCycles, "cycles");
+            Expect.AreEqual("Steel=100,Plasteel=40,ComponentIndustrial=3,SubcoreRegular=1",
+                string.Join(",", recipe.ingredients.Select(i => i.filter.AllowedThingDefs.Single().defName + "=" + i.GetBaseCount())), "cost");
+            RecipeDef resurrect = DefDatabase<RecipeDef>.GetNamed("ResurrectLightMech");
+            Expect.IsTrue(ThingDef.Named("MechGestator").AllRecipes.Contains(DefDatabase<RecipeDef>.GetNamed("MQ_Millipede")), "in the small gestator");
+            Expect.ReferencesAreEqual(MechWeightClassDefOf.Light, Millipede.race.race.mechWeightClass, "weight class");
+            Expect.IsTrue(resurrect.fixedIngredientFilter.Allows(Millipede.race.race.corpseDef), "corpse can be resurrected");
+            Expect.IsFalse(resurrect.fixedIngredientFilter.Allows(SwarmMillipede.race.race.corpseDef), "not the swarm version");
+        }
+
+        [Test]
+        [TestCategory("Millipede")]
+        public IEnumerator SwarmMillipedeShootsByItself()
+        {
+            IntVec3 cell = OpenCell();
+            Pawn mech = Spawn(SwarmMillipede, Faction.OfPlayer, cell - new IntVec3(6, 0, 0));
+            Expect.AreEqual("MQ_Gun_Nanogun", mech.equipment.Primary?.def.defName, "weapon");
+            Pawn enemy = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(6, 0, 0));
+            enemy.stances.stunner.StunFor(10000, null, false, false);
+            yield return new WaitUntilTimeout(() => enemy.Dead || enemy.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 5000);
+            Expect.IsTrue(mech.Position.DistanceTo(enemy.PositionHeld) > 3f, "shot from a distance");
         }
 
         [Test]
@@ -931,8 +1028,9 @@ namespace MilitorQueen.Tests
             Expect.AreEqual(weapon, summoned.equipment.Primary?.def.defName, "weapon");
             // Unarmed and slow to approach, so the distance is up to the summoned mech.
             Pawn enemy = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(7, 0, 0));
-            enemy.stances.stunner.StunFor(10000, null, false, false);
-            yield return new WaitUntilTimeout(() => enemy.Dead || enemy.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 5000);
+            enemy.stances.stunner.StunFor(20000, null, false, false);
+            // A footman can miss 20 slow single shots in a row.
+            yield return new WaitUntilTimeout(() => enemy.Dead || enemy.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 15000);
             float distance = summoned.Position.DistanceTo(enemy.Position);
             Expect.IsTrue(ranged ? distance > 5f : distance < 2f, "distance at the first hit: " + distance);
         }
@@ -1037,7 +1135,7 @@ namespace MilitorQueen.Tests
             bool spacer = ModsConfig.IsActive(RimsenalSpacer);
             Expect.IsTrue(Carrier.summons.All(s => s.pawnKind.race.uiIcon != null && s.pawnKind.race.uiIcon != BaseContent.BadTex), "icons exist");
             string melee = Name(Carrier.summons.FirstOrDefault(s => s.distanceClass.defName == "MQ_Melee")?.pawnKind ?? Militor);
-            string automatic = moreLightMechs ? melee + ",Footman,Militor" : spacer ? "Psiloid,Psiloid,Militor" : "Militor,Militor,Militor";
+            string automatic = moreLightMechs || spacer ? melee + ",Millipede,Militor" : "Militor,Militor,Millipede";
             Expect.AreEqual(automatic, Mechs(Release()), "release button on automatic (left, right, front)");
             Expect.AreEqual(automatic, Mechs(Menu()), "menu button on automatic");
             foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))

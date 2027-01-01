@@ -4,7 +4,8 @@ RimWorld 1.7 mod (Biotech and Harmony required): an ultra-heavy mechanoid like t
 of war urchins. The released militors behave like war urchins. With More Light Mechs (workshop 3853282068) she also releases
 sickles and footmen, depending on the distance to the enemy, and with Rimsenal Faction Pack - Spacer (workshop 3086137468)
 psiloids. It also adds the diabolito, a small diabolus that can be gestated and is sometimes released by the queen.
-It also appears in mechanoid raids. The mod settings control which mechs automatic may pick. Design notes: `docs/design.md`.
+The millipede, a small centipede gunner with a
+"nanogun", is her long-range mech and can be gestated too. Both also appear in mechanoid raids. The mod settings control which mechs automatic may pick. Design notes: `docs/design.md`.
 
 Build: `dotnet build -c Release Source/MilitorQueen.csproj` (writes `1.7/Assemblies/MilitorQueen.dll`, which is committed).
 

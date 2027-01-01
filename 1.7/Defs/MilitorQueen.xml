@@ -17,6 +17,7 @@
       <baseBodySize>4</baseBodySize>
       <baseHealthScale>5.2</baseHealthScale>
       <dutyBoss>Warqueen</dutyBoss>
+      <thinkTreeConstant>MQ_SwarmQueenConstant</thinkTreeConstant>
       <lifeStageAges>
         <li>
           <def>MechanoidFullyFormed</def>
@@ -73,6 +74,11 @@
           <li>
             <pawnKind>MQ_Mech_SwarmMilitor</pawnKind>
             <distanceClass>MQ_MediumRange</distanceClass>
+          </li>
+          <li>
+            <pawnKind>MQ_Mech_SwarmMillipede</pawnKind>
+            <distanceClass>MQ_LongRange</distanceClass>
+            <cost>60</cost>
           </li>
           <li>
             <pawnKind>MQ_Mech_SwarmDiabolito</pawnKind>

@@ -23,6 +23,8 @@ existing queens from saves.
 | `MQ_Mech_SwarmPsiloid` | `Mech_Psiloid` (Rimsenal Faction Pack - Spacer) | same urchin behaviour, keeps its shield, only with that mod |
 | `MQ_Mech_Diabolito` | own mech, vanilla diabolus textures at militor size | small hellsphere cannon, gestated and controlled like any mech, see Diabolito |
 | `MQ_Mech_SwarmDiabolito` | `MQ_Mech_Diabolito` | same urchin behaviour, keeps its targeting beam |
+| `MQ_Mech_Millipede` | own mech, vanilla centipede gunner textures at militor size | scaled-down gun, gestated and controlled like any mech, see Millipede |
+| `MQ_Mech_SwarmMillipede` | `MQ_Mech_Millipede` | same urchin behaviour |
 | `MQ_MilitorQueen` (recipe) | `Warqueen` | 200 steel instead of 600 and the queen comes out empty, otherwise same cost and research, large mech gestator |
 
 Spawning the vanilla `Mech_Militor` would give mechs that need an overseer, bandwidth and recharging. What makes an urchin
@@ -124,6 +126,57 @@ How often they come, measured with 300 real raids per size (vanilla mechs and th
   because patches in `Mods/` run before it.
 - `RaidSpawnTests` spawns raids with 3000 points and logs which mechs come. Test after changes to the weight or points.
 
+## Millipede
+
+A small centipede gunner (user, 2027-01-01), the queen's own long-range mech. Weapon: the nanogun, a shrunk minigun (user,
+2027-01-01; a small needle launcher was the other candidate). Gestated with standard mechtech (user, 2027-01-01).
+
+| | Nanogun | Minigun |
+|---|---|---|
+| Shots x damage | 20 x 6 | 25 x 10 |
+| Warmup / cooldown | 2 s / 1.5 s | 2.5 s / 1.5 s |
+| Range | 26.9 | 30.9 |
+| Accuracy | same | 20% / 25% / 25% / 18% |
+
+- Range compared: militor 12.9, diabolito 18.9, cyclops 21.9, footman, legionary and tesseron 24.9, **millipede 26.9**, lancer 32.9,
+  pikeman 44.9.
+- The gun is drawn at 0.58 (user, 2027-01-01: a bit bigger than the first 0.5). True to scale would be 0.42.
+- First guesses of Claude's: health scale 1.3, armour 40% / 15%, speed 2.6, bandwidth 2. The queen pays 60 steel each.
+- Gestating: 2 cycles, 100 steel, 40 plasteel, 3 components, standard subcore. Confirmed by the user as a start (2027-01-01). Between scorcher (80 / 32 / 3) and
+  pikeman (100 / 40 / 4), which have the same research and about the same raid points.
+- Raids (user, 2027-01-01): in the same two mixed groups as the diabolito, with weight 5 like scorcher and cyclops, 25 with Apex
+  Mechanoids (same factor as for the diabolito). Not in mech clusters. The swarm version only comes from queens. Measured at 3000
+  points, year 2 / year 8: in 21% / 17% of raids, 2.3 / 2.1 each then. With Apex 22% / 18%, 1.4 each.
+- Biotech Mechanoid Retexture has no centipede or minigun, so the millipede looks the same with it and needs no patch (user, 2027-01-01).
+- Comparison picture: `docs/cover/millipede-overview.png`, rendered by the scene `Lineup` in `docs/cover/src/`.
+
+### Raid points
+
+`combatPower` 100. Measured 2027-01-01 with `docs/fights/` against the same 6 colonists as for the diabolito, 20 fights each with
+rifles and 27 with swords. Average colonists downed or killed:
+
+| Mechs (points) | Rifles behind sandbags | Rushing with longswords |
+|---|---|---|
+| 3 millipedes | 0.2 | - |
+| 4 millipedes | 1.1 | 0 |
+| 5 millipedes | 3.0 | - |
+| 6 millipedes | 5.7 | 0.4 |
+| 8 millipedes | - | 4.8 |
+| 5 cyclopes (550) | 2.6 | 1.0 |
+| 3 diabolitos (540) | 4.8 | 1.9 |
+| 8 scorchers (600) | 6.0 | 5.1 |
+| 12 militors (540) | 0.2 | 1.6 |
+| 7 footmen (525) | 0.6 | 2.6 |
+| 5 pikemen (550) | 0.8 (stopped after 6000 ticks) | 2.0 |
+| 4 legionaries (600) | 0.1 | 0.1 |
+| 4 tesserons (600) | 0.6 | 0 |
+| 3 lancers (570) | 1.1 (stopped after 6000 ticks) | 0.4 |
+
+- Against the cyclops, the yardstick for the diabolito too: as strong as 4.8 millipedes with rifles (115 points each) and 6.3 with
+  swords (88). Together about 100.
+- Against the diabolito it would be 95 and 80, against most other mechs more, because those are weak for their points here.
+- They get much stronger in numbers: 4 barely hurt the riflemen, 6 wipe them out. Weakness: anyone who reaches them.
+
 ## Queen mask
 
 The mask is where the faction or mechanitor colour goes. As with the vanilla centipedes, only its position tells the two
@@ -178,8 +231,11 @@ sorted into distance classes so more mechs can be added later. A class without m
 - The queen's comp lists `summons`, each a `pawnKind` with a `distanceClass`. A release first picks a class, then one of
   its mechs (all equally likely). All mechs of a release are the same kind: 3, or fewer with a `maxCount`.
 - Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without the
-  other mods that is always the militor, apart from the 5% for the diabolito.
+  other mods militor and millipede share the chance of the melee class.
 - The distance is to the closest active, visible threat, including insects that defend their hive. AI queens always use it.
+- Hostile queens release as soon as their turret fires, range 44.9 (user, 2027-01-01; think tree `MQ_SwarmQueenConstant`). In
+  vanilla the AI needs a target of its own first. It only looks for one every few seconds while walking or smashing a
+  building, or at once when hit. The war queen keeps that behaviour.
 - `cost` of a summon is optional, the default is the queen's `costPerPawn` (40). Automatic only picks mechs she has enough
   steel for, at least for one of them. With less than 3 times the cost she releases fewer, as in vanilla. The release
   button shows the range on automatic, the menu the cost of each mech.
@@ -235,11 +291,8 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 
 ## Future ideas
 
-From the user (2026-12-31), nothing decided or built yet. Both would work like the diabolito: a small mech plus a swarm version.
+From the user (2026-12-31), nothing decided or built yet. It would work like the diabolito: a small mech plus a swarm version.
 
-- **Minipede:** a small centipede. The vanilla one has a draw size of 3 and three versions: blaster and gunner (long range) and
-  burner (inferno cannon). To decide: which of them, with scaled-down weapons. Would give the queen a long-range mech of her own,
-  without More Light Mechs.
 - **Small scorcher:** the vanilla one is a medium mech (draw size 1.8, health scale 0.7, 75 raid points) with a flame weapon of
   4.9 cells range, so the small one fits `MQ_Melee`. Would give the queen a close-range mech of her own. To decide: how to keep a
   swarm of them from setting everything on fire, e.g. with a `maxCount`.
