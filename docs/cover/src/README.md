@@ -14,7 +14,7 @@ The pictures are posed in the game and rendered by a DevTools test project, then
 | `Attack` | Diabolus and diabolitos attack a settlement | `attack10`, `12`, `14`, `16` (moments around the shot) |
 | `Forest` | Swarm queen against impids | `forest0` to `2` |
 | `Title` | Queen and swarm in front of a burning settlement | `title1`, `5` to `9` (different settlements) |
-| `Lineup` | Millipede with both weapons next to militor, lancer and centipede gunner (no `--with` needed) | `lineup` |
+| `Lineup` | Millipede next to militor, lancer and centipede gunner (no `--with` needed) | `lineup` |
 | `Queens` | War queen and swarm queen side by side, to compare the masks | `queens` |
 
 ## 1. Render

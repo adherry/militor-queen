@@ -914,16 +914,13 @@ namespace MilitorQueen.Tests
             Expect.IsFalse(resurrect.fixedIngredientFilter.Allows(SwarmMillipede.race.race.corpseDef), "not the swarm version");
         }
 
-        [TestCase("MQ_Gun_Nanogun")]
-        [TestCase("MQ_Gun_NeedleGatling")]
+        [Test]
         [TestCategory("Millipede")]
-        public IEnumerator SwarmMillipedeShootsByItself(string gun)
+        public IEnumerator SwarmMillipedeShootsByItself()
         {
             IntVec3 cell = OpenCell();
             Pawn mech = Spawn(SwarmMillipede, Faction.OfPlayer, cell - new IntVec3(6, 0, 0));
-            Expect.IsTrue(mech.equipment.Primary?.def.defName.StartsWith("MQ_Gun_") == true, "spawns with a weapon of its own");
-            mech.equipment.DestroyAllEquipment();
-            mech.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(ThingDef.Named(gun)));
+            Expect.AreEqual("MQ_Gun_Nanogun", mech.equipment.Primary?.def.defName, "weapon");
             Pawn enemy = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(6, 0, 0));
             enemy.stances.stunner.StunFor(10000, null, false, false);
             yield return new WaitUntilTimeout(() => enemy.Dead || enemy.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 5000);
