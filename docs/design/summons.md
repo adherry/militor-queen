@@ -43,6 +43,34 @@ off the top of every row.
 
 The curves are linear in between.
 
+## Raid points
+
+Measured 2027-01-01 with `docs/fights/` against the same 6 colonists as for the diabolito, 48 to 98 fights each. Average colonists
+downed or killed:
+
+| Mech | Rifles behind sandbags: count → result | Rushing with longswords: count → result |
+|---|---|---|
+| Swarm militor | 15 → 1.0, 20 → 2.6, 22 → 3.6 | 8 → 0.6, 9 → 0.9, 10 → 2.2, 14 → 5.7 |
+| Swarm footman | 9 → 1.9, 11 → 3.0, 12 → 3.2 (most stopped after 6000 ticks) | 5 → 0.5, 6 → 1.9, 8 → 5.7 |
+| Swarm sickle | 5 → 1.1, 6 → 2.0, 8 → 5.3, 12 → 6.0 | 6 → 0.4, 8 → 3.5, 12 → 5.9 |
+| Swarm psiloid | 7 → 3.0 | 7 → 0.8, 8 → 2.0 |
+| Cyclops (110) | 5 → 2.9 | 5 → 1.2 |
+
+Converted to points each, as strong as the 5 cyclopes (550). The psiloid's rifle value also uses the 6 psiloids in `scorchling.md`:
+
+| Mech | Steel | `combatPower` | Rifles | Swords | Average |
+|---|---|---|---|---|---|
+| Swarm militor | 40 | 45 | 27 | 60 | 43 |
+| Swarm footman | 40 | 75 | 51 | 100 | 75 |
+| Swarm sickle | 40 | 85 (original 45) | 84 | 85 | 84 |
+| Swarm psiloid | 50 | 45 | 79 | 75 | 77 |
+
+- Only the swarm sickle was raised (user, 2027-01-01). The original sickle keeps its author's value. The psiloid and the steel costs
+  wait for the balance pass, see Open questions in `docs/design.md`.
+- The footman is probably weaker in play than measured here (user, 2027-01-01): like the pikeman it is derived from, it has a very long
+  range but low damage apart from lucky shots, mainly against unarmoured targets. Those should be rare when a swarm queen comes
+  in a war queen wave or is built by a player. The test colonists only wear a flak vest and a simple helmet.
+
 ## Adding a mech
 
 For players: `AddingMechs.md` in the mod root, uploaded with the mod. Keep its table and example in sync. In this repo:
@@ -63,5 +91,5 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 
 - Raid queens can acquire targets up to 65 cells away and release at once, so their first waves are mostly long range.
   If too few melee mechs show up, keep a steel reserve or change the cooldown.
-- Swarm sickle and footman cost the default 40 steel, although a footman has more combat power (75) than a militor (45).
+- Swarm sickle and footman cost the default 40 steel, although both have more combat power (85 and 75) than a militor (45).
 - The tooltip of the steel bar still names only militors (vanilla uses `spawnPawnKind`).
