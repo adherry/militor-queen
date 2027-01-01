@@ -998,8 +998,9 @@ namespace MilitorQueen.Tests
             Expect.AreEqual(weapon, summoned.equipment.Primary?.def.defName, "weapon");
             // Unarmed and slow to approach, so the distance is up to the summoned mech.
             Pawn enemy = Spawn(PawnKindDef.Named("Mech_Lifter"), Faction.OfMechanoids, cell + new IntVec3(7, 0, 0));
-            enemy.stances.stunner.StunFor(10000, null, false, false);
-            yield return new WaitUntilTimeout(() => enemy.Dead || enemy.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 5000);
+            enemy.stances.stunner.StunFor(20000, null, false, false);
+            // A footman can miss 20 slow single shots in a row.
+            yield return new WaitUntilTimeout(() => enemy.Dead || enemy.health.hediffSet.hediffs.Any(h => h is Hediff_Injury), 15000);
             float distance = summoned.Position.DistanceTo(enemy.Position);
             Expect.IsTrue(ranged ? distance > 5f : distance < 2f, "distance at the first hit: " + distance);
         }

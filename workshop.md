@@ -17,7 +17,7 @@ Needs Biotech and Harmony. English and German.
 - Stores 1200 steel, so she can gestate for a bit. You build her in the large mech gestator and she comes out empty, so have some steel ready.
 - Custom mask, so you can tell her apart from her little sisters.
 - Shows up in raids and replaces the second war queen in waves 4 and 7 of the war queen summon.
-- Comes with a new special mech: the diabolito.
+- Comes with two new mechs: the millipede (long range) and the diabolito (special).
 
 ## The Diabolito
 
@@ -25,6 +25,14 @@ The little brother of the diabolus, but do not think it's harmless. The Hive may
 
 - 5% of the swarm queen's automatic releases are a diabolito.
 - You can gestate your own with standard mechtech (may change, I'm not 100% sure about the balance yet).
+- Can spawn in mech raids.
+
+## The Millipede
+
+The shrunken cousin of the centipede gunner, and the long-range mech of the swarm queen. Its minigun was shrunk too and is now a nanogun. It won't win any accuracy contests, but it outranges the other light mechs and fires a lot of very small bullets. One or two are harmless, a whole group is not. If you manage to get close, they are in trouble.
+
+- The further away the enemy, the more millipedes the queen releases.
+- You can gestate your own with standard mechtech.
 - Can spawn in mech raids.
 
 ## Supported mods
@@ -35,13 +43,13 @@ The little brother of the diabolus, but do not think it's harmless. The Hive may
 
 ## Add your own mechs
 
-Missing a mech? Adding one takes only 3 XML files. AddingMechs.md in the mod folder shows how, with templates to copy. You choose its class, its steel cost (a militor costs 40, a psiloid 50 for the shield, a diabolito 120) and how many come at once.
+Missing a mech? Adding one takes only 3 XML files. AddingMechs.md in the mod folder shows how, with templates to copy. You choose its class, its steel cost (a militor costs 40, a millipede 60, a psiloid 50 for the shield, a diabolito 120) and how many come at once.
 
 If you make a mistake, the invalid mech is skipped and logged instead of bricking the queen. There is no safeguard against adding full-sized diaboli, apocritons or even war queens as swarmers, but be aware: what you give her, she can use against you.
 
 ## Planned
 
-On her own, the queen only has a medium range and a special mech. For melee and long range you currently need other mods. I am planning to fill those gaps with the Millipede and the Scorchling.
+On her own, the queen has no melee mech yet, for that you currently need other mods. I am planning to fill that gap with the Scorchling.
 
 ## Thanks
 

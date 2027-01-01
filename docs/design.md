@@ -142,12 +142,12 @@ A small centipede gunner (user, 2027-01-01), the queen's own long-range mech. We
   pikeman 44.9.
 - The gun is drawn at 0.58 (user, 2027-01-01: a bit bigger than the first 0.5). True to scale would be 0.42.
 - First guesses of Claude's: health scale 1.3, armour 40% / 15%, speed 2.6, bandwidth 2. The queen pays 60 steel each.
-- Gestating: 2 cycles, 100 steel, 40 plasteel, 3 components, standard subcore. Suggested by Claude, between scorcher (80 / 32 / 3) and
-  pikeman (100 / 40 / 4), which have the same research and about the same raid points. Not confirmed by the user yet.
+- Gestating: 2 cycles, 100 steel, 40 plasteel, 3 components, standard subcore. Confirmed by the user as a start (2027-01-01). Between scorcher (80 / 32 / 3) and
+  pikeman (100 / 40 / 4), which have the same research and about the same raid points.
 - Raids (user, 2027-01-01): in the same two mixed groups as the diabolito, with weight 5 like scorcher and cyclops, 25 with Apex
   Mechanoids (same factor as for the diabolito). Not in mech clusters. The swarm version only comes from queens. Measured at 3000
   points, year 2 / year 8: in 21% / 17% of raids, 2.3 / 2.1 each then. With Apex 22% / 18%, 1.4 each.
-- Biotech Mechanoid Retexture has no centipede or minigun, so the millipede looks the same with it.
+- Biotech Mechanoid Retexture has no centipede or minigun, so the millipede looks the same with it and needs no patch (user, 2027-01-01).
 - Comparison picture: `docs/cover/millipede-overview.png`, rendered by the scene `Lineup` in `docs/cover/src/`.
 
 ### Raid points
@@ -281,7 +281,6 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 
 ## Open questions
 
-- Millipede: gestation costs.
 - Diabolito health scale (user, 2026-12-31): revisit once it is clear in play how tanky it really is. 2 is more than any vanilla
   light (militor 1) or medium mech has: scyther 1.32, cyclops 0.9, pikeman 0.85, lancer, legionary and tesseron 0.72,
   scorcher 0.7. Even the heavy tunneler has only 1.5. Its armour (40% / 15%) is about the medium standard (40% / 20%). It needs enough to survive the 4

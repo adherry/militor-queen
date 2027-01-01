@@ -14,13 +14,16 @@ Bigger, more trunk space and with her own arsenal of destruction. The Hive sends
 **The Diabolito**
 The little brother of the diabolus. The flamethrower and turret had to be cut due to space constraints and the hellsphere cannon is a lot weaker, but it is still a siegebreaker. 5% of her automatic releases are one, it can join mech raids, and you can gestate your own with standard mechtech.
 
+**The Millipede**
+A shrunken centipede gunner with an equally shrunken minigun, the nanogun. It is her long-range mech: not accurate, but it outranges the other light mechs, and a group of them hurts. It can join mech raids too, and you can gestate your own with standard mechtech.
+
 **Supported out of the box**
 - More Light Mechs: sickles (melee) and footmen (long range)
 - Rimsenal Faction Pack - Spacer: psiloids (melee)
 - Biotech Mechanoid Retexture: own mask for the queen
 
 **Planned**
-My own melee and long-range mechs, the Scorchling and the Millipede. Until then you need other mods for those ranges.
+My own melee mech, the Scorchling. Until then you need other mods for melee.
 
 Thanks to the More Light Mechs author for the idea and to SmashPhil for DevTools. AI was used so that someone actually writes tests for features.
 
