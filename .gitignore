@@ -6,3 +6,6 @@ Tests/obj/
 .vs/
 .idea/
 *.user
+docs/cover/raw/
+docs/cover/src/bin/
+docs/cover/src/obj/
