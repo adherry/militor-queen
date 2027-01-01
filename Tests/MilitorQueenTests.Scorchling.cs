@@ -30,10 +30,42 @@ namespace MilitorQueen.Tests
                 Expect.AreEqual("MQ_MeleeWeapon_PlasmaKnife", knife?.def.defName, kind + " weapon");
                 Expect.IsTrue(knife.Graphic.MatSingle.mainTexture is Texture tex && tex != BaseContent.BadTex, "knife texture exists");
             }
-            Expect.IsFalse(DefDatabase<RecipeDef>.AllDefs.Any(r => r.products.Any(p => p.thingDef.defName == "MQ_MeleeWeapon_PlasmaKnife")), "knife can't be crafted");
             Summon summon = Carrier.summons.Single(s => s.pawnKind == SwarmScorchling);
             Expect.AreEqual("MQ_Melee", summon.distanceClass.defName, "class");
             Expect.AreEqual(50, Carrier.CostOf(summon), "cost");
+        }
+
+        [Test]
+        [TestCategory("Scorchling")]
+        public void PlasmaKnifeIsCraftedAtTheMachiningTable()
+        {
+            ThingDef knife = ThingDef.Named("MQ_MeleeWeapon_PlasmaKnife");
+            RecipeDef recipe = DefDatabase<RecipeDef>.AllDefs.Single(r => r.products.Any(p => p.thingDef == knife));
+            Expect.AreEqual("TableMachining", string.Join(",", recipe.AllRecipeUsers.Select(u => u.defName)), "workbench");
+            Expect.AreEqual("Machining,MicroelectronicsBasics",
+                string.Join(",", recipe.researchPrerequisites.Select(r => r.defName).OrderBy(n => n)), "research");
+            Expect.IsTrue(recipe.researchPrerequisite == null, "no other research");
+        }
+
+        [Test]
+        [TestCategory("Scorchling")]
+        public void OnlyColonistsDropThePlasmaKnife()
+        {
+            ThingDef knife = ThingDef.Named("MQ_MeleeWeapon_PlasmaKnife");
+            int OnMap() => Map.listerThings.ThingsOfDef(knife).Count;
+            int before = OnMap();
+            foreach (PawnKindDef kind in new[] { Scorchling, SwarmScorchling })
+            {
+                Spawn(kind, Faction.OfPlayer, OpenCell()).Kill(null);
+                Expect.AreEqual(before, OnMap(), kind + " drops no knife");
+            }
+
+            Pawn colonist = Spawn(PawnKindDefOf.Colonist, Faction.OfPlayer, OpenCell());
+            colonist.equipment.DestroyAllEquipment();
+            colonist.equipment.AddEquipment((ThingWithComps)ThingMaker.MakeThing(knife));
+            Expect.IsTrue(colonist.equipment.TryDropEquipment(colonist.equipment.Primary, out ThingWithComps dropped, colonist.Position), "dropped");
+            Expect.IsTrue(dropped != null && dropped.Spawned, "knife survives the drop");
+            dropped.Destroy();
         }
 
         [Test]

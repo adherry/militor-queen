@@ -2,11 +2,12 @@
 <Defs>
 
   <!-- The knife of the scorchling, see docs/design/scorchling.md. Texture by mobilekeksuit.
-       Like the vanilla plasmasword it cuts first: fire alone does nothing to mechs, which have 200% heat armour. -->
-  <ThingDef ParentName="BaseWeapon">
+       Like the vanilla plasmasword it cuts first: fire alone does nothing to mechs, which have 200% heat armour.
+       Colonists can craft it. Mechs never drop theirs (destroyGearOnDrop of the vanilla mech kinds). -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
     <defName>MQ_MeleeWeapon_PlasmaKnife</defName>
     <label>plasma knife</label>
-    <description>A knife sized for a light mechanoid, with plasma wrapped around its metal core. It cuts and burns, and sometimes ignites its target.</description>
+    <description>A knife with plasma wrapped around its metal core. It cuts and burns, and sometimes ignites its target.</description>
     <techLevel>Spacer</techLevel>
     <graphicData>
       <texPath>Things/Item/Equipment/WeaponMelee/MQ_PlasmaKnife</texPath>
@@ -18,20 +19,30 @@
     <equippedDistanceOffset>-0.1</equippedDistanceOffset>
     <soundInteract>Standard_Pickup</soundInteract>
     <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
-    <tradeability>None</tradeability>
-    <destroyOnDrop>true</destroyOnDrop>
+    <!-- Traders buy it but never stock it. -->
+    <tradeability>Sellable</tradeability>
     <relicChance>0</relicChance>
-    <thingCategories>
-      <li>WeaponsMelee</li>
-    </thingCategories>
-    <weaponClasses>
-      <li>Melee</li>
-      <li>MeleePiercer</li>
-    </weaponClasses>
     <statBases>
-      <MarketValue>1000</MarketValue>
+      <WorkToMake>20000</WorkToMake>
       <Mass>0.5</Mass>
     </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>Machining</li>
+        <li>MicroelectronicsBasics</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
     <weaponTags>
       <li>MQ_PlasmaKnife</li>
     </weaponTags>
