@@ -60,4 +60,68 @@
     </tools>
   </ThingDef>
 
+  <!-- The version for colonists: craftable and faster, because at the scorchling's speed it was weaker than a steel knife.
+       No weaponTags, so neither scorchlings nor raiders spawn with it. -->
+  <ThingDef ParentName="BaseMeleeWeapon_Sharp_Quality">
+    <defName>MQ_MeleeWeapon_PlasmaKnifeColonist</defName>
+    <label>plasma knife</label>
+    <description>A knife with plasma wrapped around its metal core. It cuts and burns, and sometimes ignites its target.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/MQ_PlasmaKnife</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <equippedAngleOffset>-70</equippedAngleOffset>
+    <equippedDistanceOffset>-0.1</equippedDistanceOffset>
+    <soundInteract>Standard_Pickup</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <!-- Traders buy it but never stock it. -->
+    <tradeability>Sellable</tradeability>
+    <relicChance>0</relicChance>
+    <statBases>
+      <WorkToMake>20000</WorkToMake>
+      <Mass>0.5</Mass>
+    </statBases>
+    <costList>
+      <Steel>40</Steel>
+      <Plasteel>15</Plasteel>
+      <ComponentIndustrial>3</ComponentIndustrial>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisites>
+        <li>Machining</li>
+        <li>MicroelectronicsBasics</li>
+      </researchPrerequisites>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+      <recipeUsers Inherit="False">
+        <li>TableMachining</li>
+      </recipeUsers>
+    </recipeMaker>
+    <tools>
+      <li>
+        <label>blade</label>
+        <capacities>
+          <li>Cut</li>
+          <li>Stab</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>1.4</cooldownTime>
+        <extraMeleeDamages>
+          <li>
+            <def>Burn</def>
+            <amount>4</amount>
+          </li>
+          <li>
+            <def>Flame</def>
+            <amount>2</amount>
+            <chance>0.1</chance>
+          </li>
+        </extraMeleeDamages>
+      </li>
+    </tools>
+  </ThingDef>
+
 </Defs>

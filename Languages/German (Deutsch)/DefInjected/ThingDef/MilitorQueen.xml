@@ -40,4 +40,7 @@
   <MQ_MeleeWeapon_PlasmaKnife.label>Plasmamesser</MQ_MeleeWeapon_PlasmaKnife.label>
   <MQ_MeleeWeapon_PlasmaKnife.description>Ein Messer für leichte Mechanoiden, dessen Metallkern von Plasma umhüllt ist. Es schneidet und verbrennt das Ziel und setzt es manchmal in Brand.</MQ_MeleeWeapon_PlasmaKnife.description>
   <MQ_MeleeWeapon_PlasmaKnife.tools.blade.label>Klinge</MQ_MeleeWeapon_PlasmaKnife.tools.blade.label>
+  <MQ_MeleeWeapon_PlasmaKnifeColonist.label>Plasmamesser</MQ_MeleeWeapon_PlasmaKnifeColonist.label>
+  <MQ_MeleeWeapon_PlasmaKnifeColonist.description>Ein Messer, dessen Metallkern von Plasma umhüllt ist. Es schneidet und verbrennt das Ziel und setzt es manchmal in Brand.</MQ_MeleeWeapon_PlasmaKnifeColonist.description>
+  <MQ_MeleeWeapon_PlasmaKnifeColonist.tools.blade.label>Klinge</MQ_MeleeWeapon_PlasmaKnifeColonist.tools.blade.label>
 </LanguageData>

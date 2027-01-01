@@ -14,6 +14,10 @@ knife was the other candidate: it has no place to hold it.
   Imperial Warsmith. No special wishes for the credit (user, 2027-01-01), so the handle is named wherever the mod gives thanks.
 - Drawn at 0.85, turned by -70 (`equippedAngleOffset`), nearly the pose of the vanilla knife, and 0.1 cells closer
   (`equippedDistanceOffset`), because the militor has no arms (user, 2027-01-01).
+- Colonists can craft their own version, `MQ_MeleeWeapon_PlasmaKnifeColonist` (user, 2027-01-01), with Machining and Microelectronics.
+  Claude's choices: machining table, crafting 6, 40 steel, 15 plasteel, 3 components, 20000 work, and the market value follows from
+  these. It has a quality, traders buy it but never sell it. It attacks every 1.4 seconds instead of 2, because the scorchling's
+  knife is weaker than a steel knife in a colonist's hand. Separate, so that the scorchling and its raid points stay the same.
 - No sounds of the plasmasword: they are part of Royalty.
 - Shield (user, 2027-01-01): 0.5 energy, the same as the psiloid. It stops about 15 damage from shots and refills quickly, but nothing in melee.
 - Gestating (user, 2027-01-01): basic mechtech, as an alternative to the psiloid there. 1 cycle, 70 steel, 10 plasteel, 3 components, basic

@@ -39,6 +39,7 @@ A militor that traded its shotgun for a plasma knife, and the melee mech of the 
 
 - The closer the enemy, the more scorchlings the queen releases.
 - You can gestate your own with basic mechtech.
+- Your colonists can craft a faster version of the plasma knife, with machining and microelectronics.
 
 ## Supported mods
 
