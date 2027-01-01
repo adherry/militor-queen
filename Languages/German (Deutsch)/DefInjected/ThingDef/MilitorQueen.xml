@@ -31,4 +31,13 @@
   <MQ_Gun_Nanogun.tools.barrels.label>Lauf</MQ_Gun_Nanogun.tools.barrels.label>
   <MQ_Gun_Nanogun.verbs.Verb_Shoot.label>Nanogun</MQ_Gun_Nanogun.verbs.Verb_Shoot.label>
   <MQ_Bullet_Nanogun.label>Nanogun-Kugel</MQ_Bullet_Nanogun.label>
+  <MQ_Mech_Scorchling.label>Sengling</MQ_Mech_Scorchling.label>
+  <MQ_Mech_Scorchling.description>Ein kleiner, offensiver Mechanoid, der mit einem Plasmamesser bewaffnet ist. Er ist wie ein Militor gebaut, läuft aber schneller und muss nah an seine Feinde heran, um sie zu schneiden und zu verbrennen.</MQ_Mech_Scorchling.description>
+  <MQ_Mech_Scorchling.tools.head.label>Kopf</MQ_Mech_Scorchling.tools.head.label>
+  <MQ_Mech_SwarmScorchling.label>Schwarm-Sengling</MQ_Mech_SwarmScorchling.label>
+  <MQ_Mech_SwarmScorchling.description>Ein kleiner, offensiver Mechanoid, der in einer ultraschweren Schwarmkönigin produziert wird. Schwarm-Senglinge sind entbehrliche Kampfeinheiten, die Feinde im Nahkampf überrennen. Sie verfügen über ein Plasmamesser und eine nicht aufladbare Energiequelle.</MQ_Mech_SwarmScorchling.description>
+  <MQ_Mech_SwarmScorchling.tools.head.label>Kopf</MQ_Mech_SwarmScorchling.tools.head.label>
+  <MQ_MeleeWeapon_PlasmaKnife.label>Plasmamesser</MQ_MeleeWeapon_PlasmaKnife.label>
+  <MQ_MeleeWeapon_PlasmaKnife.description>Ein Messer für leichte Mechanoiden, dessen Metallkern von Plasma umhüllt ist. Es schneidet und verbrennt das Ziel und setzt es manchmal in Brand.</MQ_MeleeWeapon_PlasmaKnife.description>
+  <MQ_MeleeWeapon_PlasmaKnife.tools.blade.label>Klinge</MQ_MeleeWeapon_PlasmaKnife.tools.blade.label>
 </LanguageData>

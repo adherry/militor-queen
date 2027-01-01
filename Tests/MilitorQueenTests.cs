@@ -59,7 +59,7 @@ namespace MilitorQueen.Tests
 
         /// <summary>The mech a summon was made from.</summary>
         private static string OriginalName(PawnKindDef kind) =>
-            kind == SwarmDiabolito || kind == SwarmMillipede ? kind.defName.Replace("Swarm", "") : kind.defName.Replace("MQ_Mech_Swarm", "Mech_");
+            kind == SwarmDiabolito || kind == SwarmMillipede || kind == SwarmScorchling ? kind.defName.Replace("Swarm", "") : kind.defName.Replace("MQ_Mech_Swarm", "Mech_");
 
         /// <summary>Leaves out the special mechs, so the result of a release isn't random.</summary>
         private static void OnlyMilitors() => Carrier.summons = Carrier.summons.Where(s => s.pawnKind == Militor).ToList();
@@ -898,11 +898,10 @@ namespace MilitorQueen.Tests
         }
 
         [Test]
-        [LoadIfModsInactive(MoreLightMechs, RimsenalSpacer)]
         [TestCategory("Distance")]
-        public void WithoutOtherModsMillipedesCoverTheLongRange()
+        public void OtherClassesShareTheChanceOfAMissingOne()
         {
-            Carrier.summons = Carrier.summons.Where(s => s.distanceClass != Special).ToList();
+            Carrier.summons = Carrier.summons.Where(s => s.pawnKind == Militor || s.pawnKind == SwarmMillipede).ToList();
             Expect.AreEqual("MQ_Mech_SwarmMilitor", string.Join(",", Shares(null).Keys), "released without an enemy");
             // Without a melee mech the other two share its chance.
             foreach (var (distance, expected) in new[] { (5f, 5f / 30f), (20f, 15f / 85f), (60f, 70f / 95f) })
@@ -976,6 +975,100 @@ namespace MilitorQueen.Tests
             Expect.IsTrue(mech.Position.DistanceTo(enemy.PositionHeld) > 3f, "shot from a distance");
         }
 
+        private static PawnKindDef Scorchling => PawnKindDef.Named("MQ_Mech_Scorchling");
+        private static PawnKindDef SwarmScorchling => PawnKindDef.Named("MQ_Mech_SwarmScorchling");
+
+        [Test]
+        [TestCategory("Scorchling")]
+        public void ScorchlingIsAMilitorWithAPlasmaKnife()
+        {
+            PawnKindDef militor = PawnKindDef.Named("Mech_Militor");
+            foreach (PawnKindDef kind in new[] { Scorchling, SwarmScorchling })
+            {
+                for (int stage = 0; stage < militor.lifeStages.Count; stage++)
+                {
+                    GraphicData own = kind.lifeStages[stage].bodyGraphicData;
+                    Expect.AreEqual(militor.lifeStages[stage].bodyGraphicData.drawSize, own.drawSize, kind + " is as big as a militor");
+                    Expect.ReferencesAreEqual(militor.lifeStages[stage].bodyGraphicData.Graphic.MatSouth.mainTexture,
+                        own.Graphic.MatSouth.mainTexture, kind + " looks like a militor");
+                }
+                Pawn mech = Spawn(kind, Faction.OfPlayer, OpenCell());
+                ThingWithComps knife = mech.equipment.Primary;
+                Expect.AreEqual("MQ_MeleeWeapon_PlasmaKnife", knife?.def.defName, kind + " weapon");
+                Expect.IsTrue(knife.Graphic.MatSingle.mainTexture is Texture tex && tex != BaseContent.BadTex, "knife texture exists");
+            }
+            Expect.IsFalse(DefDatabase<RecipeDef>.AllDefs.Any(r => r.products.Any(p => p.thingDef.defName == "MQ_MeleeWeapon_PlasmaKnife")), "knife can't be crafted");
+            Summon summon = Carrier.summons.Single(s => s.pawnKind == SwarmScorchling);
+            Expect.AreEqual("MQ_Melee", summon.distanceClass.defName, "class");
+            Expect.AreEqual(50, Carrier.CostOf(summon), "cost");
+        }
+
+        [Test]
+        [TestCategory("Scorchling")]
+        public void ScorchlingIsANormalRaidMech()
+        {
+            float Weight(PawnGroupMaker group, string kind) => group.options.Where(o => o.kind.defName == kind).Sum(o => o.selectionWeight);
+            float expected = ModsConfig.IsActive(ApexMechanoids) ? 25f : 5f;
+            foreach (PawnGroupMaker group in FactionDefOf.Mechanoid.pawnGroupMakers)
+            {
+                bool mixed = Weight(group, "Mech_Warqueen") > 0f || Weight(group, "Mech_Diabolus") > 0f;
+                Expect.AreEqual(mixed ? expected : 0f, Weight(group, "MQ_Mech_Scorchling"), "weight in a raid group");
+                Expect.AreEqual(0f, Weight(group, "MQ_Mech_SwarmScorchling"), "swarm version only comes from queens");
+            }
+        }
+
+        [Test]
+        [TestCategory("Scorchling")]
+        public void ScorchlingCanBeGestatedAndResurrected()
+        {
+            RecipeDef recipe = DefDatabase<RecipeDef>.GetNamed("MQ_Scorchling");
+            Expect.AreEqual("StandardMechtech", recipe.researchPrerequisite.defName, "research");
+            Expect.AreEqual("Steel=60,Plasteel=20,ComponentIndustrial=2,SubcoreBasic=1",
+                string.Join(",", recipe.ingredients.Select(i => i.filter.AllowedThingDefs.Single().defName + "=" + i.GetBaseCount())), "cost");
+            Expect.IsTrue(ThingDef.Named("MechGestator").AllRecipes.Contains(recipe), "in the small gestator");
+            RecipeDef resurrect = DefDatabase<RecipeDef>.GetNamed("ResurrectLightMech");
+            Expect.IsTrue(resurrect.fixedIngredientFilter.Allows(Scorchling.race.race.corpseDef), "corpse can be resurrected");
+            Expect.IsFalse(resurrect.fixedIngredientFilter.Allows(SwarmScorchling.race.race.corpseDef), "not the swarm version");
+        }
+
+        [Test]
+        [TestCategory("Scorchling")]
+        public IEnumerator SwarmScorchlingFightsInMelee() => FightsAtItsRange("MQ_Mech_SwarmScorchling", false, "MQ_MeleeWeapon_PlasmaKnife");
+
+        /// <summary>Real hits of the knife on fresh targets: always cut and burned, rarely on fire.</summary>
+        [Test]
+        [TestCategory("Scorchling")]
+        public void KnifeCutsBurnsAndRarelyIgnites()
+        {
+            const int Hits = 400;
+            IntVec3 cell = OpenCell();
+            Pawn mech = Spawn(Scorchling, Faction.OfMechanoids, cell);
+            Verb verb = mech.equipment.PrimaryEq.AllVerbs.First(v => v.IsMeleeAttack);
+            var apply = AccessTools.Method(typeof(Verb_MeleeAttackDamage), "ApplyMeleeDamageToTarget");
+            Pawn target = Spawn(PawnKindDefOf.Colonist, Faction.OfAncients, cell + IntVec3.East);
+            int cut = 0, burned = 0, ignited = 0;
+            for (int i = 0; i < Hits; i++)
+            {
+                target.apparel.DestroyAll();
+                target.health.Reset();
+                target.GetAttachment(ThingDefOf.Fire)?.Destroy();
+                apply.Invoke(verb, new object[] { (LocalTargetInfo)target });
+                List<Hediff> hediffs = target.health.hediffSet.hediffs;
+                if (hediffs.Any(h => h.def.defName == "Cut" || h.def.defName == "Stab" || h is Hediff_MissingPart)) cut++;
+                if (hediffs.Any(h => h.def.defName == "Burn" || h is Hediff_MissingPart)) burned++;
+                if (target.HasAttachment(ThingDefOf.Fire)) ignited++;
+                if (target.Dead)
+                {
+                    target.Corpse?.Destroy();
+                    target = Spawn(PawnKindDefOf.Colonist, Faction.OfAncients, cell + IntVec3.East);
+                }
+            }
+            Log.Message($"KNIFE {Hits} hits: {cut} cut, {burned} burned, {ignited} ignited");
+            Expect.IsTrue(cut > 0.95f * Hits, "cut: " + cut);
+            Expect.IsTrue(burned > 0.9f * Hits, "burned: " + burned);
+            Expect.IsTrue(ignited > 0 && ignited < 0.2f * Hits, "ignited: " + ignited);
+        }
+
         [Test]
         [TestCategory("Distance")]
         public void ClassWithoutAChanceIsUsedWhenThereIsNoOther()
@@ -989,8 +1082,7 @@ namespace MilitorQueen.Tests
         [TestCase(20, 0.15f, 0.70f, 0.15f)]
         [TestCase(60, 0.05f, 0.25f, 0.70f)]
         [TestCase(-1, 0f, 1f, 0f)]
-        [LoadIfModsActive(MoreLightMechs)]
-        [TestCategory("Distance", "MoreLightMechs")]
+        [TestCategory("Distance", "MoreLightMechs", "RimsenalSpacer")]
         public void SharesFollowTheDistance(int distance, float melee, float medium, float far)
         {
             Dictionary<string, float> shares = Shares(distance < 0 ? (float?)null : distance);
@@ -1131,11 +1223,8 @@ namespace MilitorQueen.Tests
                 .SingleOrDefault(c => c.defaultDesc == "MQ_ChooseSwarmDesc".Translate());
             string Mechs(Command_Action button) => string.Join(",", ((Command_Swarm)button).mechs.Select(Name));
 
-            bool moreLightMechs = ModsConfig.IsActive(MoreLightMechs);
-            bool spacer = ModsConfig.IsActive(RimsenalSpacer);
             Expect.IsTrue(Carrier.summons.All(s => s.pawnKind.race.uiIcon != null && s.pawnKind.race.uiIcon != BaseContent.BadTex), "icons exist");
-            string melee = Name(Carrier.summons.FirstOrDefault(s => s.distanceClass.defName == "MQ_Melee")?.pawnKind ?? Militor);
-            string automatic = moreLightMechs || spacer ? melee + ",Millipede,Militor" : "Militor,Militor,Millipede";
+            const string automatic = "Scorchling,Millipede,Militor";
             Expect.AreEqual(automatic, Mechs(Release()), "release button on automatic (left, right, front)");
             Expect.AreEqual(automatic, Mechs(Menu()), "menu button on automatic");
             foreach (PawnKindDef kind in Carrier.summons.Select(s => s.pawnKind))

@@ -17,7 +17,7 @@ Needs Biotech and Harmony. English and German.
 - Stores 1200 steel, so she can gestate for a bit. You build her in the large mech gestator and she comes out empty, so have some steel ready.
 - Custom mask, so you can tell her apart from her little sisters.
 - Shows up in raids and replaces the second war queen in waves 4 and 7 of the war queen summon.
-- Comes with two new mechs: the millipede (long range) and the diabolito (special).
+- Comes with three new mechs: the scorchling (melee), the millipede (long range) and the diabolito (special).
 
 ## The Diabolito
 
@@ -35,6 +35,14 @@ The shrunken cousin of the centipede gunner, and the long-range mech of the swar
 - You can gestate your own with standard mechtech.
 - Can spawn in mech raids.
 
+## The Scorchling
+
+A militor that traded its shotgun for a plasma knife, and the melee mech of the swarm queen. It is faster than a militor and wants to get close. Every hit cuts and burns, and now and then one sets the target on fire.
+
+- The closer the enemy, the more scorchlings the queen releases.
+- You can gestate your own with standard mechtech.
+- Can spawn in mech raids.
+
 ## Supported mods
 
 - [More Light Mechs](https://steamcommunity.com/sharedfiles/filedetails/?id=3853282068): sickles (melee) and footmen (long range).
@@ -43,17 +51,13 @@ The shrunken cousin of the centipede gunner, and the long-range mech of the swar
 
 ## Add your own mechs
 
-Missing a mech? Adding one takes only 3 XML files. AddingMechs.md in the mod folder shows how, with templates to copy. You choose its class, its steel cost (a militor costs 40, a millipede 60, a psiloid 50 for the shield, a diabolito 120) and how many come at once.
+Missing a mech? Adding one takes only 3 XML files. AddingMechs.md in the mod folder shows how, with templates to copy. You choose its class, its steel cost (a militor costs 40, a scorchling 50, a millipede 60, a psiloid 50 for the shield, a diabolito 120) and how many come at once.
 
 If you make a mistake, the invalid mech is skipped and logged instead of bricking the queen. There is no safeguard against adding full-sized diaboli, apocritons or even war queens as swarmers, but be aware: what you give her, she can use against you.
 
-## Planned
-
-On her own, the queen has no melee mech yet, for that you currently need other mods. I am planning to fill that gap with the Scorchling.
-
 ## Thanks
 
-To the More Light Mechs author for giving me the idea, and to SmashPhil for DevTools, which probably saved me weeks of my life by automating repetitive gestation tests away.
+To the More Light Mechs author for giving me the idea, to mobilekeksuit for the plasma knife texture, and to SmashPhil for DevTools, which probably saved me weeks of my life by automating repetitive gestation tests away.
 
 AI was used so that someone actually writes tests for features.
 

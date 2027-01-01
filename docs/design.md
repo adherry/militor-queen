@@ -25,6 +25,8 @@ existing queens from saves.
 | `MQ_Mech_SwarmDiabolito` | `MQ_Mech_Diabolito` | same urchin behaviour, keeps its targeting beam |
 | `MQ_Mech_Millipede` | own mech, vanilla centipede gunner textures at militor size | scaled-down gun, gestated and controlled like any mech, see Millipede |
 | `MQ_Mech_SwarmMillipede` | `MQ_Mech_Millipede` | same urchin behaviour |
+| `MQ_Mech_Scorchling` | `Mech_Militor` | plasma knife instead of the mini-shotgun, faster, gestated and controlled like any mech, see Scorchling |
+| `MQ_Mech_SwarmScorchling` | `MQ_Mech_Scorchling` | same urchin behaviour |
 | `MQ_MilitorQueen` (recipe) | `Warqueen` | 200 steel instead of 600 and the queen comes out empty, otherwise same cost and research, large mech gestator |
 
 Spawning the vanilla `Mech_Militor` would give mechs that need an overseer, bandwidth and recharging. What makes an urchin
@@ -177,6 +179,45 @@ rifles and 27 with swords. Average colonists downed or killed:
 - Against the diabolito it would be 95 and 80, against most other mechs more, because those are weak for their points here.
 - They get much stronger in numbers: 4 barely hurt the riflemen, 6 wipe them out. Weakness: anyone who reaches them.
 
+## Scorchling
+
+A militor with a plasma knife (user, 2027-01-01), the queen's own melee mech. First idea: a small scorcher, but its flamethrower
+would have had even less range than 4.9 cells, and fire is weak against enemies that hardly burn. A shrunken scorcher body with the
+knife was the other candidate: it has no place to hold it.
+
+- Inherits from the militor, so look, health (scale 1), armour (20% / 10%) and bandwidth (1) are the same. Speed 4.5 instead of 3.8,
+  like scorcher and sickle. It uses the Biotech Mechanoid Retexture like the militor and needs no patch.
+- Knife: cut or stab 10, always 4 burn on top, 10% chance of 2 flame damage, which is what ignites. Every 2 seconds. Burn damage with a
+  small chance of fire is the user's choice (2027-01-01), the numbers are first guesses of Claude's. About 10% of measured hits on
+  unarmoured colonists set them on fire (7 runs of 400 hits: 8.5% to 13%).
+- It cuts first, like the vanilla plasmasword, because mechs have 200% heat armour: burns alone would do nothing to them.
+- The knife texture is by mobilekeksuit, who shared it for free use in the art channel of the RimWorld Discord. Asked for wishes about
+  the credit, no answer yet (2027-01-01). Until then name the handle wherever the mod gives thanks.
+- Drawn at 0.85, turned by -70 (`equippedAngleOffset`), nearly the pose of the vanilla knife, and 0.1 cells closer
+  (`equippedDistanceOffset`), because the militor has no arms (user, 2027-01-01).
+- No sounds of the plasmasword: they are part of Royalty.
+- Gestating (first guess of Claude's): standard mechtech, 1 cycle, 60 steel, 20 plasteel, 2 components, basic subcore. The queen pays 50 steel
+  each, like for a psiloid.
+- Raids (Claude's choice, same as the millipede): the two mixed groups, weight 5, 25 with Apex Mechanoids. Not in mech clusters. The swarm
+  version only comes from queens. Measured at 3000 points, year 2 / year 8: in 13 to 18% / 7 to 15% of raids, 1.6 to 1.9 each then. With Apex
+  only 5 to 6% / 6 to 7%, about 1 each.
+- Comparison picture: `docs/cover/scorchling-overview.png`, scene `Scorchling` in `docs/cover/src/`.
+
+### Raid points
+
+`combatPower` 70. Measured 2027-01-01 with `docs/fights/`, 25 fights each with rifles and 73 with swords. Average colonists downed or killed:
+
+| Mechs (points) | Rifles behind sandbags | Rushing with longswords |
+|---|---|---|
+| 6 scorchlings | 0.3 | 0.3 |
+| 8 scorchlings | 2.4 | 1.9 |
+| 10 scorchlings | 4.3 | 4.6 |
+| 12 scorchlings | 6.0 | 5.8 |
+| 5 cyclopes (550) | 2.7 | 1.1 |
+| 12 militors (540) | 0.4 | 1.8 |
+
+- As strong as the 5 cyclopes: about 8.3 scorchlings with rifles (66 points each) and 7 with swords (79). Together about 70.
+
 ## Queen mask
 
 The mask is where the faction or mechanitor colour goes. As with the vanilla centipedes, only its position tells the two
@@ -230,8 +271,8 @@ sorted into distance classes so more mechs can be added later. A class without m
   if none is left because a mod is missing, all count as on. A class whose mechs are all off works like an empty one.
 - The queen's comp lists `summons`, each a `pawnKind` with a `distanceClass`. A release first picks a class, then one of
   its mechs (all equally likely). All mechs of a release are the same kind: 3, or fewer with a `maxCount`.
-- Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Without the
-  other mods militor and millipede share the chance of the melee class.
+- Fallback: only classes that have a mech take part, so the others share the chance of an empty class. Since the
+  scorchling, every class has one even without other mods.
 - The distance is to the closest active, visible threat, including insects that defend their hive. AI queens always use it.
 - Hostile queens release as soon as their turret fires, range 44.9 (user, 2027-01-01; think tree `MQ_SwarmQueenConstant`). In
   vanilla the AI needs a target of its own first. It only looks for one every few seconds while walking or smashing a
@@ -254,7 +295,7 @@ sorted into distance classes so more mechs can be added later. A class without m
 | 34 and more | 5% | 25% | 70% |
 | no enemy | 0% | 100% | 0% |
 
-Melee: sickle and psiloid (50 steel, user, 2026-12-31), equally likely if both mods are active. The special class takes 5%
+Melee: scorchling (50 steel), and with their mods sickle and psiloid (50 steel, user, 2026-12-31), all equally likely. The special class takes 5%
 off the top of every row.
 
 The curves are linear in between.
@@ -288,11 +329,3 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
   light (militor 1) or medium mech has: scyther 1.32, cyclops 0.9, pikeman 0.85, lancer, legionary and tesseron 0.72,
   scorcher 0.7. Even the heavy tunneler has only 1.5. Its armour (40% / 15%) is about the medium standard (40% / 20%). It needs enough to survive the 4
   seconds of charging. Applies to both versions, the swarm one inherits it.
-
-## Future ideas
-
-From the user (2026-12-31), nothing decided or built yet. It would work like the diabolito: a small mech plus a swarm version.
-
-- **Small scorcher:** the vanilla one is a medium mech (draw size 1.8, health scale 0.7, 75 raid points) with a flame weapon of
-  4.9 cells range, so the small one fits `MQ_Melee`. Would give the queen a close-range mech of her own. To decide: how to keep a
-  swarm of them from setting everything on fire, e.g. with a `maxCount`.

@@ -15,6 +15,7 @@ The pictures are posed in the game and rendered by a DevTools test project, then
 | `Forest` | Swarm queen against impids | `forest0` to `2` |
 | `Title` | Queen and swarm in front of a burning settlement | `title1`, `5` to `9` (different settlements) |
 | `Lineup` | Millipede next to militor, lancer and centipede gunner (no `--with` needed) | `lineup` |
+| `Scorchling` | Scorchling and swarm scorchling between militor and scorcher (no `--with` needed) | `scorchling` |
 | `Queens` | War queen and swarm queen side by side, to compare the masks | `queens` |
 
 ## 1. Render

@@ -25,6 +25,14 @@
     </value>
   </Operation>
 
+  <!-- The scorchling in the same raids, as often as the millipede. -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options[Mech_Warqueen or Mech_Diabolus]</xpath>
+    <value>
+      <MQ_Mech_Scorchling>5</MQ_Mech_Scorchling>
+    </value>
+  </Operation>
+
   <!-- Apex Mechanoids adds about 18 mechs to the same raids. With these weights, ours come about as often as without it.
        Here and not in Mods/, because patches there run before this file. -->
   <Operation Class="PatchOperationFindMod">
@@ -43,6 +51,12 @@
           <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options/MQ_Mech_Millipede</xpath>
           <value>
             <MQ_Mech_Millipede>25</MQ_Mech_Millipede>
+          </value>
+        </li>
+        <li Class="PatchOperationReplace">
+          <xpath>Defs/FactionDef[defName="Mechanoid"]/pawnGroupMakers/li/options/MQ_Mech_Scorchling</xpath>
+          <value>
+            <MQ_Mech_Scorchling>25</MQ_Mech_Scorchling>
           </value>
         </li>
       </operations>

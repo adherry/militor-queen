@@ -12,4 +12,8 @@
   <MQ_Mech_Millipede.labelPlural>Tausendfüßer</MQ_Mech_Millipede.labelPlural>
   <MQ_Mech_SwarmMillipede.label>Schwarm-Tausendfüßer</MQ_Mech_SwarmMillipede.label>
   <MQ_Mech_SwarmMillipede.labelPlural>Schwarm-Tausendfüßer</MQ_Mech_SwarmMillipede.labelPlural>
+  <MQ_Mech_Scorchling.label>Sengling</MQ_Mech_Scorchling.label>
+  <MQ_Mech_Scorchling.labelPlural>Senglinge</MQ_Mech_Scorchling.labelPlural>
+  <MQ_Mech_SwarmScorchling.label>Schwarm-Sengling</MQ_Mech_SwarmScorchling.label>
+  <MQ_Mech_SwarmScorchling.labelPlural>Schwarm-Senglinge</MQ_Mech_SwarmScorchling.labelPlural>
 </LanguageData>

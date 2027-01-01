@@ -17,15 +17,15 @@ The little brother of the diabolus. The flamethrower and turret had to be cut du
 **The Millipede**
 A shrunken centipede gunner with an equally shrunken minigun, the nanogun. It is her long-range mech: not accurate, but it outranges the other light mechs, and a group of them hurts. It can join mech raids too, and you can gestate your own with standard mechtech.
 
+**The Scorchling**
+A militor that traded its shotgun for a plasma knife, her melee mech. It is fast, every hit cuts and burns, and now and then one sets the target on fire. It can join mech raids too, and you can gestate your own with standard mechtech.
+
 **Supported out of the box**
 - More Light Mechs: sickles (melee) and footmen (long range)
 - Rimsenal Faction Pack - Spacer: psiloids (melee)
 - Biotech Mechanoid Retexture: own mask for the queen
 
-**Planned**
-My own melee mech, the Scorchling. Until then you need other mods for melee.
-
-Thanks to the More Light Mechs author for the idea and to SmashPhil for DevTools. AI was used so that someone actually writes tests for features.
+Thanks to the More Light Mechs author for the idea, to mobilekeksuit for the plasma knife texture and to SmashPhil for DevTools. AI was used so that someone actually writes tests for features.
 
 Needs Biotech and Harmony, RimWorld 1.7. English and German.
 https://steamcommunity.com/sharedfiles/filedetails/?id=3867543557

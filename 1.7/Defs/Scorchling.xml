@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- A militor with a plasma knife. Everything not listed here comes from the militor (named in Patches/SwarmMilitorBase.xml). -->
+  <ThingDef Name="MQ_ScorchlingBase" ParentName="MQ_MilitorBase">
+    <defName>MQ_Mech_Scorchling</defName>
+    <label>scorchling</label>
+    <description>A small combat mechanoid armed with a plasma knife. It is built on the frame of a militor, but runs faster and has to get close to cut and burn its enemies.</description>
+    <statBases>
+      <MoveSpeed>4.5</MoveSpeed>
+    </statBases>
+  </ThingDef>
+
+  <PawnKindDef Name="MQ_ScorchlingKindBase" ParentName="MQ_MilitorKindBase">
+    <defName>MQ_Mech_Scorchling</defName>
+    <label>scorchling</label>
+    <labelPlural>scorchlings</labelPlural>
+    <race>MQ_Mech_Scorchling</race>
+    <!-- Raid points, measured in test fights: see docs/design.md. -->
+    <combatPower>70</combatPower>
+    <allowInMechClusters>false</allowInMechClusters>
+    <weaponTags Inherit="False">
+      <li>MQ_PlasmaKnife</li>
+    </weaponTags>
+  </PawnKindDef>
+
+  <!-- Same research as the diabolito and millipede. -->
+  <RecipeDef ParentName="LightMechanoidRecipe">
+    <defName>MQ_Scorchling</defName>
+    <label>gestate scorchling</label>
+    <description>Gestate a scorchling mechanoid.</description>
+    <researchPrerequisite>StandardMechtech</researchPrerequisite>
+    <recipeUsers>
+      <li>MechGestator</li>
+    </recipeUsers>
+    <products>
+      <MQ_Mech_Scorchling>1</MQ_Mech_Scorchling>
+    </products>
+    <descriptionHyperlinks>
+      <ThingDef>MQ_Mech_Scorchling</ThingDef>
+    </descriptionHyperlinks>
+    <ingredients Inherit="False">
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Steel</li>
+          </thingDefs>
+        </filter>
+        <count>60</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>Plasteel</li>
+          </thingDefs>
+        </filter>
+        <count>20</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>ComponentIndustrial</li>
+          </thingDefs>
+        </filter>
+        <count>2</count>
+      </li>
+      <li>
+        <filter>
+          <thingDefs>
+            <li>SubcoreBasic</li>
+          </thingDefs>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+  </RecipeDef>
+
+  <!-- Released by the queen. Behaviour: war urchin, see SwarmMilitor.xml. -->
+  <ThingDef ParentName="MQ_ScorchlingBase">
+    <defName>MQ_Mech_SwarmScorchling</defName>
+    <label>swarm scorchling</label>
+    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy swarm queen mech. Swarm scorchlings are expendable fighters designed to rush enemies. They are armed with a plasma knife and have a non-rechargeable power source.</description>
+    <race>
+      <thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
+    </race>
+    <!-- Drops what other mods add for player mechs, e.g. manning mortars. -->
+    <modExtensions Inherit="False" />
+    <!-- Without the inherited comps it needs no overseer, bandwidth or recharging. -->
+    <comps Inherit="False">
+      <li Class="CompProperties_CanBeDormant" />
+      <li Class="CompProperties_WakeUpDormant">
+        <wakeUpOnDamage>true</wakeUpOnDamage>
+        <wakeUpCheckRadius>30</wakeUpCheckRadius>
+        <wakeUpSound>MechanoidsWakeUp</wakeUpSound>
+      </li>
+      <li Class="CompProperties_MechPowerCell">
+        <totalPowerTicks>15000</totalPowerTicks>
+      </li>
+    </comps>
+  </ThingDef>
+
+  <PawnKindDef ParentName="MQ_ScorchlingKindBase">
+    <defName>MQ_Mech_SwarmScorchling</defName>
+    <label>swarm scorchling</label>
+    <labelPlural>swarm scorchlings</labelPlural>
+    <race>MQ_Mech_SwarmScorchling</race>
+    <forceNoDeathNotification>true</forceNoDeathNotification>
+  </PawnKindDef>
+
+</Defs>

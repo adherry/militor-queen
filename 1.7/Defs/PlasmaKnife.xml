@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- The knife of the scorchling, see docs/design.md. Texture by mobilekeksuit.
+       Like the vanilla plasmasword it cuts first: fire alone does nothing to mechs, which have 200% heat armour. -->
+  <ThingDef ParentName="BaseWeapon">
+    <defName>MQ_MeleeWeapon_PlasmaKnife</defName>
+    <label>plasma knife</label>
+    <description>A knife sized for a light mechanoid, with plasma wrapped around its metal core. It cuts and burns, and sometimes ignites its target.</description>
+    <techLevel>Spacer</techLevel>
+    <graphicData>
+      <texPath>Things/Item/Equipment/WeaponMelee/MQ_PlasmaKnife</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <drawSize>0.85</drawSize>
+    </graphicData>
+    <!-- Held like the vanilla knife, a bit closer because militors have no arms. -->
+    <equippedAngleOffset>-70</equippedAngleOffset>
+    <equippedDistanceOffset>-0.1</equippedDistanceOffset>
+    <soundInteract>Standard_Pickup</soundInteract>
+    <meleeHitSound>MeleeHit_Metal_Sharp</meleeHitSound>
+    <tradeability>None</tradeability>
+    <destroyOnDrop>true</destroyOnDrop>
+    <relicChance>0</relicChance>
+    <thingCategories>
+      <li>WeaponsMelee</li>
+    </thingCategories>
+    <weaponClasses>
+      <li>Melee</li>
+      <li>MeleePiercer</li>
+    </weaponClasses>
+    <statBases>
+      <MarketValue>1000</MarketValue>
+      <Mass>0.5</Mass>
+    </statBases>
+    <weaponTags>
+      <li>MQ_PlasmaKnife</li>
+    </weaponTags>
+    <tools>
+      <li>
+        <label>blade</label>
+        <capacities>
+          <li>Cut</li>
+          <li>Stab</li>
+        </capacities>
+        <power>10</power>
+        <cooldownTime>2</cooldownTime>
+        <extraMeleeDamages>
+          <!-- Burn never ignites anything, Flame can. -->
+          <li>
+            <def>Burn</def>
+            <amount>4</amount>
+          </li>
+          <li>
+            <def>Flame</def>
+            <amount>2</amount>
+            <chance>0.1</chance>
+          </li>
+        </extraMeleeDamages>
+      </li>
+    </tools>
+  </ThingDef>
+
+</Defs>

@@ -9,4 +9,7 @@
   <MQ_Millipede.label>Tausendfüßer entwickeln</MQ_Millipede.label>
   <MQ_Millipede.description>Entwickle einen Tausendfüßer-Mechanoiden.</MQ_Millipede.description>
   <MQ_Millipede.jobString>Entwickelt Mechanoiden.</MQ_Millipede.jobString>
+  <MQ_Scorchling.label>Sengling entwickeln</MQ_Scorchling.label>
+  <MQ_Scorchling.description>Entwickle einen Sengling-Mechanoiden.</MQ_Scorchling.description>
+  <MQ_Scorchling.jobString>Entwickelt Mechanoiden.</MQ_Scorchling.jobString>
 </LanguageData>
