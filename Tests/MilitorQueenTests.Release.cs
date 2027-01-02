@@ -21,7 +21,7 @@ namespace MilitorQueen.Tests
             OnlyMilitors();
             List<Pawn> released = Release(OpenCell(), out CompMechCarrier carrier);
             Expect.AreEqual(3, released.Count, "militors per release");
-            Expect.AreEqual(1200 - 3 * 40, carrier.IngredientCount, "steel left");
+            Expect.AreEqual(1200 - 3 * 30, carrier.IngredientCount, "steel left");
             foreach (Pawn pawn in released)
             {
                 Expect.ReferencesAreEqual(Militor, pawn.kindDef, "released kind");
@@ -49,7 +49,7 @@ namespace MilitorQueen.Tests
             }
             Expect.AreEqual(12, storage.Count, "stacks before the first release");
 
-            int perRelease = Carrier.costPerPawn * Carrier.maxPawnsToSpawn;
+            int perRelease = Carrier.CostOf(Militor) * Carrier.maxPawnsToSpawn;
             while (steel >= perRelease)
             {
                 HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();

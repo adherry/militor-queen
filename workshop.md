@@ -49,7 +49,7 @@ A militor that traded its shotgun for a plasma knife, and the melee mech of the 
 
 ## Add your own mechs
 
-Missing a mech? Adding one takes only 3 XML files. AddingMechs.md in the mod folder shows how, with templates to copy. You choose its class, its steel cost (a militor costs 40, a scorchling 50, a millipede 60, a psiloid 50 for the shield, a diabolito 120) and how many come at once.
+Missing a mech? Adding one takes only 3 XML files. AddingMechs.md in the mod folder shows how, with templates to copy. You choose its class, its steel cost (a militor costs 30, a scorchling 50, a millipede 60, a psiloid 50 for the shield, a diabolito 120) and how many come at once.
 
 If you make a mistake, the invalid mech is skipped and logged instead of bricking the queen. There is no safeguard against adding full-sized diaboli, apocritons or even war queens as swarmers, but be aware: what you give her, she can use against you.
 

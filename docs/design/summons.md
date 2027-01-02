@@ -38,7 +38,7 @@ sorted into distance classes so more mechs can be added later. A class without m
 | 34 and more | 5% | 25% | 70% |
 | no enemy | 0% | 100% | 0% |
 
-Melee: scorchling, and with their mods sickle and psiloid, 50 steel each (user; sickle since 2027-01-01, before: 40), all equally likely. The special class takes 5%
+Melee: scorchling, and with their mods sickle and psiloid, 50 steel each (user; sickle since 2027-01-01, before: 40), all equally likely. Militor 30 and footman 50 (user, 2027-01-02, before: 40 each). The special class takes 5%
 off the top of every row.
 
 The curves are linear in between.
@@ -60,9 +60,9 @@ Converted to points each, by scythers / by cyclopes. The middle is between the a
 
 | Mech | Steel | `combatPower` | Rifles | Swords | Neanderthals | Grenades | Middle | Per steel |
 |---|---|---|---|---|---|---|---|---|
-| Swarm militor | 40 | 45 | 23 / 26 | 52 / 60 | 63 / 70 | 8 / 10 | 39 | 1.0 |
-| Swarm footman | 40 | 75 | 50 / 54 | 84 / 98 | 92 / 102 | 38 / 49 | 71 | 1.8 |
-| Swarm psiloid | 50 | 45 | 75 / 82 | 65 / 75 | 67 / 73 | 76 / 104 | 77 | 1.5 |
+| Swarm militor | 30 (before: 40) | 45 | 23 / 26 | 52 / 60 | 63 / 70 | 8 / 10 | 39 | 1.3 |
+| Swarm footman | 50 (before: 40) | 75 | 50 / 54 | 84 / 98 | 92 / 102 | 38 / 49 | 71 | 1.4 |
+| Swarm psiloid | 50 | 75 (original 45) | 75 / 82 | 65 / 75 | 67 / 73 | 76 / 104 | 77 | 1.5 |
 | Swarm sickle | 50 | 80 (original 45) | 78 / 85 | 70 / 81 | 77 / 85 | 74 / 93 | 80 | 1.6 |
 | Scorchling (`scorchling.md`) | 50 | 75 | 77 / 83 | 65 / 75 | 64 / 70 | 68 / 90 | 74 | 1.5 |
 | Millipede (`millipede.md`) | 60 | 100 | 107 / 116 | 76 / 88 | 83 / 89 | 83 / 113 | 94 | 1.6 |
@@ -74,10 +74,11 @@ Converted to points each, by scythers / by cyclopes. The middle is between the a
 
 ### Decisions
 
-- Only the swarm sickle was raised (user, 2027-01-01: 85; 80 since 2027-01-02, the middle of the scyther and cyclops averages). The original sickle keeps its author's value. The psiloid's points
-  and the footman's steel cost wait for the balance pass, see Open questions in `docs/design.md`.
+- Every summon gives 1.3 to 1.6 measured points per steel (user, 2027-01-02). The militor got cheaper instead of stronger.
+- The swarm psiloid counts 75 (user, 2027-01-02). The original psiloid keeps its author's value.
+- The swarm sickle was raised (user, 2027-01-01: 85; 80 since 2027-01-02, the middle of the scyther and cyclops averages). The original sickle keeps its author's value.
 - All melee mechs cost 50 steel, so they give about the same measured points per steel (user, 2027-01-01): scorchling 1.5, sickle 1.6 (both measured again 2027-01-02),
-  psiloid 1.5. The militor gives 1.0, the footman 1.8.
+  psiloid 1.5.
 - The footman is probably weaker in play than measured here (user, 2027-01-01): like the pikeman it is derived from, it has a very long
   range but low damage apart from lucky shots, mainly against unarmoured targets. Those should be rare when a swarm queen comes
   in a war queen wave or is built by a player. The test colonists only wear a flak vest and a simple helmet.
@@ -102,5 +103,4 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 
 - Raid queens can acquire targets up to 65 cells away and release at once, so their first waves are mostly long range.
   If too few melee mechs show up, keep a steel reserve or change the cooldown.
-- The swarm footman costs the default 40 steel, although it has more combat power (75) than a militor (45).
 - The tooltip of the steel bar still names only militors (vanilla uses `spawnPawnKind`).
