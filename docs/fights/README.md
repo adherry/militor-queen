@@ -23,5 +23,7 @@ mechs in the same run.
 Before 2027-01-02 the colonists had the random ideology of the run. One that prefers darkness shifts accuracy by up to 25% with the
 light: 5 cyclopes downed 0.8 colonists in the dark and 5.5 by day. Older results can be skewed by this, mostly in absolute numbers.
 
+To try a weapon with more shots per burst, without changing the mod: `--game-arg=--burst=Gun_MiniShotgun:3`.
+
 For bosses, more `--game-arg`s: `--colonists=12` (up to 18), `--gear=marine` (marine armour, charge rifles or monoswords, skill 12) and
 `--max-ticks=12000`, because a queen needs about 9000 ticks to release everything. Apex mechs need `--with Mortis.ApexMechanoids`.

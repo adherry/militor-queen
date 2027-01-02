@@ -15,7 +15,7 @@ namespace Fights.Tests
     /// <summary>
     /// Test fights to compare mechs for their raid points: a group of mechs attacks some colonists. The groups take turns, so all get
     /// the same number of fights. Results are the FIGHTS lines in Player.log. Options: --fights=Kind:count,Kind:count,
-    /// --fight-seconds=N per test, --colonists=N (up to 18), --max-ticks=N, --gear=none, flak or marine, and --grenadiers=N. Mechs that a carrier releases
+    /// --fight-seconds=N per test, --colonists=N (up to 18), --max-ticks=N, --gear=none, flak or marine, --grenadiers=N and --burst=Weapon:shots to try a weapon with more shots. Mechs that a carrier releases
     /// fight on after its death, so they count as opponents too.
     /// </summary>
     [TestFixture(TestType.Playing)]
@@ -66,6 +66,11 @@ namespace Fights.Tests
         {
             List<Result> results = Option("fights", "MQ_Mech_Millipede:6,Mech_Lancer:3").Split(',').Select(s => s.Split(':'))
                 .Select(s => new Result { kind = s[0], count = int.Parse(s[1]) }).ToList();
+            if (Option("burst", null) is string burst)
+            {
+                ThingDef.Named(burst.Split(':')[0]).Verbs[0].burstShotCount = int.Parse(burst.Split(':')[1]);
+                Log.Message("FIGHTS with burst " + burst);
+            }
             double seconds = double.Parse(Option("fight-seconds", "50"));
             Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
             Stopwatch time = Stopwatch.StartNew();
