@@ -54,6 +54,18 @@ Measured 2026-12-31, 10 fights each, against 6 colonists (skill 8, flak vest, si
 - The game also counts the value of the player's own mechs when it sizes raids, so gestated and swarm diabolitos raise raid
   points more than before (100).
 
+Measured again 2027-01-02 in all four setups of `docs/fights/`, colonists without ideology, 33 to 51 fights per group size. Count → colonists
+downed or killed, and points each by scythers / by cyclopes (their results: `summons.md`):
+
+| Setup | Result | Points |
+|---|---|---|
+| Rifles | 2 → 1.5, 3 → 4.7, 4 → 5.9 | 206 / 212 |
+| Swords | 2 → 0.6, 3 → 1.5, 4 → 4.5 | 168 / 194 |
+| Neanderthals | 6 → 0.1, 7 → 0.6, 8 → 3.2, 9 → 5.4 | 126 / 137 |
+| Grenades | 1 → 0.3, 2 → 1.5, 3 → 4.2 | 147 / 200 |
+
+The middle of both averages is 174, so 180 still fits. Weakest against neanderthals.
+
 How often they come, measured with 300 real raids per size (vanilla mechs and this mod, year 8):
 
 | Raid points | Raids with a diabolito | Average number in those | Raids with a boss mech | The same without diabolitos |

@@ -65,6 +65,8 @@ Converted to points each, by scythers / by cyclopes. The middle is between the a
 | Swarm psiloid | 50 | 45 | 75 / 82 | 65 / 75 | 67 / 73 | 76 / 104 | 77 | 1.5 |
 | Swarm sickle | 50 | 80 (original 45) | 78 / 85 | 70 / 81 | 77 / 85 | 74 / 93 | 80 | 1.6 |
 | Scorchling (`scorchling.md`) | 50 | 75 | 77 / 83 | 65 / 75 | 64 / 70 | 68 / 90 | 74 | 1.5 |
+| Millipede (`millipede.md`) | 60 | 100 | 107 / 116 | 76 / 88 | 83 / 89 | 83 / 113 | 94 | 1.6 |
+| Diabolito (`diabolito.md`) | 120 | 180 | 206 / 212 | 168 / 194 | 126 / 137 | 147 / 200 | 174 | 1.5 |
 
 - For its points the scyther is stronger than the cyclops in all four setups. The cyclops alone as reference rated melee mechs a bit high.
 - Ranged light mechs are strong against melee rushes and weak against rifles, and grenades wipe out massed militors. Without the grenades the militor would be worth about 49.

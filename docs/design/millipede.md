@@ -48,3 +48,15 @@ rifles and 27 with swords. Average colonists downed or killed:
   swords (88). Together about 100.
 - Against the diabolito it would be 95 and 80, against most other mechs more, because those are weak for their points here.
 - They get much stronger in numbers: 4 barely hurt the riflemen, 6 wipe them out. Weakness: anyone who reaches them.
+
+Measured again 2027-01-02 in all four setups of `docs/fights/`, colonists without ideology, 33 to 51 fights per group size. Count → colonists
+downed or killed, and points each by scythers / by cyclopes (their results: `summons.md`):
+
+| Setup | Result | Points |
+|---|---|---|
+| Rifles | 4 → 1.4, 5 → 3.5, 6 → 5.6 | 107 / 116 |
+| Swords | 6 → 0.1, 7 → 2.5, 8 → 4.9 | 76 / 88 |
+| Neanderthals | 10 → 0.6, 12 → 2.2, 13 → 4.4, 14 → 5.7 | 83 / 89 |
+| Grenades | 4 → 2.2, 6 → 5.0, 8 → 5.9 | 83 / 113 |
+
+The middle of both averages is 94, so 100 still fits.
