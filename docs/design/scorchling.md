@@ -29,7 +29,7 @@ knife was the other candidate: it has no place to hold it.
 
 ## Raid points
 
-`combatPower` 75 (user, 2027-01-02; before: 85). First measured 2027-01-01 with `docs/fights/`, 47 fights each with rifles and 63 with swords. Average colonists downed or killed:
+`combatPower` 75 (user, 2027-01-02; before: 85). First measured 2027-01-01 with test fights (`fights.md`), 47 fights each with rifles and 63 with swords. Average colonists downed or killed:
 
 | Mechs (points) | Rifles behind sandbags | Rushing with longswords |
 |---|---|---|
@@ -46,7 +46,7 @@ knife was the other candidate: it has no place to hold it.
 - About as strong as the psiloid, which has more armour and stuns, but only counts 45 points.
 - Without the shield (first version, 70 points): 8 scorchlings downed 2.4 with rifles and 1.9 with swords.
 
-Measured again 2027-01-02 in all four setups of `docs/fights/`, colonists without ideology, 47 to 65 fights each. Count → colonists downed or killed:
+Measured again 2027-01-02 in all four setups (`fights.md`), colonists without ideology, 47 to 65 fights each. Count → colonists downed or killed:
 
 | Setup | Scorchling | Scyther (150) | Cyclops (110) | Points by scythers | By cyclopes |
 |---|---|---|---|---|---|
