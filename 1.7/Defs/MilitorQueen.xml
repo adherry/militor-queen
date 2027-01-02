@@ -74,7 +74,7 @@
           <li>
             <pawnKind>MQ_Mech_SwarmMilitor</pawnKind>
             <distanceClass>MQ_MediumRange</distanceClass>
-            <cost>30</cost>
+            <cost>40</cost>
           </li>
           <li>
             <pawnKind>MQ_Mech_SwarmScorchling</pawnKind>

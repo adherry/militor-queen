@@ -5,7 +5,7 @@
   <ThingDef ParentName="MQ_MilitorBase">
     <defName>MQ_Mech_SwarmMilitor</defName>
     <label>swarm militor</label>
-    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy swarm queen mech. Swarm militors are expendable fighters designed to swarm-attack enemies. They are armed with a mini-shotgun and have a non-rechargeable power source.</description>
+    <description>A small, deployable combat mechanoid manufactured inside an ultra-heavy swarm queen mech. Swarm militors are expendable fighters designed to swarm-attack enemies. They are armed with a mini chain shotgun and have a non-rechargeable power source.</description>
     <race>
       <thinkTreeConstant>WarUrchinConstant</thinkTreeConstant>
     </race>
@@ -30,6 +30,11 @@
     <label>swarm militor</label>
     <labelPlural>swarm militors</labelPlural>
     <race>MQ_Mech_SwarmMilitor</race>
+    <!-- Militor 45. Measured, see docs/design/summons.md. -->
+    <combatPower>65</combatPower>
+    <weaponTags Inherit="False">
+      <li>MQ_MiniChainShotgun</li>
+    </weaponTags>
     <allowInMechClusters>false</allowInMechClusters>
     <forceNoDeathNotification>true</forceNoDeathNotification>
   </PawnKindDef>

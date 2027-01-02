@@ -21,12 +21,12 @@ namespace MilitorQueen.Tests
             OnlyMilitors();
             List<Pawn> released = Release(OpenCell(), out CompMechCarrier carrier);
             Expect.AreEqual(3, released.Count, "militors per release");
-            Expect.AreEqual(1200 - 3 * 30, carrier.IngredientCount, "steel left");
+            Expect.AreEqual(1200 - 3 * 40, carrier.IngredientCount, "steel left");
             foreach (Pawn pawn in released)
             {
                 Expect.ReferencesAreEqual(Militor, pawn.kindDef, "released kind");
                 Expect.ReferencesAreEqual(Faction.OfPlayer, pawn.Faction, "faction of the queen");
-                Expect.IsTrue(pawn.equipment.Primary?.def.weaponTags.Contains("MechanoidGunShortRange") == true, "has a militor gun");
+                Expect.AreEqual("MQ_Gun_MiniChainShotgun", pawn.equipment.Primary?.def.defName, "gun");
             }
         }
 
