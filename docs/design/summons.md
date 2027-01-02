@@ -46,7 +46,7 @@ The curves are linear in between.
 
 ## Raid points
 
-Measured 2027-01-02 with `docs/fights/` (6 colonists, no ideology), 26 to 205 fights per group size. Count → average colonists downed or killed:
+Measured 2027-01-02 with test fights (`fights.md`; 6 colonists, no ideology), 26 to 205 fights per group size. Count → average colonists downed or killed:
 
 | Mech | Rifles | Swords | Neanderthals | Grenades (3 rifles, 3 grenadiers) |
 |---|---|---|---|---|

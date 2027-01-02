@@ -12,6 +12,7 @@ to both). Workspace rules: `~/claude/rimworld/CLAUDE.md`.
 - Textures are placeholders: vanilla ones referenced by path, except the plasma knife (by mobilekeksuit, credit them) and the queen's own masks (edit `docs/masks/*.svg`, then
   run `scripts/render-masks.sh`). Never ship copied or edited vanilla textures.
 - Every new text needs its German version in `Languages/German (Deutsch)/` (a test checks it).
+- Raid points are measured with Fight Club (`~/claude/rimworld/devtools-fight-club/`), see `docs/design/fights.md`.
 
 ## Test
 

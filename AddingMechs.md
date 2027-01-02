@@ -150,6 +150,9 @@ is where you set the range class.
 - `cost`: steel per mech. Without this line it is 40.
 - `maxCount`: how many come at once. Without this line it is 3.
 
+The swarm version has the combat power (raid points) of the original. If you change its weapon or stats, you can measure a
+fitting value with [Fight Club](https://github.com/adherry/devtools-fight-club) and set it as `<combatPower>` in the PawnKindDef.
+
 ## 5. Check it
 
 Turn on your mod below Swarm Queen. The mech is now in the queen's menu next to the release button, and in the mod

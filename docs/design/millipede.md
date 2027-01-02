@@ -24,7 +24,7 @@ A small centipede gunner (user, 2027-01-01), the queen's own long-range mech. We
 
 ## Raid points
 
-`combatPower` 100. Measured 2027-01-01 with `docs/fights/` against the same 6 colonists as for the diabolito, 20 fights each with
+`combatPower` 100. Measured 2027-01-01 with test fights (`fights.md`) against the same 6 colonists as for the diabolito, 20 fights each with
 rifles and 27 with swords. Average colonists downed or killed:
 
 | Mechs (points) | Rifles behind sandbags | Rushing with longswords |
@@ -49,7 +49,7 @@ rifles and 27 with swords. Average colonists downed or killed:
 - Against the diabolito it would be 95 and 80, against most other mechs more, because those are weak for their points here.
 - They get much stronger in numbers: 4 barely hurt the riflemen, 6 wipe them out. Weakness: anyone who reaches them.
 
-Measured again 2027-01-02 in all four setups of `docs/fights/`, colonists without ideology, 33 to 51 fights per group size. Count → colonists
+Measured again 2027-01-02 in all four setups (`fights.md`), colonists without ideology, 33 to 51 fights per group size. Count → colonists
 downed or killed, and points each by scythers / by cyclopes (their results: `summons.md`):
 
 | Setup | Result | Points |

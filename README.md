@@ -10,6 +10,9 @@ settings control which mechs automatic may pick. Design notes: `docs/design.md`.
 
 Build: `dotnet build -c Release Source/MilitorQueen.csproj` (writes `1.7/Assemblies/MilitorQueen.dll`, which is committed).
 
+The raid points of the mechs are measured in test fights with [Fight Club](https://github.com/adherry/devtools-fight-club), see
+`docs/design/fights.md`.
+
 Plasma knife texture by mobilekeksuit, shared for free use on the RimWorld Discord.
 
 Stats and textures of the sickle and footman: More Light Mechs by CupofCoffee, CC BY 4.0.

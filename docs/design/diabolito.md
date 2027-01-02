@@ -54,7 +54,7 @@ Measured 2026-12-31, 10 fights each, against 6 colonists (skill 8, flak vest, si
 - The game also counts the value of the player's own mechs when it sizes raids, so gestated and swarm diabolitos raise raid
   points more than before (100).
 
-Measured again 2027-01-02 in all four setups of `docs/fights/`, colonists without ideology, 33 to 51 fights per group size. Count → colonists
+Measured again 2027-01-02 in all four setups (`fights.md`), colonists without ideology, 33 to 51 fights per group size. Count → colonists
 downed or killed, and points each by scythers / by cyclopes (their results: `summons.md`):
 
 | Setup | Result | Points |

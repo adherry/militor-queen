@@ -10,6 +10,7 @@ Overview: read this first, then only the file for your topic.
 | Scorchling: plasma knife, shield, gestating, raid points | `docs/design/scorchling.md` |
 | Which of our mechs come in which vanilla raid group, with weights | `docs/design/raid-groups.md` |
 | The queen in raids and as a boss: raid points, waves, chip | `docs/design/boss.md` |
+| Measuring raid points with Fight Club | `docs/design/fights.md` |
 | Placeholder textures, button icons, the queen's masks | `docs/design/textures.md` |
 
 ## Name

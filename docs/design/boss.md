@@ -11,7 +11,7 @@
 
 ## Raid points
 
-Measured 2027-01-01 with `docs/fights/` and Apex Mechanoids loaded, 13 to 124 fights each. Average colonists downed or killed
+Measured 2027-01-01 with test fights (`fights.md`) and Apex Mechanoids loaded, 13 to 124 fights each. Average colonists downed or killed
 ("marines": marine armour, charge rifles, skill 12; the others flak vest, skill 8):
 
 | Mechs (points each) | 6 rifles | 12 rifles | 6 marines | 8 marines | 10 swords | Pair, 16 rifles | Pair, 12 marines |
