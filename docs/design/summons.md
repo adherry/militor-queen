@@ -45,58 +45,37 @@ The curves are linear in between.
 
 ## Raid points
 
-Measured 2027-01-01 with `docs/fights/` against the same 6 colonists as for the diabolito, 48 to 98 fights each. Average colonists
-downed or killed:
+Measured 2027-01-02 with `docs/fights/` (6 colonists, no ideology), 26 to 205 fights per group size. Count → average colonists downed or killed:
 
-| Mech | Rifles behind sandbags: count → result | Rushing with longswords: count → result |
-|---|---|---|
-| Swarm militor | 15 → 1.0, 20 → 2.6, 22 → 3.6 | 8 → 0.6, 9 → 0.9, 10 → 2.2, 14 → 5.7 |
-| Swarm footman | 9 → 1.9, 11 → 3.0, 12 → 3.2 (most stopped after 6000 ticks) | 5 → 0.5, 6 → 1.9, 8 → 5.7 |
-| Swarm sickle | 5 → 1.1, 6 → 2.0, 8 → 5.3, 12 → 6.0 | 6 → 0.4, 8 → 3.5, 12 → 5.9 |
-| Swarm psiloid | 7 → 3.0 | 7 → 0.8, 8 → 2.0 |
-| Cyclops (110) | 5 → 2.9 | 5 → 1.2 |
-
-Converted to points each, as strong as the 5 cyclopes (550). The psiloid's rifle value also uses the 6 psiloids in `scorchling.md`:
-
-| Mech | Steel | `combatPower` | Rifles | Swords | Average |
-|---|---|---|---|---|---|
-| Swarm militor | 40 | 45 | 27 | 60 | 43 |
-| Swarm footman | 40 | 75 | 51 | 100 | 75 |
-| Swarm sickle | 50 (before: 40) | 80 (original 45) | 84 | 85 | 84 |
-| Swarm psiloid | 50 | 45 | 79 | 75 | 77 |
-
-### Sickle against the scyther, neanderthals and grenades
-
-Measured 2027-01-02, 42 to 49 fights each, colonists without ideology (the older results above had a random one, see `docs/fights/README.md`).
-Grenades: 3 riflemen and 3 grenadiers. Count → colonists downed or killed:
-
-| Setup | Swarm sickle | Scyther (150) | Cyclops (110) | Scorchling |
+| Mech | Rifles | Swords | Neanderthals | Grenades (3 rifles, 3 grenadiers) |
 |---|---|---|---|---|
-| Rifles | 5 → 0.7, 6 → 2.0, 7 → 4.0 | 3 → 1.9, 4 → 4.5 | 5 → 2.9, 6 → 5.2 | 6 → 2.0 |
-| Swords | 7 → 1.4, 8 → 3.2, 9 → 4.9 | 3 → 1.3, 4 → 2.8 | 5 → 1.3, 6 → 3.4 | 8 → 2.4 |
-| Neanderthals | 12 → 1.7, 13 → 2.9, 14 → 4.2 | 6 → 1.7, 7 → 3.5 | 9 → 1.5, 10 → 2.7 | 13 → 0.7 |
-| Grenades | 4 → 1.4, 5 → 2.6, 6 → 3.3 | 2 → 1.4, 3 → 4.7 | 4 → 2.2, 5 → 3.3 | 5 → 2.1 |
+| Swarm militor | 18 → 1.5, 20 → 2.4, 22 → 3.5 | 9 → 1.2, 10 → 1.8, 11 → 2.9, 12 → 4.3 | 14 → 1.4, 15 → 2.4, 16 → 2.8, 17 → 3.5 | 25 → 0.1, 32 → 0.7, 40 → 1.5, 48 → 2.8 |
+| Swarm footman | 8 → 1.1, 9 → 1.7, 11 → 3.9 (limit 20000 ticks) | 5 → 0.3, 6 → 2.0, 7 → 3.3 | 9 → 0.6, 10 → 1.8, 11 → 3.1, 12 → 4.0 | 7 → 1.4, 9 → 2.3, 11 → 3.2, 13 → 4.7 |
+| Swarm psiloid | 6 → 1.8, 7 → 3.1, 8 → 5.2 | 7 → 0.8, 8 → 2.1, 9 → 3.6, 10 → 5.5 | 13 → 1.1, 14 → 2.0, 15 → 2.1, 16 → 4.1 | 3 → 0.9, 4 → 1.6, 5 → 3.2, 7 → 5.4 |
+| Swarm sickle | 5 → 0.7, 6 → 2.0, 7 → 3.8 | 7 → 1.4, 8 → 3.2, 9 → 4.9 | 12 → 1.7, 13 → 2.9, 14 → 4.2 | 4 → 1.4, 5 → 2.6, 6 → 3.3 |
+| Scyther (150) | 3 → 2.1, 4 → 4.5 | 3 → 1.2, 4 → 3.2 | 6 → 1.4, 7 → 3.5 | 2 → 1.5, 3 → 4.5 |
+| Cyclops (110) | 5 → 2.8, 6 → 5.2 | 5 → 1.2, 6 → 3.2 | 9 → 1.5, 10 → 2.6 | 4 → 2.2, 5 → 3.3 |
 
-Points per sickle, as strong as the same points of scythers or cyclopes:
+Converted to points each, by scythers / by cyclopes. The middle is between the averages of both:
 
-| Setup | By scythers | By cyclopes |
-|---|---|---|
-| Rifles | 79 | 86 |
-| Swords | 71 | 80 |
-| Neanderthals | 76 | 85 |
-| Grenades | about 70 | 93 |
-| Average | 74 | 86 |
+| Mech | Steel | `combatPower` | Rifles | Swords | Neanderthals | Grenades | Middle | Per steel |
+|---|---|---|---|---|---|---|---|---|
+| Swarm militor | 40 | 45 | 23 / 26 | 52 / 60 | 63 / 70 | 8 / 10 | 39 | 1.0 |
+| Swarm footman | 40 | 75 | 50 / 54 | 84 / 98 | 92 / 102 | 38 / 49 | 71 | 1.8 |
+| Swarm psiloid | 50 | 45 | 75 / 82 | 65 / 75 | 67 / 73 | 76 / 104 | 77 | 1.5 |
+| Swarm sickle | 50 | 80 (original 45) | 78 / 85 | 70 / 81 | 77 / 85 | 74 / 93 | 80 | 1.6 |
+| Scorchling (`scorchling.md`) | 50 | 75 | 77 / 83 | 65 / 75 | 64 / 70 | 68 / 90 | 74 | 1.5 |
 
 - For its points the scyther is stronger than the cyclops in all four setups. The cyclops alone as reference rated melee mechs a bit high.
-- The scorchling is slightly weaker than the sickle, most clearly against neanderthals. Measured again in `scorchling.md`.
-- Grenades wipe out massed militors: 20 downed 0.1 colonists (2.6 with rifles only). They don't help against melee mechs: 5 sickles downed 2.6 instead of 0.7.
+- Ranged light mechs are strong against melee rushes and weak against rifles, and grenades wipe out massed militors. Without the grenades the militor would be worth about 49.
+- Grenades don't help against melee mechs.
 
 ### Decisions
 
 - Only the swarm sickle was raised (user, 2027-01-01: 85; 80 since 2027-01-02, the middle of the scyther and cyclops averages). The original sickle keeps its author's value. The psiloid's points
   and the footman's steel cost wait for the balance pass, see Open questions in `docs/design.md`.
 - All melee mechs cost 50 steel, so they give about the same measured points per steel (user, 2027-01-01): scorchling 1.5, sickle 1.6 (both measured again 2027-01-02),
-  psiloid 1.5. The militor gives 1.1, the footman 1.9.
+  psiloid 1.5. The militor gives 1.0, the footman 1.8.
 - The footman is probably weaker in play than measured here (user, 2027-01-01): like the pikeman it is derived from, it has a very long
   range but low damage apart from lucky shots, mainly against unarmoured targets. Those should be rare when a swarm queen comes
   in a war queen wave or is built by a player. The test colonists only wear a flak vest and a simple helmet.

@@ -6,9 +6,9 @@ flak vest, simple helmet, no ideology). Four setups, one test category each:
 - `Rifles`: assault rifles behind sandbags.
 - `Swords`: rushing with longswords.
 - `Neanderthals`: like `Swords`, but neanderthals without armour. They beat 550 points of anything, so use about 1000 to 1100.
-- `Grenades`: like `Rifles`, but `--grenadiers=N` of the colonists (default: all) throw frag grenades. They aim ahead of moving mechs, at
-  the biggest group, never close to other colonists, and move up to mechs that stand out of range. Grenadiers alone lose every fight
-  against melee mechs, so use 3 of 6.
+- `Grenades`: like `Rifles`, but half of the colonists (`--grenadiers=N`) throw frag grenades. They aim ahead of moving mechs, at
+  the biggest group, never close to other colonists, and move up to mechs that stand out of range. Keep it at 3 and 3 (user,
+  2027-01-02): grenadier raids always have some guns too, and no sane player uses only grenades.
 
 Measure against a ranged and a melee mech: `Mech_Cyclops` (110 points) and `Mech_Scyther` (150).
 

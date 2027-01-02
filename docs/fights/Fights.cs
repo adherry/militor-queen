@@ -28,7 +28,7 @@ namespace Fights.Tests
         private static readonly int ColonistCount = int.Parse(Option("colonists", "6"));
         private static readonly string Gear = Option("gear", null);
         private static readonly bool Marine = Gear == "marine";
-        private static readonly int GrenadierCount = int.Parse(Option("grenadiers", ColonistCount.ToString()));
+        private static readonly int GrenadierCount = int.Parse(Option("grenadiers", (ColonistCount / 2).ToString()));
 
         private enum Setup { Rifles, Swords, Neanderthals, Grenades }
 
@@ -57,7 +57,7 @@ namespace Fights.Tests
         [TestCategory("Neanderthals")]
         public IEnumerator Neanderthals() => Run(Setup.Neanderthals);
 
-        /// <summary>Like Rifles, but --grenadiers of the colonists (default: all) throw frag grenades.</summary>
+        /// <summary>Like Rifles, but --grenadiers of the colonists (default: half) throw frag grenades.</summary>
         [Test]
         [TestCategory("Grenades")]
         public IEnumerator Grenades() => Run(Setup.Grenades);
