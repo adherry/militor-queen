@@ -78,5 +78,4 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 - Balance pass (user, 2027-01-01): collect a few changes first, then do them together.
   - Cost of gestating the swarm queen: double-check it. She takes the same chip as a war queen (1 nano structuring chip), which is the
     limiting ingredient, but is worth 850 points instead of 600. Maybe add 1 or 2 signal chips, not decided.
-  - The queen's 850 points were measured before the swarm militor got its 3-shot gun and the footman went from 40 to 50 steel. Measure her again.
   - Swarm footman: measured about 71 points, so 75 fits. Open: whether that holds against armoured targets.
