@@ -45,3 +45,15 @@ knife was the other candidate: it has no place to hold it.
 - As strong as the 5 cyclopes: about 6.4 scorchlings with rifles (86 points each) and 6.7 with swords (82). Together about 85.
 - About as strong as the psiloid, which has more armour and stuns, but only counts 45 points.
 - Without the shield (first version, 70 points): 8 scorchlings downed 2.4 with rifles and 1.9 with swords.
+
+Measured again 2027-01-02 in all four setups of `docs/fights/`, colonists without ideology, 47 to 65 fights each. Count → colonists downed or killed:
+
+| Setup | Scorchling | Scyther (150) | Cyclops (110) | Points by scythers | By cyclopes |
+|---|---|---|---|---|---|
+| Rifles | 5 → 1.4, 6 → 1.9, 7 → 3.4, 8 → 5.4 | 3 → 2.2, 4 → 3.9 | 5 → 2.7 | 78 | 84 |
+| Swords | 7 → 0.8, 8 → 2.2, 9 → 3.3 | 3 → 1.2, 4 → 3.3 | 5 → 1.2, 6 → 3.0 | 64 | 76 |
+| Neanderthals | 14 → 1.6, 15 → 2.0, 16 → 2.6, 18 → 4.7 | 6 → 1.2, 7 → 3.4 | 10 → 2.7 | 65 | 68 |
+| Grenades (3 of 6) | 4 → 1.2, 5 → 2.7, 6 → 3.1, 7 → 4.6 | 2 → 1.6, 3 → 4.5 | 5 → 3.3 | 68 | 90 |
+| Average | | | | 69 | 80 |
+
+- The middle is about 75, so 85 is probably too high. Open, the user decides.

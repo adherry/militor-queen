@@ -32,7 +32,7 @@
     <labelPlural>swarm sickles</labelPlural>
     <race>MQ_Mech_SwarmSickle</race>
     <!-- Original 45. Measured, see docs/design/summons.md. -->
-    <combatPower>85</combatPower>
+    <combatPower>80</combatPower>
     <allowInMechClusters>false</allowInMechClusters>
     <forceNoDeathNotification>true</forceNoDeathNotification>
   </PawnKindDef>

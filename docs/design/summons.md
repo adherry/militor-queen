@@ -62,7 +62,7 @@ Converted to points each, as strong as the 5 cyclopes (550). The psiloid's rifle
 |---|---|---|---|---|---|
 | Swarm militor | 40 | 45 | 27 | 60 | 43 |
 | Swarm footman | 40 | 75 | 51 | 100 | 75 |
-| Swarm sickle | 50 (before: 40) | 85 (original 45) | 84 | 85 | 84 |
+| Swarm sickle | 50 (before: 40) | 80 (original 45) | 84 | 85 | 84 |
 | Swarm psiloid | 50 | 45 | 79 | 75 | 77 |
 
 ### Sickle against the scyther, neanderthals and grenades
@@ -88,14 +88,14 @@ Points per sickle, as strong as the same points of scythers or cyclopes:
 | Average | 74 | 86 |
 
 - For its points the scyther is stronger than the cyclops in all four setups. The cyclops alone as reference rated melee mechs a bit high.
-- The scorchling is slightly weaker than the sickle (about 0.85 to 1 sickle), most clearly against neanderthals.
+- The scorchling is slightly weaker than the sickle, most clearly against neanderthals. Measured again in `scorchling.md`.
 - Grenades wipe out massed militors: 20 downed 0.1 colonists (2.6 with rifles only). They don't help against melee mechs: 5 sickles downed 2.6 instead of 0.7.
 
 ### Decisions
 
-- Only the swarm sickle was raised (user, 2027-01-01). The original sickle keeps its author's value. The psiloid's points
+- Only the swarm sickle was raised (user, 2027-01-01: 85; 80 since 2027-01-02, the middle of the scyther and cyclops averages). The original sickle keeps its author's value. The psiloid's points
   and the footman's steel cost wait for the balance pass, see Open questions in `docs/design.md`.
-- All melee mechs cost 50 steel, so they give about the same measured points per steel (user, 2027-01-01): scorchling and sickle 1.7,
+- All melee mechs cost 50 steel, so they give about the same measured points per steel (user, 2027-01-01): scorchling 1.5, sickle 1.6 (both measured again 2027-01-02),
   psiloid 1.5. The militor gives 1.1, the footman 1.9.
 - The footman is probably weaker in play than measured here (user, 2027-01-01): like the pikeman it is derived from, it has a very long
   range but low damage apart from lucky shots, mainly against unarmoured targets. Those should be rare when a swarm queen comes

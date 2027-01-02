@@ -46,7 +46,7 @@ namespace MilitorQueen.Tests
             {
                 PawnKindDef original = PawnKindDef.Named(OriginalName(kind));
                 Expect.AreEqual(Inherited(original), Inherited(kind), kind + " like " + original);
-                float points = kind.defName == "MQ_Mech_SwarmSickle" ? 85 : original.combatPower; // the sickle has its own, measured value
+                float points = kind.defName == "MQ_Mech_SwarmSickle" ? 80 : original.combatPower; // the sickle has its own, measured value
                 Expect.AreEqual(points, kind.combatPower, kind + " raid points");
                 Expect.IsTrue(kind.race.modExtensions.NullOrEmpty(), kind + " has no mod extensions");
             }
