@@ -25,7 +25,7 @@ namespace MilitorQueen.Tests
             carrier.chosenKind = SwarmDiabolito;
             SetSteel(carrier, steel);
             string desc = carrier.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null).defaultDesc;
-            Expect.AreEqual("MechCarrierDesc".Translate(1, SwarmDiabolito.labelPlural, SwarmDiabolito.label, 120, ThingDefOf.Steel.label).ToString(), desc, "button text");
+            Expect.AreEqual("MechCarrierDesc".Translate(1, SwarmDiabolito.label, SwarmDiabolito.label, 120, ThingDefOf.Steel.label).ToString(), desc, "button text");
             HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();
             carrier.TrySpawnPawns();
             List<Pawn> released = Map.mapPawns.AllPawnsSpawned.Where(p => !before.Contains(p)).ToList();

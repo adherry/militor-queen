@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MQ_ReleaseSwarm>Schwarm-Mechs freigeben</MQ_ReleaseSwarm>
-  <MQ_ReleaseSwarmDesc>Gib einen Schwarm von bis zu {0} Mechs frei. Die Produktion pro Mech kostet {1} {2}.\n\nWenn die Königin stirbt, sterben alle verbundenen Mechs. Die Mechs können nicht wieder aufgeladen werden und sterben, sobald ihre Energiequelle erschöpft ist.</MQ_ReleaseSwarmDesc>
+  <MQ_ReleaseSwarmDesc>Gib einen Schwarm von bis zu {0} Mechs frei. Die Produktion eines vollen Schwarms kostet {1} {2}.\n\nWenn die Königin stirbt, sterben alle verbundenen Mechs. Die Mechs können nicht wieder aufgeladen werden und sterben, sobald ihre Energiequelle erschöpft ist.</MQ_ReleaseSwarmDesc>
   <MQ_ChooseSwarmDesc>Wähle, welche Mechs freigegeben werden. „Automatisch“ bevorzugt Nahkampf-Mechs bei nahen und Fernkampf-Mechs bei weit entfernten Feinden.</MQ_ChooseSwarmDesc>
   <MQ_Automatic>automatisch</MQ_Automatic>
   <MQ_SettingsAutomatic>Mechs, die Schwarmköniginnen automatisch freigeben können. Das gilt auch für feindliche Schwarmköniginnen. Für deine eigenen kannst du weiterhin jeden Mech manuell wählen.</MQ_SettingsAutomatic>

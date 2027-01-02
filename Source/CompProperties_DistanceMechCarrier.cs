@@ -38,6 +38,15 @@ namespace MilitorQueen
         /// <summary>The most mechs of this kind in one release.</summary>
         public int MaxCountOf(PawnKindDef kind) => summons.FirstOrDefault(s => s.pawnKind == kind)?.maxCount ?? maxPawnsToSpawn;
 
+        /// <summary>Steel for a full release, even if she stores less.</summary>
+        public int WaveCostOf(PawnKindDef kind) => CostOf(kind) * MaxCountOf(kind);
+
+        /// <summary>The name of the mech as she releases it: plural, unless only one comes at once.</summary>
+        public string NameOf(PawnKindDef kind) => MaxCountOf(kind) == 1 ? kind.label : kind.labelPlural;
+
+        /// <summary>A full release for lists, e.g. "3x Swarm militors (120 steel)".</summary>
+        public string WaveLabelOf(PawnKindDef kind) => $"{MaxCountOf(kind)}x {NameOf(kind).CapitalizeFirst()} ({WaveCostOf(kind)} {fixedIngredient.label})";
+
         /// <summary>What automatic may pick by the mod settings. All of them if the settings leave none.</summary>
         public List<Summon> AutomaticSummons
         {
@@ -50,9 +59,6 @@ namespace MilitorQueen
 
         /// <summary>The cheapest mech on automatic.</summary>
         public int LowestCost => summons.Count == 0 ? costPerPawn : AutomaticSummons.Min(CostOf);
-
-        /// <summary>The most expensive mech on automatic.</summary>
-        public int HighestCost => summons.Count == 0 ? costPerPawn : AutomaticSummons.Max(CostOf);
 
         /// <summary>
         /// Only classes that have a mech take part, so the others share the chance of an empty class. Mechs that cost more

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MQ_ReleaseSwarm>Release swarm mechs</MQ_ReleaseSwarm>
-  <MQ_ReleaseSwarmDesc>Release a swarm of up to {0} mechs. Each costs {1} {2} to build.\n\nIf the queen is destroyed then all the linked mechs will die. The mechs cannot be recharged and will die once their power source runs out.</MQ_ReleaseSwarmDesc>
+  <MQ_ReleaseSwarmDesc>Release a swarm of up to {0} mechs. A full swarm costs {1} {2} to build.\n\nIf the queen is destroyed then all the linked mechs will die. The mechs cannot be recharged and will die once their power source runs out.</MQ_ReleaseSwarmDesc>
   <MQ_ChooseSwarmDesc>Choose which mechs to release. Automatic favors melee mechs against close enemies and long-range mechs against distant ones.</MQ_ChooseSwarmDesc>
   <MQ_Automatic>automatic</MQ_Automatic>
   <MQ_SettingsAutomatic>Mechs that swarm queens can release on automatic. This also applies to enemy swarm queens. You can still choose any mech manually for your own.</MQ_SettingsAutomatic>

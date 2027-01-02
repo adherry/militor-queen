@@ -123,12 +123,13 @@ namespace MilitorQueen
             PawnKindDef kind = FixedKind ?? (automatic.Count == 1 ? automatic[0].pawnKind : null);
             if (kind != null)
             {
-                command.defaultLabel = "MechCarrierRelease".Translate(kind.labelPlural);
-                command.defaultDesc = "MechCarrierDesc".Translate(Props.MaxCountOf(kind), kind.labelPlural, kind.label, Props.CostOf(kind), Props.fixedIngredient.label);
+                command.defaultLabel = "MechCarrierRelease".Translate(Props.NameOf(kind));
+                command.defaultDesc = "MechCarrierDesc".Translate(Props.MaxCountOf(kind), Props.NameOf(kind), kind.label, Props.CostOf(kind), Props.fixedIngredient.label);
             }
             else if (automatic.Count > 1)
             {
-                string cost = Props.LowestCost == Props.HighestCost ? Props.LowestCost.ToString() : Props.LowestCost + "-" + Props.HighestCost;
+                int lowest = automatic.Min(s => Props.WaveCostOf(s.pawnKind)), highest = automatic.Max(s => Props.WaveCostOf(s.pawnKind));
+                string cost = lowest == highest ? lowest.ToString() : lowest + "-" + highest;
                 command.defaultLabel = "MQ_ReleaseSwarm".Translate();
                 command.defaultDesc = "MQ_ReleaseSwarmDesc".Translate(Props.maxPawnsToSpawn, cost, Props.fixedIngredient.label);
             }
@@ -140,7 +141,7 @@ namespace MilitorQueen
         {
             PawnKindDef kind = FixedKind;
             Command_Action command = kind != null ? new Command_Action { icon = kind.race.uiIcon } : new Command_Swarm(ShownKinds());
-            command.defaultLabel = kind?.labelPlural ?? "MQ_Automatic".Translate();
+            command.defaultLabel = kind != null ? Props.NameOf(kind) : "MQ_Automatic".Translate();
             command.defaultDesc = "MQ_ChooseSwarmDesc".Translate();
             // With several queens selected, one menu sets all of them.
             command.alsoClickIfOtherInGroupClicked = false;
@@ -153,7 +154,7 @@ namespace MilitorQueen
             yield return new FloatMenuOption("MQ_Automatic".Translate().CapitalizeFirst(), () => ChooseForSelected(null));
             foreach (PawnKindDef kind in Props.summons.Select(s => s.pawnKind).Distinct())
             {
-                yield return new FloatMenuOption($"{kind.labelPlural.CapitalizeFirst()} ({Props.CostOf(kind)} {Props.fixedIngredient.label})", () => ChooseForSelected(kind));
+                yield return new FloatMenuOption(Props.WaveLabelOf(kind), () => ChooseForSelected(kind));
             }
         }
 

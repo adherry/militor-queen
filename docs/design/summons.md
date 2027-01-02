@@ -22,7 +22,8 @@ sorted into distance classes so more mechs can be added later. A class without m
   building, or at once when hit. The war queen keeps that behaviour.
 - `cost` of a summon is optional, the default is the queen's `costPerPawn` (40). Automatic only picks mechs she has enough
   steel for, at least for one of them. With less than 3 times the cost she releases fewer, as in vanilla. The release
-  button shows the range on automatic, the menu the cost of each mech.
+  button shows the range on automatic. That range, the menu and the mod settings show the number and cost of a full release, e.g.
+  "3x Swarm militors (120 steel)", to compare mechs easily (user, 2027-01-02). The name is singular if only one comes.
 - `Patch_CanSpawn` makes the vanilla steel check use the cost of the chosen mech, or the cheapest one on automatic.
 - `Patch_TrySpawnPawns` sets the chosen kind, its cost and its `maxCount` for the length of the vanilla call, because the method isn't virtual.
   It also merges the stored steel into one stack first: refills arrive in stacks of 75, and vanilla fails when a stack runs

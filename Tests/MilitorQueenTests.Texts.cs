@@ -21,11 +21,21 @@ namespace MilitorQueen.Tests
             SpawnMechanitor(cell).relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
             var carrier = queen.GetComp<CompDistanceMechCarrier>();
             string Desc() => carrier.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null).defaultDesc;
-            Expect.IsTrue(Desc().Contains("20-150"), "range on automatic: " + Desc());
+            Expect.IsTrue(Desc().Contains("60-450"), "range on automatic: " + Desc());
             carrier.chosenKind = PawnKindDef.Named("Mech_WarUrchin");
-            Expect.IsTrue(Desc().Contains("150") && !Desc().Contains("20-150"), "cost of the chosen mech: " + Desc());
+            Expect.IsTrue(Desc().Contains("150") && !Desc().Contains("60-450"), "cost of the chosen mech: " + Desc());
             List<string> options = carrier.ChooseOptions().Select(o => o.Label).ToList();
-            Expect.IsTrue(options[1].Contains("150") && options[3].Contains("40"), string.Join(", ", options));
+            Expect.IsTrue(options[1].Contains("450") && options[3].Contains("120"), string.Join(", ", options));
+        }
+
+        [Test]
+        [TestCategory("Texts")]
+        public void MenuShowsFullReleases()
+        {
+            var carrier = Spawn(Queen, Faction.OfPlayer, OpenCell()).GetComp<CompDistanceMechCarrier>();
+            List<string> options = carrier.ChooseOptions().Select(o => o.Label).ToList();
+            Expect.IsTrue(options.Contains("3x Swarm militors (120 steel)"), string.Join(", ", options));
+            Expect.IsTrue(options.Contains("1x Swarm diabolito (120 steel)"), string.Join(", ", options));
         }
 
         [Test]
