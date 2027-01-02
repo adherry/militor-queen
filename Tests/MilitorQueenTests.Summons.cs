@@ -46,6 +46,8 @@ namespace MilitorQueen.Tests
             {
                 PawnKindDef original = PawnKindDef.Named(OriginalName(kind));
                 Expect.AreEqual(Inherited(original), Inherited(kind), kind + " like " + original);
+                float points = kind.defName == "MQ_Mech_SwarmSickle" ? 80 : original.combatPower; // the sickle has its own, measured value
+                Expect.AreEqual(points, kind.combatPower, kind + " raid points");
                 Expect.IsTrue(kind.race.modExtensions.NullOrEmpty(), kind + " has no mod extensions");
             }
         }
@@ -60,7 +62,7 @@ namespace MilitorQueen.Tests
                 race.race.body.defName + " " + race.race.baseHealthScale + " " + race.race.baseBodySize,
                 string.Join(",", race.race.lifeStageAges.Select(a => a.minAge + a.soundCall.defName + a.soundWounded.defName + a.soundDeath.defName)),
                 string.Join(",", kind.lifeStages.Select(s => s.bodyGraphicData.texPath + s.bodyGraphicData.maskPath + s.bodyGraphicData.drawSize)),
-                string.Join(",", kind.weaponTags ?? new List<string>()) + " " + kind.combatPower
+                string.Join(",", kind.weaponTags ?? new List<string>())
             });
         }
 
@@ -103,6 +105,16 @@ namespace MilitorQueen.Tests
             Summon psiloid = Carrier.summons.Single(s => s.pawnKind.defName == "MQ_Mech_SwarmPsiloid");
             Expect.AreEqual("MQ_Melee", psiloid.distanceClass.defName, "class");
             Expect.AreEqual(50, Carrier.CostOf(psiloid), "cost");
+        }
+
+        [Test]
+        [LoadIfModsActive(MoreLightMechs)]
+        [TestCategory("Summons", "MoreLightMechs")]
+        public void SickleIsAMeleeSummonFor50Steel()
+        {
+            Summon sickle = Carrier.summons.Single(s => s.pawnKind.defName == "MQ_Mech_SwarmSickle");
+            Expect.AreEqual("MQ_Melee", sickle.distanceClass.defName, "class");
+            Expect.AreEqual(50, Carrier.CostOf(sickle), "cost");
         }
 
         [TestCase("MQ_Mech_SwarmSickle", false)]

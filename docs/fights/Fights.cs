@@ -15,7 +15,7 @@ namespace Fights.Tests
     /// <summary>
     /// Test fights to compare mechs for their raid points: a group of mechs attacks some colonists. The groups take turns, so all get
     /// the same number of fights. Results are the FIGHTS lines in Player.log. Options: --fights=Kind:count,Kind:count,
-    /// --fight-seconds=N per test, --colonists=N (up to 18), --max-ticks=N and --gear=flak or marine. Mechs that a carrier releases
+    /// --fight-seconds=N per test, --colonists=N (up to 18), --max-ticks=N, --gear=none, flak or marine, and --grenadiers=N. Mechs that a carrier releases
     /// fight on after its death, so they count as opponents too.
     /// </summary>
     [TestFixture(TestType.Playing)]
@@ -26,7 +26,11 @@ namespace Fights.Tests
         private const int HalfDistance = 18;
         private static readonly int MaxTicks = int.Parse(Option("max-ticks", "6000"));
         private static readonly int ColonistCount = int.Parse(Option("colonists", "6"));
-        private static readonly bool Marine = Option("gear", "flak") == "marine";
+        private static readonly string Gear = Option("gear", null);
+        private static readonly bool Marine = Gear == "marine";
+        private static readonly int GrenadierCount = int.Parse(Option("grenadiers", ColonistCount.ToString()));
+
+        private enum Setup { Rifles, Swords, Neanderthals, Grenades }
 
         private static Map Map => Find.CurrentMap;
 
@@ -42,13 +46,23 @@ namespace Fights.Tests
 
         [Test]
         [TestCategory("Rifles")]
-        public IEnumerator Rifles() => Run(false);
+        public IEnumerator Rifles() => Run(Setup.Rifles);
 
         [Test]
         [TestCategory("Swords")]
-        public IEnumerator Swords() => Run(true);
+        public IEnumerator Swords() => Run(Setup.Swords);
 
-        private static IEnumerator Run(bool melee)
+        /// <summary>Like Swords, but neanderthals without armour.</summary>
+        [Test]
+        [TestCategory("Neanderthals")]
+        public IEnumerator Neanderthals() => Run(Setup.Neanderthals);
+
+        /// <summary>Like Rifles, but --grenadiers of the colonists (default: all) throw frag grenades.</summary>
+        [Test]
+        [TestCategory("Grenades")]
+        public IEnumerator Grenades() => Run(Setup.Grenades);
+
+        private static IEnumerator Run(Setup setup)
         {
             List<Result> results = Option("fights", "MQ_Mech_Millipede:6,Mech_Lancer:3").Split(',').Select(s => s.Split(':'))
                 .Select(s => new Result { kind = s[0], count = int.Parse(s[1]) }).ToList();
@@ -61,21 +75,22 @@ namespace Fights.Tests
             {
                 foreach (Result result in results)
                 {
-                    yield return Fight(result, melee);
+                    yield return Fight(result, setup);
                 }
                 rounds++;
             }
             foreach (Result r in results)
             {
                 double sd = Math.Sqrt(r.colonistsOut.Average(c => Math.Pow(c - r.colonistsOut.Average(), 2)));
-                Log.Message($"FIGHTS {(melee ? "swords" : "rifles")} {r.count} {r.kind}: {r.colonistsOut.Average():F1} of {ColonistCount} colonists out (sd {sd:F1}), "
+                Log.Message($"FIGHTS {setup.ToString().ToLower()} {r.count} {r.kind}: {r.colonistsOut.Average():F1} of {ColonistCount} colonists out (sd {sd:F1}), "
                     + $"{r.colonistsOut.Count(c => c == ColonistCount)} won, {r.released.Average():F1} released, "
                     + $"{r.mechsOut.Average():F1} mechs lost, {r.ticks.Average():F0} ticks, {rounds} fights [{string.Join(" ", r.colonistsOut)}]");
             }
         }
 
-        private static IEnumerator Fight(Result result, bool melee)
+        private static IEnumerator Fight(Result result, Setup setup)
         {
+            bool melee = setup == Setup.Swords || setup == Setup.Neanderthals;
             IntVec3 o = Map.Center;
             CellRect area = CellRect.CenteredOn(o, 2 * HalfDistance + 20, 40).ClipInsideMap(Map);
             foreach (Pawn p in Map.mapPawns.AllPawnsSpawned.ToList()) p.Destroy();
@@ -92,7 +107,9 @@ namespace Fights.Tests
             for (int i = 0; i < ColonistCount; i++)
             {
                 IntVec3 cell = o + new IntVec3(-HalfDistance, 0, 2 * i - ColonistCount + 1);
-                colonists.Add(Colonist(cell, melee));
+                // Grenadiers and riflemen alternate as far as possible.
+                bool grenadier = setup == Setup.Grenades && (i + 1) * GrenadierCount / ColonistCount > i * GrenadierCount / ColonistCount;
+                colonists.Add(Colonist(cell, setup, grenadier));
                 if (melee) continue;
                 for (int z = 0; z < 2; z++)
                 {
@@ -131,6 +148,14 @@ namespace Fights.Tests
                         p.jobs.StartJob(job, JobCondition.InterruptForced);
                     }
                 }
+                if (setup == Setup.Grenades && tick % 10 == 0)
+                {
+                    List<Pawn> enemies = mechs.Concat(released).Where(m => !Out(m) && m.Spawned).ToList();
+                    foreach (Pawn p in colonists.Where(p => !Out(p) && p.Spawned && !p.drafter.FireAtWill))
+                    {
+                        OrderGrenadier(p, colonists, enemies);
+                    }
+                }
                 Find.TickManager.DoSingleTick();
                 if (tick % 400 == 399) yield return null;
             }
@@ -145,10 +170,53 @@ namespace Fights.Tests
             }
         }
 
-        private static Pawn Colonist(IntVec3 cell, bool melee)
+        /// <summary>
+        /// Throws like a player would: ahead of moving mechs, where most of them will be, and not close to other colonists. Moves up to
+        /// mechs that stand out of range.
+        /// </summary>
+        private static void OrderGrenadier(Pawn p, List<Pawn> colonists, List<Pawn> enemies)
         {
+            if (enemies.Count == 0 || p.stances.FullBodyBusy || p.CurJobDef == JobDefOf.AttackStatic || enemies.Any(m => m.Position.AdjacentTo8WayOrInside(p.Position))) return;
+            Verb verb = p.equipment.PrimaryEq.PrimaryVerb;
+            ProjectileProperties grenade = verb.GetProjectile().projectile;
+            float blast = grenade.explosionRadius;
+            float flight = verb.verbProps.range * 0.75f / grenade.speed * 60f;
+            float ticks = verb.verbProps.warmupTime * 60f * p.GetStatValue(StatDefOf.AimingDelayFactor) + flight + grenade.explosionDelay;
+            List<IntVec3> cells = enemies.Select(m => PositionIn(m, ticks)).ToList();
+            IntVec3 best = cells
+                .Where(c => verb.CanHitTarget(c) && !colonists.Any(f => f.Spawned && f.Position.InHorDistOf(c, blast + verb.verbProps.ForcedMissRadius)))
+                .OrderByDescending(c => cells.Count(o => o.InHorDistOf(c, blast))).ThenBy(c => c.DistanceToSquared(p.Position))
+                .DefaultIfEmpty(IntVec3.Invalid).First();
+            if (best.IsValid)
+            {
+                Job job = JobMaker.MakeJob(JobDefOf.AttackStatic, best);
+                job.verbToUse = verb;
+                job.maxNumStaticAttacks = 1;
+                job.playerForced = true;
+                p.jobs.StartJob(job, JobCondition.InterruptForced);
+                return;
+            }
+            Pawn nearest = enemies.OrderBy(m => m.Position.DistanceToSquared(p.Position)).First();
+            if (p.CurJobDef == JobDefOf.Goto || nearest.pather.Moving || nearest.Position.InHorDistOf(p.Position, verb.verbProps.range)) return;
+            Vector3 away = (p.Position - nearest.Position).ToVector3().normalized * (verb.verbProps.range - 2f);
+            Job move = JobMaker.MakeJob(JobDefOf.Goto, RCellFinder.BestOrderedGotoDestNear(nearest.Position + away.ToIntVec3(), p));
+            move.playerForced = true;
+            p.jobs.StartJob(move, JobCondition.InterruptForced);
+        }
+
+        private static IntVec3 PositionIn(Pawn mech, float ticks)
+        {
+            PawnPath path = mech.pather.curPath;
+            if (!mech.pather.Moving || path == null || !path.Found || path.NodesLeftCount == 0) return mech.Position;
+            return path.Peek(Math.Min(path.NodesLeftCount - 1, (int)(ticks / mech.TicksPerMoveCardinal)));
+        }
+
+        private static Pawn Colonist(IntVec3 cell, Setup setup, bool grenadier)
+        {
+            bool melee = setup == Setup.Swords || setup == Setup.Neanderthals;
+            string gear = Gear ?? (setup == Setup.Neanderthals ? "none" : "flak");
             Pawn p = PawnGenerator.GeneratePawn(new PawnGenerationRequest(PawnKindDefOf.Colonist, Faction.OfPlayer, forceGenerateNewPawn: true,
-                mustBeCapableOfViolence: true, forcedXenotype: XenotypeDefOf.Baseliner, fixedBiologicalAge: 30f, developmentalStages: DevelopmentalStage.Adult));
+                mustBeCapableOfViolence: true, forcedXenotype: setup == Setup.Neanderthals ? DefDatabase<XenotypeDef>.GetNamed("Neanderthal") : XenotypeDefOf.Baseliner, fixedBiologicalAge: 30f, developmentalStages: DevelopmentalStage.Adult));
             p.story.traits.allTraits.Clear();
             p.health.hediffSet.Clear();
             p.health.capacities.Notify_CapacityLevelsDirty();
@@ -156,13 +224,19 @@ namespace Fights.Tests
             {
                 p.skills.GetSkill(skill).Level = Marine ? 12 : 8;
             }
+            // The player's ideology is random in every run, and some change accuracy by up to 25% depending on the light.
+            p.ideo = null;
             p.apparel.DestroyAll();
-            p.apparel.Wear((Apparel)Make(Marine ? "Apparel_PowerArmor" : "Apparel_FlakVest"));
-            p.apparel.Wear((Apparel)Make(Marine ? "Apparel_PowerArmorHelmet" : "Apparel_SimpleHelmet"));
+            if (gear != "none")
+            {
+                p.apparel.Wear((Apparel)Make(Marine ? "Apparel_PowerArmor" : "Apparel_FlakVest"));
+                p.apparel.Wear((Apparel)Make(Marine ? "Apparel_PowerArmorHelmet" : "Apparel_SimpleHelmet"));
+            }
             p.equipment.DestroyAllEquipment();
-            p.equipment.AddEquipment((ThingWithComps)Make(melee ? Marine ? "MeleeWeapon_MonoSword" : "MeleeWeapon_LongSword" : Marine ? "Gun_ChargeRifle" : "Gun_AssaultRifle"));
+            p.equipment.AddEquipment((ThingWithComps)Make(grenadier ? "Weapon_GrenadeFrag" : melee ? Marine ? "MeleeWeapon_MonoSword" : "MeleeWeapon_LongSword" : Marine ? "Gun_ChargeRifle" : "Gun_AssaultRifle"));
             GenSpawn.Spawn(p, cell, Map, Rot4.East);
             p.drafter.Drafted = true;
+            p.drafter.FireAtWill = !grenadier; // ordered by OrderGrenadier
             return p;
         }
 

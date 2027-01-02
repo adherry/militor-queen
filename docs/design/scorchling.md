@@ -22,14 +22,14 @@ knife was the other candidate: it has no place to hold it.
 - Shield (user, 2027-01-01): 0.5 energy, the same as the psiloid. It stops about 15 damage from shots and refills quickly, but nothing in melee.
 - Gestating (user, 2027-01-01): basic mechtech, as an alternative to the psiloid there. 1 cycle, 70 steel, 10 plasteel, 3 components, basic
   subcore. The queen pays 50 steel each, like for a psiloid.
-- Raids (user, 2027-01-01): see `raid-groups.md`. Measured at 3000 points, year 2 / year 8: in 21% / 22% of raids, 8.6 / 8.3 each then
-  (max 19), mostly from the melee and militor raids. With Apex (measured before the shield, at 70 points) 16% / 16%, about 6 each. Not in mech clusters. The swarm version only
+- Raids (user, 2027-01-01): see `raid-groups.md`. Measured 2027-01-02 at 3000 points and 75 points each, year 2 / year 8: in 24% / 24%
+  of raids, 9.7 / 8.7 each then (max 20), mostly from the melee and militor raids. With Apex 19% / 16%, 6.1 / 7.4 each. Not in mech clusters. The swarm version only
   comes from queens.
 - Comparison picture: `docs/cover/scorchling-overview.png`, scene `Scorchling` in `docs/cover/src/`.
 
 ## Raid points
 
-`combatPower` 85. Measured 2027-01-01 with `docs/fights/`, 47 fights each with rifles and 63 with swords. Average colonists downed or killed:
+`combatPower` 75 (user, 2027-01-02; before: 85). First measured 2027-01-01 with `docs/fights/`, 47 fights each with rifles and 63 with swords. Average colonists downed or killed:
 
 | Mechs (points) | Rifles behind sandbags | Rushing with longswords |
 |---|---|---|
@@ -45,3 +45,15 @@ knife was the other candidate: it has no place to hold it.
 - As strong as the 5 cyclopes: about 6.4 scorchlings with rifles (86 points each) and 6.7 with swords (82). Together about 85.
 - About as strong as the psiloid, which has more armour and stuns, but only counts 45 points.
 - Without the shield (first version, 70 points): 8 scorchlings downed 2.4 with rifles and 1.9 with swords.
+
+Measured again 2027-01-02 in all four setups of `docs/fights/`, colonists without ideology, 47 to 65 fights each. Count → colonists downed or killed:
+
+| Setup | Scorchling | Scyther (150) | Cyclops (110) | Points by scythers | By cyclopes |
+|---|---|---|---|---|---|
+| Rifles | 5 → 1.4, 6 → 1.9, 7 → 3.4, 8 → 5.4 | 3 → 2.2, 4 → 3.9 | 5 → 2.7 | 78 | 84 |
+| Swords | 7 → 0.8, 8 → 2.2, 9 → 3.3 | 3 → 1.2, 4 → 3.3 | 5 → 1.2, 6 → 3.0 | 64 | 76 |
+| Neanderthals | 14 → 1.6, 15 → 2.0, 16 → 2.6, 18 → 4.7 | 6 → 1.2, 7 → 3.4 | 10 → 2.7 | 65 | 68 |
+| Grenades (3 of 6) | 4 → 1.2, 5 → 2.7, 6 → 3.1, 7 → 4.6 | 2 → 1.6, 3 → 4.5 | 5 → 3.3 | 68 | 90 |
+| Average | | | | 69 | 80 |
+
+- 75 is the middle of both averages, like the 80 of the swarm sickle.

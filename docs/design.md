@@ -4,7 +4,7 @@ Overview: read this first, then only the file for your topic.
 
 | Topic | File |
 |---|---|
-| Distance classes, picking and cost of summons, mod settings, release menu, adding a mech, known limits | `docs/design/summons.md` |
+| Distance classes, picking and cost of summons, mod settings, release menu, raid points of the light summons, adding a mech, known limits | `docs/design/summons.md` |
 | Diabolito: stats, cannon and beam, raid points (with the reference fights) and frequency | `docs/design/diabolito.md` |
 | Millipede: nanogun, gestating, raid points | `docs/design/millipede.md` |
 | Scorchling: plasma knife, shield, gestating, raid points | `docs/design/scorchling.md` |
@@ -51,7 +51,7 @@ an urchin is all in its def. So each swarm mech inherits from its original and t
 - `forceNoDeathNotification`, and not allowed in mech clusters.
 - `modExtensions Inherit="False"`: other mods use them for player features, e.g. letting militors man mortars.
 
-Everything else (stats, body, tools, sounds, textures, weapon, combat power) comes from the original, including XML
+Everything else (stats, body, tools, sounds, textures, weapon, combat power except for the sickle) comes from the original, including XML
 patches by other mods. `ParentName` needs a `Name` attribute, which the originals don't have, so
 `1.7/Patches/SwarmMilitorBase.xml`, `Mods/MoreLightMechs/Patches/SwarmBases.xml` and
 `Mods/RimsenalSpacer/Patches/PsiloidBase.xml` add `MQ_<Mech>Base` and
@@ -75,3 +75,11 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
   light (militor 1) or medium mech has: scyther 1.32, cyclops 0.9, pikeman 0.85, lancer, legionary and tesseron 0.72,
   scorcher 0.7. Even the heavy tunneler has only 1.5. Its armour (40% / 15%) is about the medium standard (40% / 20%). It needs enough to survive the 4
   seconds of charging. Applies to both versions, the swarm one inherits it.
+- Balance pass (user, 2027-01-01): collect a few changes first, then do them together.
+  - Cost of gestating the swarm queen: double-check it. She takes the same chip as a war queen (1 nano structuring chip), which is the
+    limiting ingredient, but is worth 850 points instead of 600. Maybe add 1 or 2 signal chips, not decided.
+  - Swarm psiloid: counts 45 points, measured about 77.
+  - Swarm militor: may need another look, it feels like the weakest mech she releases. The test fights agree: about 43 points,
+    the lowest of all, and the fewest per steel of the light ones measured (1.1), see Raid points in `docs/design/summons.md`.
+  - Steel cost of the swarm footman (40, like the militor).
+  - Swarm footman: whether its 75 points hold against armoured targets.
