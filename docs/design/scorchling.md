@@ -22,14 +22,14 @@ knife was the other candidate: it has no place to hold it.
 - Shield (user, 2027-01-01): 0.5 energy, the same as the psiloid. It stops about 15 damage from shots and refills quickly, but nothing in melee.
 - Gestating (user, 2027-01-01): basic mechtech, as an alternative to the psiloid there. 1 cycle, 70 steel, 10 plasteel, 3 components, basic
   subcore. The queen pays 50 steel each, like for a psiloid.
-- Raids (user, 2027-01-01): see `raid-groups.md`. Measured at 3000 points, year 2 / year 8: in 21% / 22% of raids, 8.6 / 8.3 each then
-  (max 19), mostly from the melee and militor raids. With Apex (measured before the shield, at 70 points) 16% / 16%, about 6 each. Not in mech clusters. The swarm version only
+- Raids (user, 2027-01-01): see `raid-groups.md`. Measured 2027-01-02 at 3000 points and 75 points each, year 2 / year 8: in 24% / 24%
+  of raids, 9.7 / 8.7 each then (max 20), mostly from the melee and militor raids. With Apex 19% / 16%, 6.1 / 7.4 each. Not in mech clusters. The swarm version only
   comes from queens.
 - Comparison picture: `docs/cover/scorchling-overview.png`, scene `Scorchling` in `docs/cover/src/`.
 
 ## Raid points
 
-`combatPower` 85. Measured 2027-01-01 with `docs/fights/`, 47 fights each with rifles and 63 with swords. Average colonists downed or killed:
+`combatPower` 75 (user, 2027-01-02; before: 85). First measured 2027-01-01 with `docs/fights/`, 47 fights each with rifles and 63 with swords. Average colonists downed or killed:
 
 | Mechs (points) | Rifles behind sandbags | Rushing with longswords |
 |---|---|---|
@@ -56,4 +56,4 @@ Measured again 2027-01-02 in all four setups of `docs/fights/`, colonists withou
 | Grenades (3 of 6) | 4 → 1.2, 5 → 2.7, 6 → 3.1, 7 → 4.6 | 2 → 1.6, 3 → 4.5 | 5 → 3.3 | 68 | 90 |
 | Average | | | | 69 | 80 |
 
-- The middle is about 75, so 85 is probably too high. Open, the user decides.
+- 75 is the middle of both averages, like the 80 of the swarm sickle.
