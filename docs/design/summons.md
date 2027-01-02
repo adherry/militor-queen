@@ -22,7 +22,8 @@ sorted into distance classes so more mechs can be added later. A class without m
   building, or at once when hit. The war queen keeps that behaviour.
 - `cost` of a summon is optional, the default is the queen's `costPerPawn` (40). Automatic only picks mechs she has enough
   steel for, at least for one of them. With less than 3 times the cost she releases fewer, as in vanilla. The release
-  button shows the range on automatic, the menu the cost of each mech.
+  button shows the range on automatic. That range, the menu and the mod settings show the number and cost of a full release, e.g.
+  "3x Swarm militors (120 steel)", to compare mechs easily (user, 2027-01-02). The name is singular if only one comes.
 - `Patch_CanSpawn` makes the vanilla steel check use the cost of the chosen mech, or the cheapest one on automatic.
 - `Patch_TrySpawnPawns` sets the chosen kind, its cost and its `maxCount` for the length of the vanilla call, because the method isn't virtual.
   It also merges the stored steel into one stack first: refills arrive in stacks of 75, and vanilla fails when a stack runs
@@ -38,65 +39,51 @@ sorted into distance classes so more mechs can be added later. A class without m
 | 34 and more | 5% | 25% | 70% |
 | no enemy | 0% | 100% | 0% |
 
-Melee: scorchling, and with their mods sickle and psiloid, 50 steel each (user; sickle since 2027-01-01, before: 40), all equally likely. The special class takes 5%
+Melee: scorchling, and with their mods sickle and psiloid, 50 steel each (user; sickle since 2027-01-01, before: 40), all equally likely. Militor 40, footman 50 (user, 2027-01-02, before: 40). The special class takes 5%
 off the top of every row.
 
 The curves are linear in between.
 
 ## Raid points
 
-Measured 2027-01-01 with `docs/fights/` against the same 6 colonists as for the diabolito, 48 to 98 fights each. Average colonists
-downed or killed:
+Measured 2027-01-02 with `docs/fights/` (6 colonists, no ideology), 26 to 205 fights per group size. Count → average colonists downed or killed:
 
-| Mech | Rifles behind sandbags: count → result | Rushing with longswords: count → result |
-|---|---|---|
-| Swarm militor | 15 → 1.0, 20 → 2.6, 22 → 3.6 | 8 → 0.6, 9 → 0.9, 10 → 2.2, 14 → 5.7 |
-| Swarm footman | 9 → 1.9, 11 → 3.0, 12 → 3.2 (most stopped after 6000 ticks) | 5 → 0.5, 6 → 1.9, 8 → 5.7 |
-| Swarm sickle | 5 → 1.1, 6 → 2.0, 8 → 5.3, 12 → 6.0 | 6 → 0.4, 8 → 3.5, 12 → 5.9 |
-| Swarm psiloid | 7 → 3.0 | 7 → 0.8, 8 → 2.0 |
-| Cyclops (110) | 5 → 2.9 | 5 → 1.2 |
-
-Converted to points each, as strong as the 5 cyclopes (550). The psiloid's rifle value also uses the 6 psiloids in `scorchling.md`:
-
-| Mech | Steel | `combatPower` | Rifles | Swords | Average |
-|---|---|---|---|---|---|
-| Swarm militor | 40 | 45 | 27 | 60 | 43 |
-| Swarm footman | 40 | 75 | 51 | 100 | 75 |
-| Swarm sickle | 50 (before: 40) | 80 (original 45) | 84 | 85 | 84 |
-| Swarm psiloid | 50 | 45 | 79 | 75 | 77 |
-
-### Sickle against the scyther, neanderthals and grenades
-
-Measured 2027-01-02, 42 to 49 fights each, colonists without ideology (the older results above had a random one, see `docs/fights/README.md`).
-Grenades: 3 riflemen and 3 grenadiers. Count → colonists downed or killed:
-
-| Setup | Swarm sickle | Scyther (150) | Cyclops (110) | Scorchling |
+| Mech | Rifles | Swords | Neanderthals | Grenades (3 rifles, 3 grenadiers) |
 |---|---|---|---|---|
-| Rifles | 5 → 0.7, 6 → 2.0, 7 → 4.0 | 3 → 1.9, 4 → 4.5 | 5 → 2.9, 6 → 5.2 | 6 → 2.0 |
-| Swords | 7 → 1.4, 8 → 3.2, 9 → 4.9 | 3 → 1.3, 4 → 2.8 | 5 → 1.3, 6 → 3.4 | 8 → 2.4 |
-| Neanderthals | 12 → 1.7, 13 → 2.9, 14 → 4.2 | 6 → 1.7, 7 → 3.5 | 9 → 1.5, 10 → 2.7 | 13 → 0.7 |
-| Grenades | 4 → 1.4, 5 → 2.6, 6 → 3.3 | 2 → 1.4, 3 → 4.7 | 4 → 2.2, 5 → 3.3 | 5 → 2.1 |
+| Swarm militor, 3 shots | 9 → 1.1, 11 → 2.5, 13 → 4.4, 15 → 5.1 | 4 → 0.2, 5 → 0.3, 6 → 0.9, 7 → 2.6 | 6 → 0.2, 8 → 1.0, 9 → 1.8, 11 → 4.3 | 12 → 0.2, 17 → 1.1, 22 → 1.9, 28 → 3.3 |
+| Militor gun, 1 shot (until 2027-01-02) | 18 → 1.5, 20 → 2.4, 22 → 3.5 | 9 → 1.2, 10 → 1.8, 11 → 2.9, 12 → 4.3 | 14 → 1.4, 15 → 2.4, 16 → 2.8, 17 → 3.5 | 25 → 0.1, 32 → 0.7, 40 → 1.5, 48 → 2.8 |
+| Swarm footman | 8 → 1.1, 9 → 1.7, 11 → 3.9 (limit 20000 ticks) | 5 → 0.3, 6 → 2.0, 7 → 3.3 | 9 → 0.6, 10 → 1.8, 11 → 3.1, 12 → 4.0 | 7 → 1.4, 9 → 2.3, 11 → 3.2, 13 → 4.7 |
+| Swarm psiloid | 6 → 1.8, 7 → 3.1, 8 → 5.2 | 7 → 0.8, 8 → 2.1, 9 → 3.6, 10 → 5.5 | 13 → 1.1, 14 → 2.0, 15 → 2.1, 16 → 4.1 | 3 → 0.9, 4 → 1.6, 5 → 3.2, 7 → 5.4 |
+| Swarm sickle | 5 → 0.7, 6 → 2.0, 7 → 3.8 | 7 → 1.4, 8 → 3.2, 9 → 4.9 | 12 → 1.7, 13 → 2.9, 14 → 4.2 | 4 → 1.4, 5 → 2.6, 6 → 3.3 |
+| Scyther (150) | 3 → 2.1, 4 → 4.5 | 3 → 1.2, 4 → 3.2 | 6 → 1.4, 7 → 3.5 | 2 → 1.5, 3 → 4.5 |
+| Cyclops (110) | 5 → 2.8, 6 → 5.2 | 5 → 1.2, 6 → 3.2 | 9 → 1.5, 10 → 2.6 | 4 → 2.2, 5 → 3.3 |
 
-Points per sickle, as strong as the same points of scythers or cyclopes:
+Converted to points each, by scythers / by cyclopes. The middle is between the averages of both:
 
-| Setup | By scythers | By cyclopes |
-|---|---|---|
-| Rifles | 79 | 86 |
-| Swords | 71 | 80 |
-| Neanderthals | 76 | 85 |
-| Grenades | about 70 | 93 |
-| Average | 74 | 86 |
+| Mech | Steel | `combatPower` | Rifles | Swords | Neanderthals | Grenades | Middle | Per steel |
+|---|---|---|---|---|---|---|---|---|
+| Swarm militor, 3 shots | 40 | 65 (militor 45) | 44 / 46 | 77 / 89 | 104 / 112 | 15 / 19 | 63 | 1.6 |
+| Militor gun, 1 shot | 40 | 45 | 23 / 26 | 52 / 60 | 63 / 70 | 8 / 10 | 39 | 1.0 |
+| Swarm footman | 50 (before: 40) | 75 | 50 / 54 | 84 / 98 | 92 / 102 | 38 / 49 | 71 | 1.4 |
+| Swarm psiloid | 50 | 75 (original 45) | 75 / 82 | 65 / 75 | 67 / 73 | 76 / 104 | 77 | 1.5 |
+| Swarm sickle | 50 | 80 (original 45) | 78 / 85 | 70 / 81 | 77 / 85 | 74 / 93 | 80 | 1.6 |
+| Scorchling (`scorchling.md`) | 50 | 75 | 77 / 83 | 65 / 75 | 64 / 70 | 68 / 90 | 74 | 1.5 |
+| Millipede (`millipede.md`) | 60 | 100 | 107 / 116 | 76 / 88 | 83 / 89 | 83 / 113 | 94 | 1.6 |
+| Diabolito (`diabolito.md`) | 120 | 180 | 206 / 212 | 168 / 194 | 126 / 137 | 147 / 200 | 174 | 1.5 |
 
 - For its points the scyther is stronger than the cyclops in all four setups. The cyclops alone as reference rated melee mechs a bit high.
-- The scorchling is slightly weaker than the sickle, most clearly against neanderthals. Measured again in `scorchling.md`.
-- Grenades wipe out massed militors: 20 downed 0.1 colonists (2.6 with rifles only). They don't help against melee mechs: 5 sickles downed 2.6 instead of 0.7.
+- Ranged light mechs are strong against melee rushes and weak against rifles, and grenades wipe out massed militors. Without the grenades the militor would be worth about 79.
+- Grenades don't help against melee mechs.
 
 ### Decisions
 
-- Only the swarm sickle was raised (user, 2027-01-01: 85; 80 since 2027-01-02, the middle of the scyther and cyclops averages). The original sickle keeps its author's value. The psiloid's points
-  and the footman's steel cost wait for the balance pass, see Open questions in `docs/design.md`.
+- Every summon gives 1.4 to 1.6 measured points per steel (user, 2027-01-02).
+- The swarm militor's gun fires 3 shots like the chain shotgun, everything else is the mini-shotgun's (user, 2027-01-02). Making it
+  cheaper instead (30 steel) would have come too close to the urchin (25), which mainly distracts. The normal militor keeps its gun.
+- The swarm psiloid counts 75 (user, 2027-01-02). The original psiloid keeps its author's value.
+- The swarm sickle was raised (user, 2027-01-01: 85; 80 since 2027-01-02, the middle of the scyther and cyclops averages). The original sickle keeps its author's value.
 - All melee mechs cost 50 steel, so they give about the same measured points per steel (user, 2027-01-01): scorchling 1.5, sickle 1.6 (both measured again 2027-01-02),
-  psiloid 1.5. The militor gives 1.1, the footman 1.9.
+  psiloid 1.5.
 - The footman is probably weaker in play than measured here (user, 2027-01-01): like the pikeman it is derived from, it has a very long
   range but low damage apart from lucky shots, mainly against unarmoured targets. Those should be rare when a swarm queen comes
   in a war queen wave or is built by a player. The test colonists only wear a flak vest and a simple helmet.
@@ -121,5 +108,4 @@ A new class only needs a `DistanceClassDef` and a mech that uses it.
 
 - Raid queens can acquire targets up to 65 cells away and release at once, so their first waves are mostly long range.
   If too few melee mechs show up, keep a steel reserve or change the cooldown.
-- The swarm footman costs the default 40 steel, although it has more combat power (75) than a militor (45).
 - The tooltip of the steel bar still names only militors (vanilla uses `spawnPawnKind`).

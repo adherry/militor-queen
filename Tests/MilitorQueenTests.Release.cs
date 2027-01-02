@@ -26,7 +26,7 @@ namespace MilitorQueen.Tests
             {
                 Expect.ReferencesAreEqual(Militor, pawn.kindDef, "released kind");
                 Expect.ReferencesAreEqual(Faction.OfPlayer, pawn.Faction, "faction of the queen");
-                Expect.IsTrue(pawn.equipment.Primary?.def.weaponTags.Contains("MechanoidGunShortRange") == true, "has a militor gun");
+                Expect.AreEqual("MQ_Gun_MiniChainShotgun", pawn.equipment.Primary?.def.defName, "gun");
             }
         }
 
@@ -49,7 +49,7 @@ namespace MilitorQueen.Tests
             }
             Expect.AreEqual(12, storage.Count, "stacks before the first release");
 
-            int perRelease = Carrier.costPerPawn * Carrier.maxPawnsToSpawn;
+            int perRelease = Carrier.CostOf(Militor) * Carrier.maxPawnsToSpawn;
             while (steel >= perRelease)
             {
                 HashSet<Pawn> before = Map.mapPawns.AllPawnsSpawned.ToHashSet();

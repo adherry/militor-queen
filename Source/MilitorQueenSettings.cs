@@ -48,7 +48,7 @@ namespace MilitorQueen
                     bool automatic = was;
                     // The last one stays on, automatic needs something to release.
                     bool last = was && carrier.summons.Count(s => IsAutomatic(s.pawnKind)) == 1;
-                    string label = $"{summon.pawnKind.LabelCap} ({carrier.CostOf(summon)} {carrier.fixedIngredient.label})";
+                    string label = carrier.WaveLabelOf(summon.pawnKind);
                     Widgets.CheckboxLabeled(listing.GetRect(Text.LineHeight), label, ref automatic, disabled: last);
                     if (automatic != was)
                     {

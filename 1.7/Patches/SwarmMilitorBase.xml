@@ -14,4 +14,10 @@
     <value>MQ_MilitorKindBase</value>
   </Operation>
 
+  <Operation Class="PatchOperationAttributeAdd">
+    <xpath>Defs/ThingDef[defName="Gun_MiniShotgun"]</xpath>
+    <attribute>Name</attribute>
+    <value>MQ_MiniShotgunBase</value>
+  </Operation>
+
 </Patch>

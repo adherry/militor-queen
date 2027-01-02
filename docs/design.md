@@ -30,7 +30,7 @@ existing queens from saves.
 | Def | Based on | Difference |
 |---|---|---|
 | `MQ_Mech_MilitorQueen` | `Mech_Warqueen` | `CompProperties_DistanceMechCarrier` releases the summons below, 40 steel each by default instead of 25, 1200 stored instead of 600, drawn slightly bigger (3.4 instead of 3) |
-| `MQ_Mech_SwarmMilitor` | `Mech_Militor` (look, sounds, speed, health, mini-shotgun) | urchin behaviour, see below |
+| `MQ_Mech_SwarmMilitor` | `Mech_Militor` (look, sounds, speed, health) | urchin behaviour, see below, and a mini-shotgun that fires 3 shots (`MQ_Gun_MiniChainShotgun`) |
 | `MQ_Mech_SwarmSickle`, `MQ_Mech_SwarmFootman` | `Mech_Sickle`, `Mech_Footman` (More Light Mechs) | same urchin behaviour, only with that mod |
 | `MQ_Mech_SwarmPsiloid` | `Mech_Psiloid` (Rimsenal Faction Pack - Spacer) | same urchin behaviour, keeps its shield, only with that mod |
 | `MQ_Mech_Diabolito` | own mech, vanilla diabolus textures at militor size | small hellsphere cannon, gestated and controlled like any mech, see `docs/design/diabolito.md` |
@@ -51,7 +51,7 @@ an urchin is all in its def. So each swarm mech inherits from its original and t
 - `forceNoDeathNotification`, and not allowed in mech clusters.
 - `modExtensions Inherit="False"`: other mods use them for player features, e.g. letting militors man mortars.
 
-Everything else (stats, body, tools, sounds, textures, weapon, combat power except for the sickle) comes from the original, including XML
+Everything else (stats, body, tools, sounds, textures, weapon, combat power except for the militor, sickle and psiloid) comes from the original, including XML
 patches by other mods. `ParentName` needs a `Name` attribute, which the originals don't have, so
 `1.7/Patches/SwarmMilitorBase.xml`, `Mods/MoreLightMechs/Patches/SwarmBases.xml` and
 `Mods/RimsenalSpacer/Patches/PsiloidBase.xml` add `MQ_<Mech>Base` and
@@ -62,7 +62,7 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 ## Decisions (user, 2026-12-24)
 
 - 40 steel per mech by default (a summon can set its own `cost`, user, 2026-12-26), 3 per release. 1200 stored = 10 releases
-  of militors or 8 of psiloids (user, 2026-12-31; before: 960).
+  of militors or 8 of psiloids (1200 since 2026-12-31, user; before: 960).
 - Gestating costs 200 steel and the queen comes out empty, so she is affordable (user, 2026-12-31; before: 960 steel, full).
   `Patch_CreateProducts` empties her when the gestator is done. Colonists then fill her up to 1200, unless the player lowers
   the target on her steel bar. Queens that aren't gestated (raids, boss waves, dev mode) start full.
@@ -78,8 +78,4 @@ The queen's corpse is patched into `ResurrectUltraheavyMech`. Swarm militors can
 - Balance pass (user, 2027-01-01): collect a few changes first, then do them together.
   - Cost of gestating the swarm queen: double-check it. She takes the same chip as a war queen (1 nano structuring chip), which is the
     limiting ingredient, but is worth 850 points instead of 600. Maybe add 1 or 2 signal chips, not decided.
-  - Swarm psiloid: counts 45 points, measured about 77.
-  - Swarm militor: may need another look, it feels like the weakest mech she releases. The test fights agree: about 43 points,
-    the lowest of all, and the fewest per steel of the light ones measured (1.1), see Raid points in `docs/design/summons.md`.
-  - Steel cost of the swarm footman (40, like the militor).
-  - Swarm footman: whether its 75 points hold against armoured targets.
+  - Swarm footman: measured about 71 points, so 75 fits. Open: whether that holds against armoured targets.

@@ -28,7 +28,7 @@ namespace MilitorQueen.Tests
             SpawnMechanitor(cell).relations.AddDirectRelation(PawnRelationDefOf.Overseer, queen);
             var own = queen.GetComp<CompDistanceMechCarrier>();
             Command_Swarm Release() => own.CompGetGizmosExtra().OfType<Command_Swarm>().Single(c => c.cooldownPercentGetter != null);
-            Expect.IsTrue(Release().defaultDesc.Contains("40-150"), "cost range: " + Release().defaultDesc);
+            Expect.IsTrue(Release().defaultDesc.Contains("120-450"), "cost range: " + Release().defaultDesc);
             Expect.AreEqual(4, own.ChooseOptions().Count(), "the menu still offers every mech");
             own.chosenKind = lifter;
             Expect.ReferencesAreEqual(lifter, own.NextSummon(), "can still be chosen by hand");

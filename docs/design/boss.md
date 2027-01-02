@@ -32,3 +32,17 @@ Measured 2027-01-01 with `docs/fights/` and Apex Mechanoids loaded, 13 to 124 fi
 - Dominus (600) and diabolus (500) were only measured against riflemen: 2.9 and 2.4 of 6, 0.4 and 0.3 of 12.
 - She swings a lot: killed early she does little, but once her swarm is out she often wins outright. Two together are much
   stronger than twice one. Focused charge rifles are her weakness.
+
+Measured again 2027-01-02 with the 3-shot swarm militors, without optional mods, colonists without ideology, 58 to 77 fights each:
+
+| Mechs | 12 rifles | 10 swords | 6 marines | 6 rifles, 6 grenadiers |
+|---|---|---|---|---|
+| **Swarm queen** | 4.4 | 7.4 | 2.9 | 8.7 |
+| War queen (600) | 0.0 | 0.8 | 0.2 | 1.9 |
+| Cyclopes: count → result | 8 → 1.7, 10 → 3.0, 12 → 6.7 | 8 → 2.5, 10 → 7.9, 12 → 10 | 6 → 1.6, 8 → 4.5, 10 → 5.8 | 8 → 3.1, 10 → 4.5, 12 → 6.4 |
+| Swarm queen in cyclops points | 1185 | 1080 | 760 | more than 1320 |
+| Before (table above) | 1045 | 1010 | 770 | - |
+
+- About 7% more than before in the three setups measured both times, so about 920 cyclops points over all. By cyclopes alone the other mechs
+  came out about 7% above the middle of scythers and cyclopes that sets their points, so 850 still fits. She wasn't measured against scythers.
+- She is much stronger against groups with grenadiers than against any other. Not counted in the 7%.

@@ -46,7 +46,13 @@ namespace MilitorQueen.Tests
             {
                 PawnKindDef original = PawnKindDef.Named(OriginalName(kind));
                 Expect.AreEqual(Inherited(original), Inherited(kind), kind + " like " + original);
-                float points = kind.defName == "MQ_Mech_SwarmSickle" ? 80 : original.combatPower; // the sickle has its own, measured value
+                float points = kind.defName switch // own, measured values
+                {
+                    "MQ_Mech_SwarmSickle" => 80,
+                    "MQ_Mech_SwarmPsiloid" => 75,
+                    "MQ_Mech_SwarmMilitor" => 65,
+                    _ => original.combatPower
+                };
                 Expect.AreEqual(points, kind.combatPower, kind + " raid points");
                 Expect.IsTrue(kind.race.modExtensions.NullOrEmpty(), kind + " has no mod extensions");
             }
@@ -62,8 +68,24 @@ namespace MilitorQueen.Tests
                 race.race.body.defName + " " + race.race.baseHealthScale + " " + race.race.baseBodySize,
                 string.Join(",", race.race.lifeStageAges.Select(a => a.minAge + a.soundCall.defName + a.soundWounded.defName + a.soundDeath.defName)),
                 string.Join(",", kind.lifeStages.Select(s => s.bodyGraphicData.texPath + s.bodyGraphicData.maskPath + s.bodyGraphicData.drawSize)),
-                string.Join(",", kind.weaponTags ?? new List<string>())
+                kind == Militor || kind.race.defName == "Mech_Militor" ? "" : string.Join(",", kind.weaponTags ?? new List<string>()) // the militor has its own gun
             });
+        }
+
+        [Test]
+        [TestCategory("Summons")]
+        public void SwarmMilitorGunIsAMiniShotgunWithThreeShots()
+        {
+            string Stats(ThingDef gun)
+            {
+                VerbProperties verb = gun.Verbs.Single();
+                return string.Join(" ", gun.statBases.Select(s => s.stat.defName + "=" + s.value).OrderBy(s => s))
+                    + $" {verb.defaultProjectile} {verb.range} {verb.warmupTime} {verb.ticksBetweenBurstShots} {verb.soundCast}";
+            }
+            ThingDef own = ThingDef.Named("MQ_Gun_MiniChainShotgun"), original = ThingDef.Named("Gun_MiniShotgun");
+            Expect.AreEqual(Stats(original), Stats(own), "everything except the burst");
+            Expect.AreEqual(1, original.Verbs[0].burstShotCount, "shots of the normal militor");
+            Expect.AreEqual(3, own.Verbs[0].burstShotCount, "shots of the swarm militor");
         }
 
         /// <summary>What summons keep from the original although urchins don't have it.</summary>
@@ -115,6 +137,16 @@ namespace MilitorQueen.Tests
             Summon sickle = Carrier.summons.Single(s => s.pawnKind.defName == "MQ_Mech_SwarmSickle");
             Expect.AreEqual("MQ_Melee", sickle.distanceClass.defName, "class");
             Expect.AreEqual(50, Carrier.CostOf(sickle), "cost");
+        }
+
+        [Test]
+        [LoadIfModsActive(MoreLightMechs)]
+        [TestCategory("Summons", "MoreLightMechs")]
+        public void FootmanIsALongRangeSummonFor50Steel()
+        {
+            Summon footman = Carrier.summons.Single(s => s.pawnKind.defName == "MQ_Mech_SwarmFootman");
+            Expect.AreEqual("MQ_LongRange", footman.distanceClass.defName, "class");
+            Expect.AreEqual(50, Carrier.CostOf(footman), "cost");
         }
 
         [TestCase("MQ_Mech_SwarmSickle", false)]

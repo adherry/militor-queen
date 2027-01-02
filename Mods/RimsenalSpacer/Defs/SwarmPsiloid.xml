@@ -34,6 +34,8 @@
     <label>swarm psiloid</label>
     <labelPlural>swarm psiloids</labelPlural>
     <race>MQ_Mech_SwarmPsiloid</race>
+    <!-- Original 45. Measured, see docs/design/summons.md. -->
+    <combatPower>75</combatPower>
     <allowInMechClusters>false</allowInMechClusters>
     <forceNoDeathNotification>true</forceNoDeathNotification>
   </PawnKindDef>

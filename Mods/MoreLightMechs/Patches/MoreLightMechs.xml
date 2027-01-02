@@ -12,6 +12,7 @@
       <li>
         <pawnKind>MQ_Mech_SwarmFootman</pawnKind>
         <distanceClass>MQ_LongRange</distanceClass>
+        <cost>50</cost>
       </li>
     </value>
   </Operation>
